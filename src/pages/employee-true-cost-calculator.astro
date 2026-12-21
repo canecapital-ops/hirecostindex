@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import TimeCampCTA from '../components/TimeCampCTA.astro';
 import VendorCTA from '../components/VendorCTA.astro';
 import NextSteps from '../components/NextSteps.astro';
 import { states, statePath } from '../lib/data.mjs';
@@ -113,6 +114,8 @@ const hoursPerYear = 2080;
       <p class="small">Statutory payroll taxes use the 2026 new-employer SUTA rate for the selected state. Texas notes workers' compensation is optional for most private employers; it is included only if you enter a rate.</p>
     </div>
   </section>
+
+  <TimeCampCTA placement="employee-true-cost-below-calculator" />
 
   <h2>Compare the 5 verified states at <span data-out="cmp-salary">{fmt(D.salary)}</span></h2>
   <div class="table-scroll">

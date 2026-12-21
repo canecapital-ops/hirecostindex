@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import TimeCampCTA from '../components/TimeCampCTA.astro';
 import VendorCTA from '../components/VendorCTA.astro';
 import { countries, states, countryPath, statePath, COMPARE_PATH } from '../lib/data.mjs';
 import { computeEmployerCost, computeOptional } from '../lib/engine.mjs';
@@ -122,6 +123,8 @@ const clientData = JSON.stringify(ds).split("<").join("\\u003c");
       <div class="scenario"><strong>Difference</strong><div class="val" data-out="sc-diff">{fmt(res.totalCost - res.salary)}</div><p class="small">Extra employer payroll tax cost of the W-2 employee. Benefits, workers' compensation and paid leave are excluded.</p></div>
     </div>
   )}
+
+  {isState && <TimeCampCTA placement={ds.slug + "-payroll-below-calculator"} />}
 
   <h2>Verified statutory rates — {ds.effectiveYear}</h2>
   <div class="table-scroll">

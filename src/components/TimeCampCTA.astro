@@ -1,0 +1,61 @@
+---
+// TimeCamp partner CTA (Cane Capital LLC affiliate) — time tracking for employers calculating labor/payroll burden.
+// CTA links carry data-affiliate="timecamp" so the UET listener in layouts/Base.astro records the custom
+// event "timecamp_affiliate_click" (category "affiliate", action "timecamp_affiliate_click").
+// Never mention commission rates on the public site.
+export interface Props {
+  placement?: string;
+}
+const { placement = "timecamp" } = Astro.props;
+export const TIMECAMP_AFFILIATE_URL = "https://www.timecamp.com/r/ufdrzaav/";
+const hid = "tc-h-" + placement.replace(/[^a-z0-9-]/gi, "");
+---
+<section class="tc-section" aria-labelledby={hid} data-timecamp-cta={placement}>
+  <div class="tc-card">
+    <div class="tc-copy">
+      <div class="tc-kicker">Time Tracking &middot; Partner</div>
+      <h2 id={hid} class="tc-title">Track Actual Billable &amp; Payroll Hours</h2>
+      <p class="tc-text">
+        Knowing the true cost of an hour is only half the picture. TimeCamp records actual hours worked with
+        automatic employee timesheets, separates billable from non-billable labor so you can see real labor cost
+        per project or client, and tracks attendance for W-2 teams and 1099 contractors.
+      </p>
+      <ul class="tc-points">
+        <li>Automatic employee timesheets</li>
+        <li>Billable vs. non-billable labor cost</li>
+        <li>Attendance for W-2 teams &amp; 1099 contractors</li>
+      </ul>
+    </div>
+    <div class="tc-action">
+      <a
+        class="btn tc-cta timecamp-affiliate-cta"
+        href={TIMECAMP_AFFILIATE_URL}
+        target="_blank"
+        rel="sponsored noopener"
+        data-affiliate="timecamp"
+        data-partner="timecamp"
+        data-cta-slot={placement}
+      >
+        Try TimeCamp for time tracking &rarr;
+      </a>
+      <div class="tc-foot">
+        Affiliate link: Cane Capital LLC may earn a commission if you sign up with TimeCamp, at no extra cost to you.
+        Pricing and terms are set by TimeCamp. <a href="/disclosure/">Affiliate disclosure</a>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+.tc-section{margin:22px 0 8px}
+.tc-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,300px);gap:24px;align-items:center;padding:24px 26px;border-radius:var(--p-radius,14px);background:linear-gradient(135deg,var(--p-accent-soft,#ecfdf5) 0%,#fff 55%);border:1px solid color-mix(in srgb,var(--p-accent,#0f8a6a) 30%,var(--p-line,#e3e8ef));border-left:5px solid var(--p-accent,#0f8a6a);box-shadow:var(--p-shadow,0 1px 2px rgba(11,18,32,.05))}
+.tc-kicker{font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--p-accent-ink,#0b6b52)}
+.tc-title{margin:8px 0 8px!important;font-family:var(--p-display);font-size:clamp(1.15rem,2.2vw,1.45rem);font-weight:800;letter-spacing:-.015em;color:var(--p-ink,#0b1220);line-height:1.25}
+.tc-text{margin:0;font-size:.93rem;line-height:1.55;color:var(--p-muted,#56657a)}
+.tc-points{display:flex;flex-wrap:wrap;gap:6px 14px;list-style:none;padding:0;margin:12px 0 0}
+.tc-points li{position:relative;padding-left:18px;font-size:.84rem;font-weight:600;color:var(--p-ink,#0b1220)}
+.tc-points li::before{content:"\2713";position:absolute;left:0;color:var(--p-accent,#0f8a6a);font-weight:800}
+.tc-action{display:flex;flex-direction:column;gap:8px;text-align:center}
+.tc-action .btn{width:100%;box-sizing:border-box;justify-content:center}
+.tc-foot{font-size:.76rem;line-height:1.45;color:var(--p-muted,#56657a)}
+@media (max-width:760px){.tc-card{grid-template-columns:1fr;padding:20px 18px;gap:16px}}
+</style>

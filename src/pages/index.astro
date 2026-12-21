@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import TimeCampCTA from '../components/TimeCampCTA.astro';
 import { countries, states, countryPath, statePath, COMPARE_PATH } from '../lib/data.mjs';
 import { computeEmployerCost } from '../lib/engine.mjs';
 import NextSteps from '../components/NextSteps.astro';
@@ -82,6 +83,8 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
       </tbody>
     </table>
   </div>
+
+  <TimeCampCTA placement="home-below-comparison" />
 
   <h2 id="states">US state payroll tax calculators</h2>
   <div class="grid cols-3">
