@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import '../styles/design-v2.css';
+import SisterNetwork from '../components/SisterNetwork.astro';
 const { title, description, path = '/', jsonLd = [], noindex = false } = Astro.props;
 const canonical = new URL(path, 'https://hirecostindex.com').toString();
 const siteLd = {
@@ -79,6 +80,7 @@ const isInner = Astro.url.pathname !== '/' && Astro.url.pathname !== '';
         <a href="/updates/">Updates</a>
         <a href="/feed.xml">RSS Feed</a>
       </p>
+        <SisterNetwork />
       <p class="small" style="color:#9fb1c7">© 2026 Cane Capital LLC. All rights reserved.</p>
       <p class="legal-footnote" style="margin:.6rem 0 0;font-size:.76rem;line-height:1.55;opacity:.82;max-width:980px;">HireCostIndex&trade; is operated by Cane Capital LLC. All calculators, tables, and comparisons are informational estimates provided &ldquo;as is&rdquo; and are not legal, tax, financial, insurance, or regulatory advice. Partner links may earn Cane Capital LLC affiliate compensation at no extra cost to you. Third-party names and trademarks belong to their respective owners and are used for identification only. <a href="/terms/">Terms of Use</a> &middot; <a href="/privacy/">Privacy Policy</a> &middot; <a href="/disclosure/">Legal &amp; Affiliate Disclosure</a></p>
     </div>
