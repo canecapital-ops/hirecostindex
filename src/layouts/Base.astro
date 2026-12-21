@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/design-v2.css';
 const { title, description, path = '/', jsonLd = [], noindex = false } = Astro.props;
 const canonical = new URL(path, 'https://hirecostindex.com').toString();
 const siteLd = {
@@ -10,12 +11,14 @@ const siteLd = {
   publisher: { '@type': 'Organization', name: 'Cane Capital LLC' }
 };
 const blocks = [siteLd, ...jsonLd];
+const isInner = Astro.url.pathname !== '/' && Astro.url.pathname !== '';
 ---
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="impact-site-verification" value="f4d34975-4ce1-4cd1-af5a-b5f31ca28f95" />
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
@@ -27,6 +30,25 @@ const blocks = [siteLd, ...jsonLd];
   <meta property="og:site_name" content="HireCostIndex" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   {blocks.map((b) => <script type="application/ld+json" set:html={JSON.stringify(b)} />)}
+    <!-- PWA / app-ready + social cards -->
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="theme-color" content="#071521" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="HireCostIndex" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <meta property="og:image" content="https://hirecostindex.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="HireCostIndex primary-source benchmark" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content="https://hirecostindex.com/og-image.png" />
+  <link rel="alternate" type="application/json" href="/data/index.json" title="HireCostIndex data catalog" />
+  <link rel="alternate" type="application/rss+xml" title="HireCostIndex Updates" href="/feed.xml" />
 </head>
 <body>
   <header class="site">
@@ -48,12 +70,114 @@ const blocks = [siteLd, ...jsonLd];
       <p><strong>HireCostIndex</strong> is published by Cane Capital LLC. Estimates only — not legal, tax or payroll advice.</p>
       <p>
         <a href="/about/">About &amp; Methodology</a>
-        <a href="/disclosure/">Affiliate Disclosure</a>
+        <a href="/disclosure/">Legal &amp; Affiliate Disclosure</a>
         <a href="/privacy/">Privacy Policy</a>
         <a href="/terms/">Terms of Use</a>
+        <a href="/data/">Open Data</a>
+        <a href="/embed/">Embed Calculator</a>
+        <a href="/updates/">Updates</a>
+        <a href="/feed.xml">RSS Feed</a>
       </p>
-      <p class="small" style="color:#9fb1c7">© 2026 Cane Capital LLC. Statutory rates verified against official sources; see each page for citations and verification date.</p>
+      <p class="small" style="color:#9fb1c7">© 2026 Cane Capital LLC. All rights reserved.</p>
+      <p class="legal-footnote" style="margin:.6rem 0 0;font-size:.76rem;line-height:1.55;opacity:.82;max-width:980px;">HireCostIndex&trade; is operated by Cane Capital LLC. All calculators, tables, and comparisons are informational estimates provided &ldquo;as is&rdquo; and are not legal, tax, financial, insurance, or regulatory advice. Partner links may earn Cane Capital LLC affiliate compensation at no extra cost to you. Third-party names and trademarks belong to their respective owners and are used for identification only. <a href="/terms/">Terms of Use</a> &middot; <a href="/privacy/">Privacy Policy</a> &middot; <a href="/disclosure/">Legal &amp; Affiliate Disclosure</a></p>
     </div>
   </footer>
+  {Astro.url.pathname !== '/404/' && Astro.url.pathname !== '/404' && (
+  <div class="cc-share-wrap" style="max-width:1160px;margin:0 auto;padding:0 20px;box-sizing:border-box">
+  <section class="cc-share" aria-label="Share this page" data-cc-share data-share-title={title}>
+    <div class="cc-share-inner">
+      <div class="cc-share-label">Share this benchmark<small>Free, primary-source data from HireCostIndex</small></div>
+      <div class="cc-share-btns">
+        <a class="cc-share-btn li" data-share="in" target="_blank" rel="noopener" href={'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(canonical)} aria-label="Share on LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
+        <a class="cc-share-btn" data-share="x" target="_blank" rel="noopener" href={'https://twitter.com/intent/tweet?url=' + encodeURIComponent(canonical) + '&text=' + encodeURIComponent(title)} aria-label="Share on X">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64z"/></svg>X</a>
+        <a class="cc-share-btn" data-share="email" href={'mailto:?subject=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(canonical)} aria-label="Share by email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
+        <button class="cc-share-btn" type="button" data-share="copy" data-url={canonical} aria-label="Copy link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg><span data-copy-label>Copy link</span></button>
+      </div>
+    </div>
+  </section>
+  </div>
+  )}
+  <script is:inline>
+    (function () {
+      document.querySelectorAll('[data-share="copy"]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var url = b.getAttribute('data-url') || location.href.split('#')[0];
+          var lbl = b.querySelector('[data-copy-label]');
+          var done = function () { lbl.textContent = 'Copied!'; setTimeout(function () { lbl.textContent = 'Copy link'; }, 2000); };
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () { window.prompt('Copy this link:', url); });
+          else window.prompt('Copy this link:', url);
+        });
+      });
+    })();
+  </script>
+<style is:global>
+.cc-share{margin:36px 0 8px}
+.cc-share-inner{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:16px 20px;border-radius:var(--p-radius,14px);background:#fff;border:1px solid var(--p-line,#e3e8ef);box-shadow:var(--p-shadow)}
+.cc-share-label{font-family:var(--p-display);font-weight:700;color:var(--p-ink);font-size:.95rem}
+.cc-share-label small{display:block;font-family:var(--p-font);font-weight:500;color:var(--p-muted);font-size:.78rem;margin-top:2px}
+.cc-share-btns{display:flex;gap:8px;flex-wrap:wrap}
+.cc-share-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:999px;border:1px solid var(--p-line2,#cbd5e1);background:#fff;color:var(--p-ink)!important;font:inherit;font-size:.85rem;font-weight:700;text-decoration:none!important;cursor:pointer;transition:border-color .15s ease,transform .15s ease,background .15s ease}
+.cc-share-btn:hover,.cc-share-btn:focus-visible{border-color:var(--p-accent);background:var(--p-accent-soft);transform:translateY(-1px);outline:none}
+.cc-share-btn svg{width:16px;height:16px;flex:none}
+.cc-share-btn.li svg{color:#0a66c2}
+@media (max-width:560px){.cc-share-inner{padding:14px}.cc-share-btns{width:100%}.cc-share-btn{flex:1 1 calc(50% - 8px);justify-content:center}}
+</style>
+
+  {isInner && (
+  <div class="m-cta" aria-label="Quick actions">
+    <a class="s" href="/#countries">Calculators</a>
+    <a class="p" href="/compare/deel-vs-remote-vs-oyster-vs-gusto/" data-mcta-primary>Compare EOR &amp; payroll &rarr;</a>
+  </div>
+  )}
+  <script is:inline define:vars={{ mSel: '#cta-h' }}>
+    (function(){
+      var bar=document.querySelector('.m-cta'); if(!bar) return;
+      document.body.classList.add('has-mcta');
+      var a=bar.querySelector('[data-mcta-primary]');
+      if(mSel){ var t=document.querySelector(mSel); if(t){ if(!t.id) t.id='partner-options'; a.setAttribute('href','#'+t.id); a.innerHTML='See partner options &darr;'; } }
+    })();
+  </script>
+
+  {/* Portfolio attribution: remember inbound subid / utm_source (e.g. from sister-site "Next steps" links or embeds) for this session and tag partner click-outs. */}
+  <script is:inline>
+    (function () {
+      try {
+        var KEY = 'cc_attrib';
+        var q = new URLSearchParams(location.search);
+        var clean = function (v) { return String(v || '').replace(/[^A-Za-z0-9_.\-]/g, '').slice(0, 64); };
+        var store = null;
+        try { store = window.sessionStorage; } catch (e) { store = null; }
+        var saved = {};
+        try { saved = JSON.parse((store && store.getItem(KEY)) || '{}') || {}; } catch (e) { saved = {}; }
+        var inbound = clean(q.get('subid'));
+        var src = clean(q.get('utm_source'));
+        if (inbound) saved.subid = inbound;
+        if (src) saved.utm_source = src;
+        if ((inbound || src) && store) { try { store.setItem(KEY, JSON.stringify(saved)); } catch (e) {} }
+        if (!saved.subid) return;
+        var apply = function () {
+          var links = document.querySelectorAll('a[data-partner], a[data-subid]');
+          for (var i = 0; i < links.length; i++) {
+            var a = links[i];
+            var u;
+            try { u = new URL(a.getAttribute('href'), location.href); } catch (e) { continue; }
+            if (u.origin === location.origin) continue;
+            var p = u.searchParams.get('subid');
+            if (p !== null) { if (p.indexOf(saved.subid) === -1) u.searchParams.set('subid', p + '.' + saved.subid); }
+            else if (!u.searchParams.has('subId') && !u.searchParams.has('subid1') && !u.searchParams.has('aff_sub')) {
+              u.searchParams.set('cc_ref', saved.subid);
+            }
+            a.setAttribute('href', u.toString());
+            a.setAttribute('data-inbound-subid', saved.subid);
+          }
+        };
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply); else apply();
+      } catch (e) {}
+    })();
+  </script>
 </body>
 </html>

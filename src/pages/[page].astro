@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import VendorCTA from '../components/VendorCTA.astro';
 import { countries, states, countryPath, statePath, COMPARE_PATH } from '../lib/data.mjs';
 import { computeEmployerCost, computeOptional } from '../lib/engine.mjs';
+import NextSteps from '../components/NextSteps.astro';
 
 export function getStaticPaths() {
   return [
@@ -55,11 +56,14 @@ const others = isState ? states.filter(s => s.slug !== ds.slug) : countries.filt
 const clientData = JSON.stringify(ds).split("<").join("\\u003c");
 ---
 <Base title={title} description={description} path={path} jsonLd={[appLd, faqLd, crumbLd]}>
+  <div class="page-hero"><div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href={isState ? '/#states' : '/#countries'}>{isState ? 'US States' : 'Countries'}</a> › {ds.name}</nav>
   <div class="eyebrow">{isState ? 'US state payroll tax · ' + ds.effectiveYear : ds.name + ' employer cost · ' + ds.effectiveYear}</div>
   <h1>{isState ? ds.name + ' Payroll Tax Calculator: Employer Cost & W-2 vs 1099' : ds.name + ' Employer Cost & EOR Calculator'}</h1>
   <p class="lede">{ds.summary}</p>
   <p class="small">Last verified {ds.lastVerifiedDate} from official sources listed below. Estimates only, not tax or legal advice.</p>
+
+  </div></div>
 
   <section class="grid cols-2" aria-label="Calculator" data-calc data-kind={isState ? 'state' : 'country'}>
     <div class="card">
@@ -74,6 +78,19 @@ const clientData = JSON.stringify(ds).split("<").join("\\u003c");
         <div class="kpi"><div class="lbl">Per month</div><div class="val" data-out="monthly">{fmt(res.monthlyCost)}</div></div>
         <div class="kpi"><div class="lbl">Statutory burden</div><div class="val" data-out="burden">{pct(res.burdenOnSalary)}</div></div>
         <div class="kpi"><div class="lbl">Total uplift vs salary</div><div class="val" data-out="uplift">{pct(res.totalUplift)}</div></div>
+      </div>
+      <div class="cb" data-breakdown>
+        <div class="cb-head"><span>Where the employer cost goes</span><span data-cb-total>{fmt(res.totalCost)} / yr</span></div>
+        <div class="cb-stack" data-cb-stack aria-hidden="true">
+          <div class="cb-seg" data-cb-seg="salary" style={'width:' + (res.totalCost > 0 ? (res.salary / res.totalCost * 100).toFixed(2) : 0) + '%;background:#0b1f33'}></div>
+          {res.extras.map((x, i) => <div class="cb-seg" data-cb-seg={'extra-' + x.id} style={'width:' + (res.totalCost > 0 ? (x.annual / res.totalCost * 100).toFixed(2) : 0) + '%;background:' + ['#d9a441','#c2843a','#e6bf6a'][i % 3]}></div>)}
+          {res.lines.map((l, i) => <div class="cb-seg" data-cb-seg={'line-' + l.id} style={'width:' + (res.totalCost > 0 ? (l.annual / res.totalCost * 100).toFixed(2) : 0) + '%;background:' + ['#0f8a6a','#4adeb0','#2bb38c','#8fe3c8','#0b6b52','#6fd3b3','#14a37e','#b6efdc','#3cc79c'][i % 9]}></div>)}
+        </div>
+        <div class="cb-legend" data-cb-legend>
+          <div class="cb-item" data-cb-item="salary"><i style="background:#0b1f33"></i><span>Gross salary</span><b>{res.totalCost > 0 ? (res.salary / res.totalCost * 100).toFixed(1) : '0.0'}%</b></div>
+          {res.extras.map((x, i) => <div class="cb-item" data-cb-item={'extra-' + x.id}><i style={'background:' + ['#d9a441','#c2843a','#e6bf6a'][i % 3]}></i><span>{x.name}</span><b>{res.totalCost > 0 ? (x.annual / res.totalCost * 100).toFixed(1) : '0.0'}%</b></div>)}
+          {res.lines.map((l, i) => <div class="cb-item" data-cb-item={'line-' + l.id}><i style={'background:' + ['#0f8a6a','#4adeb0','#2bb38c','#8fe3c8','#0b6b52','#6fd3b3','#14a37e','#b6efdc','#3cc79c'][i % 9]}></i><span>{l.name}</span><b>{res.totalCost > 0 ? (l.annual / res.totalCost * 100).toFixed(1) : '0.0'}%</b></div>)}
+        </div>
       </div>
     </div>
     <div class="card table-scroll">
@@ -164,10 +181,21 @@ const clientData = JSON.stringify(ds).split("<").join("\\u003c");
       r.extras.forEach((x) => { const row = document.querySelector('[data-extra="' + x.id + '"]'); if (row) { row.children[1].textContent = money(x.annual); row.children[2].textContent = money(x.annual / 12); } });
       const opt = computeOptional(ds, v);
       if (opt.length) set('optional', 'Optional: ' + opt.map((o) => o.name + ' ≈ ' + money(o.annual) + '/yr').join('; ') + ' (not included above).');
+      (function(){
+        const tot = r.totalCost;
+        const segs = [['salary', r.salary]].concat(r.extras.map((x) => ['extra-' + x.id, x.annual])).concat(r.lines.map((l) => ['line-' + l.id, l.annual]));
+        segs.forEach(([k, v]) => {
+          const share = tot > 0 ? v / tot * 100 : 0;
+          const seg = document.querySelector('[data-cb-seg="' + k + '"]'); if (seg) seg.style.width = share.toFixed(2) + '%';
+          const it = document.querySelector('[data-cb-item="' + k + '"] b'); if (it) it.textContent = share.toFixed(1) + '%';
+        });
+        const t = document.querySelector('[data-cb-total]'); if (t) t.textContent = money(tot) + ' / yr';
+      })();
       if (kind === 'state') { set('sc-w2', money(r.totalCost)); set('sc-1099', money(r.salary)); set('sc-diff', money(r.totalCost - r.salary)); }
       else { set('sc-entity', money(r.totalCost)); set('sc-eor', money(r.totalCost) + ' + $7,188'); set('sc-contractor', money(r.salary)); }
     }
     num.addEventListener('input', () => { rng.value = num.value; render(Number(num.value)); });
     rng.addEventListener('input', () => { num.value = rng.value; render(Number(rng.value)); });
   </script>
+  <NextSteps />
 </Base>

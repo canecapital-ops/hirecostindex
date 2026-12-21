@@ -25,10 +25,13 @@ const sid = subId || place.toLowerCase().replace(/\s+/g, '-');
   <div class="vendors">
     {keys.map((k) => (
       <div class="vendor">
-        <div class="nm">{vendors[k].name}</div>
-        <p>{blurb[k]}</p>
-        {priceOf(k) && <p class="small">{priceOf(k)}</p>}
-        <a class="btn ghost" href={vendorUrl(k, sid)} rel={vendorRel(k)} target="_blank">Visit {vendors[k].name}</a>
+        <div>
+          <div class="v-top"><span class="v-mono" aria-hidden="true">{vendors[k].name.charAt(0)}</span><span class="v-fit">{k === 'gusto' ? 'US payroll' : k === 'airwallex' ? 'Cross-border payouts' : 'Global EOR'}</span></div>
+          <div class="nm">{vendors[k].name}</div>
+          <p>{blurb[k]}</p>
+          {priceOf(k) && <div class="v-price"><b>Public starting price</b>{priceOf(k)}</div>}
+        </div>
+        <a class="btn ghost" href={vendorUrl(k, sid)} rel={vendorRel(k)} target="_blank" data-partner={k} data-cta-slot="vendor-card" data-page={sid}>Visit {vendors[k].name} &rarr;</a>
       </div>
     ))}
   </div>

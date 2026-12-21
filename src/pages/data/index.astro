@@ -1,0 +1,148 @@
+---
+import Base from '../../layouts/Base.astro';
+import dataset from '../../../public/data/employer-cost-dataset.json';
+const rows = (dataset.records as any[]).filter((r) => true);
+const fmt = (v: any) => (v === undefined || v === null || v === '' ? '—' : typeof v === 'number' ? new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: v % 1 ? 2 : 0 }).format(v) : String(v));
+const datasetLd = {"@context": "https://schema.org", "@type": "Dataset", "name": "HireCostIndex Employer Cost Dataset", "description": "Statutory employer payroll contributions and mandatory extra payments for 10 countries and 5 US states plus US federal employer taxes, with rates, thresholds, caps, agencies, official source URLs and last-verified dates.", "url": "https://hirecostindex.com/data/", "creator": {"@type": "Organization", "name": "Cane Capital LLC"}, "publisher": {"@type": "Organization", "name": "Cane Capital LLC", "url": "https://hirecostindex.com/"}, "license": "https://hirecostindex.com/terms/", "usageInfo": "https://hirecostindex.com/terms/", "isAccessibleForFree": true, "dateModified": "2026-12-20", "keywords": ["employer cost data", "payroll tax dataset", "statutory employer contributions"], "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://hirecostindex.com/data/employer-cost-dataset.json"}, {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://hirecostindex.com/data/employer-cost-dataset.csv"}]};
+---
+<Base title="Employer Cost Dataset (JSON & CSV) | HireCostIndex" description="Download the HireCostIndex open dataset: statutory employer payroll contributions for 10 countries and 5 US states, with official source URLs and last-verified dates. Free JSON and CSV from Cane Capital LLC." path="/data/" jsonLd={[datasetLd]}>
+  <div class="page-hero"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Open Data</nav>
+  <div class="eyebrow">Open Data · Primary-Source Dataset</div>
+  <h1>HireCostIndex Open Dataset</h1>
+  <p class="lede">Machine-readable statutory employer payroll contributions for 10 countries and 5 US states. Every record carries its official source URL and the date it was last verified. Free to download as JSON or CSV and free to cite with attribution.</p>
+  </div></div>
+
+  <div class="od-meta">
+    <div><span>Records</span><b>75</b></div>
+    <div><span>Last verified</span><b>December 20, 2026</b></div>
+    <div><span>Publisher</span><b>Cane Capital LLC</b></div>
+    <div><span>Formats</span><b>JSON · CSV</b></div>
+  </div>
+
+  <h2 id="downloads">Download the dataset</h2>
+  <div class="od-dl">
+    <div class="od-card">
+      <span class="od-fmt">JSON</span>
+      <h3>employer-cost-dataset.json</h3>
+      <p>Full dataset with metadata, methodology, license note and nested source lists. Best for apps, notebooks and AI tools.</p>
+      <div class="od-actions"><a class="od-btn" href="/data/employer-cost-dataset.json" download>Download JSON</a><a class="od-btn alt" href="/data/employer-cost-dataset.json">View in browser</a></div>
+    </div>
+    <div class="od-card">
+      <span class="od-fmt">CSV</span>
+      <h3>employer-cost-dataset.csv</h3>
+      <p>Flat table with one row per record and source URLs in a single column. Opens in Excel, Google Sheets or any data tool.</p>
+      <div class="od-actions"><a class="od-btn" href="/data/employer-cost-dataset.csv" download>Download CSV</a><a class="od-btn alt" href="/data/employer-cost-dataset.csv">View in browser</a></div>
+    </div>
+  </div>
+
+  <h2 id="preview">Dataset preview</h2>
+  <p class="small">Download the files above for every field, note and source list.</p>
+  <div class="od-table-wrap">
+    <table class="od-table">
+      <thead><tr><th scope="col">Jurisdiction</th><th scope="col">Contribution / payment</th><th scope="col">Rate / basis</th><th scope="col">Agency</th><th scope="col">Last verified</th></tr></thead>
+      <tbody>
+        {rows.map((r) => (<tr><td>{r.jurisdiction ?? ""}</td><td>{r.item ?? ""}</td><td>{r.rateLabel ?? ""}</td><td>{r.agency ?? ""}</td><td>{r.lastVerifiedDate ?? ""}</td></tr>))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="methodology">Methodology &amp; verification</h2>
+  <p>Each row is one statutory contribution or mandatory payment exactly as recorded in the calculator data files used by HireCostIndex. Rates are decimals (0.062 = 6.2%). Thresholds and caps are annual amounts in the jurisdiction currency unless the rate label says otherwise. Every row lists the official source URLs used to verify it.</p>
+  <ul>
+    <li><strong>Primary sources only:</strong> figures are compiled from official government, agency or vendor pricing pages, listed below.</li>
+    <li><strong>Verification date:</strong> every record shows <code>lastVerifiedDate</code>; this release was last verified December 20, 2026. Rates change, so confirm with the cited source before relying on a figure.</li>
+    <li><strong>Update cadence:</strong> the dataset is regenerated from the same verified data files that power the HireCostIndex calculators whenever those figures are re-verified.</li>
+    <li><strong>Corrections:</strong> see <a href="/about/">About &amp; Methodology</a> and our <a href="/terms/">Terms of Use</a>.</li>
+  </ul>
+
+  <h2 id="license">License &amp; citation</h2>
+  <p>Free to cite, quote and reuse with attribution to the site name and a link to its /data/ page. Figures are informational estimates compiled from the cited primary sources; underlying government publications remain subject to their publishers' terms. See the site Terms of Use.</p>
+  <p>Suggested citation: <em>HireCostIndex (2026). HireCostIndex Employer Cost Dataset. Cane Capital LLC. https://hirecostindex.com/data/</em></p>
+
+  <h2 id="sources">Primary sources cited in this dataset</h2>
+  <ul class="od-src">
+        <li><a href="https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee" target="_blank" rel="noopener">ATO — Super guarantee rates and maximum contribution base</a></li>
+        <li><a href="https://www.ato.gov.au/businesses-and-organisations/super-for-employers/paying-super-on-payday/what-payments-are-qualifying-earnings" target="_blank" rel="noopener">ATO — What payments are qualifying earnings</a></li>
+        <li><a href="https://www.bundesgesundheitsministerium.de/beitraege" target="_blank" rel="noopener">BMG — Beiträge der gesetzlichen Krankenversicherung</a></li>
+        <li><a href="https://www.bundesgesundheitsministerium.de/themen/pflege/online-ratgeber-pflege/die-pflegeversicherung/finanzierung" target="_blank" rel="noopener">BMG — Finanzierung der Pflegeversicherung</a></li>
+        <li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724" target="_blank" rel="noopener">BOE — Ley General de la Seguridad Social, DA 61ª tarifa de primas AT/EP 2026</a></li>
+        <li><a href="https://www.boe.es/buscar/pdf/2026/BOE-A-2026-7296-consolidado.pdf" target="_blank" rel="noopener">BOE — Orden PJC/297/2026, cotización 2026</a></li>
+        <li><a href="https://www.canada.ca/en/services/benefits/publicpensions/cpp/contributions.html" target="_blank" rel="noopener">Canada.ca — Contributions to the Canada Pension Plan</a></li>
+        <li><a href="https://www.gob.mx/conasami/articulos/incremento-a-los-salarios-minimos-para-2026?idiom=es" target="_blank" rel="noopener">CONASAMI — Incremento a los salarios mínimos para 2026</a></li>
+        <li><a href="https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm" target="_blank" rel="noopener">Constituição Federal art. 7º, XVII (Planalto)</a></li>
+        <li><a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html" target="_blank" rel="noopener">CRA — CPP contribution rates, maximums and exemptions</a></li>
+        <li><a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/employment-insurance-ei/ei-premium-rates-maximums.html" target="_blank" rel="noopener">CRA — EI premium rates and maximums</a></li>
+        <li><a href="https://labor.delaware.gov/divisions/unemployment-insurance/employer-services/" target="_blank" rel="noopener">Delaware DOL — Employer Services</a></li>
+        <li><a href="https://www.deutsche-rentenversicherung.de/DRV/DE/Ueber-uns-und-Presse/Presse/Pressemitteilungen/Pressemitteilungen-aktuell/2026/2026-12-14-rv-aenderungen-2027" target="_blank" rel="noopener">Deutsche Rentenversicherung — Änderungen zum 1. Januar 2027 (14 Dec 2026)</a></li>
+        <li><a href="https://edd.ca.gov/en/payroll_taxes/rates_and_withholding/" target="_blank" rel="noopener">EDD — Rates and Withholding</a></li>
+        <li><a href="https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/08/Annual-Report-2024-25.pdf" target="_blank" rel="noopener">EPFO Annual Report 2024-25</a></li>
+        <li><a href="https://www.viipl.org/assets/NotificationCirculation/EPF/Contribution-Rate-details.pdf" target="_blank" rel="noopener">EPFO present rates of contribution (contribution rate details)</a></li>
+        <li><a href="https://esic.gov.in/contribution" target="_blank" rel="noopener">ESIC — Contribution</a></li>
+        <li><a href="https://www.esic.gov.in/coverage" target="_blank" rel="noopener">ESIC — Coverage</a></li>
+        <li><a href="https://floridarevenue.com/taxes/taxesfees/Pages/rt_rate.aspx" target="_blank" rel="noopener">Florida Department of Revenue — Reemployment Tax Rate Information</a></li>
+        <li><a href="https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027" target="_blank" rel="noopener">GOV.UK — Rates and thresholds for employers 2026 to 2027</a></li>
+        <li><a href="https://www.gov.uk/government/publications/review-of-the-automatic-enrolment-earnings-trigger-and-qualifying-earnings-band-for-202627" target="_blank" rel="noopener">GOV.UK — Review of the AE earnings trigger and qualifying earnings band for 2026/27</a></li>
+        <li><a href="https://www.gov.uk/workplace-pensions/what-you-your-employer-and-the-government-pay" target="_blank" rel="noopener">GOV.UK — Workplace pensions: what you, your employer and the government pay</a></li>
+        <li><a href="https://inegi.org.mx/contenidos/saladeprensa/boletines/2026/uma/uma2026.pdf" target="_blank" rel="noopener">INEGI — UMA 2026</a></li>
+        <li><a href="https://portalmx.infonavit.org.mx/wps/portal/infonavitmx/mx2/patrones/centro_ayuda/preguntas_frecuentes/home_patrones" target="_blank" rel="noopener">INFONAVIT — Preguntas frecuentes para patrones</a></li>
+        <li><a href="https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal" target="_blank" rel="noopener">INSS — Tabela de contribuição mensal 2026</a></li>
+        <li><a href="https://www.irs.gov/publications/p15" target="_blank" rel="noopener">IRS — Publication 15 (Employer's Tax Guide)</a></li>
+        <li><a href="https://www.irs.gov/taxtopics/tc759" target="_blank" rel="noopener">IRS — Topic no. 759, FUTA</a></li>
+        <li><a href="https://www.planalto.gov.br/ccivil_03/leis/l4090.htm" target="_blank" rel="noopener">Lei 4.090/1962 — 13th salary (Planalto)</a></li>
+        <li><a href="https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm" target="_blank" rel="noopener">Lei 8.036/1990 — FGTS (Planalto)</a></li>
+        <li><a href="https://www.planalto.gov.br/ccivil_03/leis/l8212cons.htm" target="_blank" rel="noopener">Lei 8.212/1991 art. 22 (Planalto)</a></li>
+        <li><a href="https://www.planalto.gov.br/ccivil_03/leis/l9424.htm" target="_blank" rel="noopener">Lei 9.424/1996 art. 15 — salário-educação (Planalto)</a></li>
+        <li><a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf" target="_blank" rel="noopener">Ley del Seguro Social (Cámara de Diputados, última reforma DOF 15-01-2026)</a></li>
+        <li><a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf" target="_blank" rel="noopener">Ley Federal del Trabajo (Cámara de Diputados)</a></li>
+        <li><a href="https://dol.ny.gov/bizserve/ui/prg/rate/wbarchive" target="_blank" rel="noopener">NY DOL — UI wage base archive</a></li>
+        <li><a href="https://dol.ny.gov/unemployment-insurance-rate-information" target="_blank" rel="noopener">NY DOL — Unemployment Insurance Rate Information</a></li>
+        <li><a href="https://www.tax.ny.gov/forms/publications/wt/nys50.htm" target="_blank" rel="noopener">NYS Tax Department — NYS-50 Employer's Guide (2026)</a></li>
+        <li><a href="https://www.payrolltax.gov.au/harmonisation" target="_blank" rel="noopener">Payroll Tax Australia — harmonisation resources</a></li>
+        <li><a href="https://www.philhealth.gov.ph/advisories/2025/PA2025-0002.pdf" target="_blank" rel="noopener">PhilHealth Advisory No. 2025-0002 — Premium contribution for direct contributors</a></li>
+        <li><a href="https://mojeppk.pl/strefa-wiedzy/ile-wynosi-wplata-podstawowa-pracodawcy-a-ile-pracownika" target="_blank" rel="noopener">Portal PPK — Wpłata podstawowa pracodawcy i pracownika</a></li>
+        <li><a href="https://pco.gov.ph/other_releases/pag-ibig-members-to-gain-more-benefits-under-new-rates-starting-february-2024/" target="_blank" rel="noopener">Presidential Communications Office — Pag-IBIG new rates starting February 2024</a></li>
+        <li><a href="https://lawphil.net/statutes/presdecs/pd1975/pd_851_1975.html" target="_blank" rel="noopener">Presidential Decree No. 851 (Lawphil)</a></li>
+        <li><a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2314111" target="_blank" rel="noopener">Press Information Bureau — EPFO wage ceiling enhanced from ₹15,000 to ₹25,000 per month (23 Sep 2026)</a></li>
+        <li><a href="https://www.gesetze-im-internet.de/svbezgrv_2026/BJNR1160A0025.html" target="_blank" rel="noopener">Sozialversicherungsrechengrößen-Verordnung 2026 (gesetze-im-internet.de)</a></li>
+        <li><a href="https://www.ssa.gov/news/en/cola/factsheets/2026.html" target="_blank" rel="noopener">SSA — 2026 Cost-of-Living Adjustment Fact Sheet</a></li>
+        <li><a href="https://www.sss.gov.ph/sss-contribution-table/" target="_blank" rel="noopener">SSS — Contribution Table (Circular No. 2024-006, effective January 2025)</a></li>
+        <li><a href="https://www.tk.de/firmenkunden/versicherung/beitraege-faq-und-mehr/zahlen-und-grenzwerte/insolvenzgeldumlage-2047584" target="_blank" rel="noopener">Techniker Krankenkasse — Insolvenzgeldumlage 2026/2027</a></li>
+        <li><a href="https://www.twc.texas.gov/programs/unemployment-tax/new-texas-employer-information" target="_blank" rel="noopener">TWC — New Texas Employer Information</a></li>
+        <li><a href="https://www.twc.texas.gov/programs/unemployment-tax/tax-rates" target="_blank" rel="noopener">TWC — Unemployment Insurance Tax Rates</a></li>
+        <li><a href="https://www.zus.pl/pracujacy/system-ubezpieczen-spolecznych-w-polsce/finansowanie-skladek-na-ubezpieczenia-spoleczne" target="_blank" rel="noopener">ZUS — Finansowanie składek na ubezpieczenia społeczne</a></li>
+        <li><a href="https://www.zus.pl/firmy/rozliczenia-z-zus/skladki-na-ubezpieczenia/fp-fs-i-fgsp" target="_blank" rel="noopener">ZUS — FP, FS i FGŚP</a></li>
+        <li><a href="https://www.zus.pl/firmy/rozliczenia-z-zus/skladki-na-ubezpieczenia" target="_blank" rel="noopener">ZUS — Składki na ubezpieczenia (2026 limits)</a></li>
+        <li><a href="https://www.gesetze-im-internet.de/sgb_3/__341.html" target="_blank" rel="noopener">§ 341 SGB III — Beitragssatz (gesetze-im-internet.de)</a></li>
+  </ul>
+
+  <h2 id="embed">Want the calculator on your site?</h2>
+  <p>The HireCostIndex mini-calculator is free to embed. Get the copy-paste iframe code on the <a href="/embed/">embed page</a>.</p>
+
+<style is:global>
+.od-dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:8px 0 28px}
+.od-card{position:relative;display:flex;flex-direction:column;gap:10px;padding:22px 22px 20px;border-radius:var(--p-radius,14px);background:#fff;border:1px solid var(--p-line,#e3e8ef);box-shadow:var(--p-shadow)}
+.od-card::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:4px;border-radius:0 4px 4px 0;background:var(--p-accent)}
+.od-fmt{display:inline-flex;align-self:flex-start;padding:3px 10px;border-radius:999px;font-size:.72rem;font-weight:800;letter-spacing:.08em;background:var(--p-accent-soft);color:var(--p-accent-ink,var(--p-accent))}
+.od-card h3{margin:0;font-size:1.1rem}
+.od-card p{margin:0;color:var(--p-muted);font-size:.9rem;line-height:1.5}
+.od-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.od-btn{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;font-weight:700;font-size:.9rem;text-decoration:none!important;background:var(--p-cta);color:var(--p-on-cta,#fff)!important;border:1px solid transparent}
+.od-btn.alt{background:#fff;color:var(--p-ink)!important;border-color:var(--p-line2,#cbd5e1)}
+.od-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 28px}
+.od-meta div{padding:14px 16px;border-radius:12px;background:linear-gradient(160deg,var(--p-hero1),var(--p-hero2));color:#e2e8f0;border:1px solid rgba(255,255,255,.08)}
+.od-meta span{display:block;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:#94a3b8;margin-bottom:4px}
+.od-meta b{color:#fff;font-family:var(--p-display);font-size:1.05rem}
+.od-table-wrap{overflow-x:auto;border-radius:var(--p-radius,14px);border:1px solid var(--p-line,#e3e8ef);background:#fff;box-shadow:var(--p-shadow)}
+.od-table{width:100%;border-collapse:collapse;font-size:.88rem}
+.od-table th{background:var(--p-hero1);color:#e6edf6;text-align:left;padding:11px 12px;font-weight:700;white-space:nowrap}
+.od-table td{padding:10px 12px;border-top:1px solid var(--p-line,#e3e8ef);vertical-align:top}
+.od-table tr:nth-child(even) td{background:#f8fafc}
+.od-src{columns:2;column-gap:28px;padding-left:18px;font-size:.88rem}
+.od-src li{break-inside:avoid;margin:0 0 6px}
+.od-embed{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:start}
+.od-code{position:relative;background:linear-gradient(160deg,var(--p-hero1),var(--p-hero2));color:#e2e8f0;border-radius:12px;padding:16px 16px 14px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.8rem;line-height:1.55;white-space:pre-wrap;word-break:break-all;border:1px solid rgba(255,255,255,.08)}
+.od-copy{margin-top:10px;cursor:pointer}
+@media (max-width:860px){.od-dl,.od-embed{grid-template-columns:1fr}.od-meta{grid-template-columns:repeat(2,minmax(0,1fr))}.od-src{columns:1}}
+</style>
+</Base>

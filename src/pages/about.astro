@@ -5,9 +5,11 @@ const path = '/about/';
 const crumbLd = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [ { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://hirecostindex.com/' }, { '@type': 'ListItem', position: 2, name: 'About & Methodology', item: 'https://hirecostindex.com/about/' } ] };
 ---
 <Base title="About & Methodology | HireCostIndex" description="How HireCostIndex calculates statutory employer costs: primary sources, verification dates, assumptions and exclusions." path={path} jsonLd={[crumbLd]}>
+  <div class="page-hero"><div class="wrap">
   <div class="eyebrow">About</div>
   <h1>About &amp; methodology</h1>
   <p class="lede">HireCostIndex is a free benchmark of statutory employer costs, published by Cane Capital LLC. It helps founders, finance leaders and HR teams estimate what it really costs to employ someone in a given country or US state.</p>
+  </div></div>
   <h2>Primary-source standard</h2>
   <ul>
     <li>Every rate, wage ceiling, threshold and bracket comes from an official government, tax authority or social-security agency publication, or the governing statute. Each calculator page lists its sources with clickable links.</li>

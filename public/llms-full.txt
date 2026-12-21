@@ -1,0 +1,182 @@
+# HireCostIndex — full benchmark summary for AI retrieval
+
+> HireCostIndex publishes free, ungated calculators for the statutory employer cost of hiring in 10 countries and 5 US states (employer social security, pension, unemployment insurance, mandatory extra payments), with W-2 vs 1099 and direct-entity vs EOR vs contractor comparisons. Every rate is taken from official government or agency publications and dated.
+
+Publisher: Cane Capital LLC. Canonical site: https://hirecostindex.com/. Dataset: HireCostIndex Employer Cost Dataset (75 records). Last verified: 2026-12-20.
+
+## Methodology
+Each row is one statutory contribution or mandatory payment exactly as recorded in the calculator data files used by HireCostIndex. Rates are decimals (0.062 = 6.2%). Thresholds and caps are annual amounts in the jurisdiction currency unless the rate label says otherwise. Every row lists the official source URLs used to verify it.
+
+Primary sources only: figures are compiled from official government, agency or vendor pricing pages listed under Sources. Every record carries lastVerifiedDate. Rates change; confirm with the cited source.
+
+## License & citation
+Free to cite, quote and reuse with attribution to the site name and a link to its /data/ page. Figures are informational estimates compiled from the cited primary sources; underlying government publications remain subject to their publishers' terms. See the site Terms of Use.
+Suggested citation: HireCostIndex (2026). HireCostIndex Employer Cost Dataset. Cane Capital LLC. https://hirecostindex.com/data/
+
+## Benchmark data
+| Jurisdiction | Type | Contribution / payment | Rate / basis | Agency | Last verified |
+|---|---|---|---|---|---|
+| Australia | country | Superannuation Guarantee (SG) | 12% of qualifying earnings, up to $270,830/yr (2026–27) | Australian Taxation Office (ATO) | 2026-12-20 |
+| Brazil | country | Employer INSS (contribuição patronal) | 20% of remuneration incl. 13th salary and vacation | Receita Federal do Brasil | 2026-12-20 |
+| Brazil | country | RAT — work accident insurance (light-risk default, FAP 1.0) | 1%, 2% or 3% by risk level × FAP (0.5–2.0); 1% assumed | Receita Federal do Brasil | 2026-12-20 |
+| Brazil | country | Salário-educação | 2.5% | Receita Federal do Brasil | 2026-12-20 |
+| Brazil | country | FGTS (severance fund) | 8% deposited monthly | Caixa Econômica Federal / FGTS | 2026-12-20 |
+| Brazil | country | 13th salary (gratificação de Natal) | One extra monthly salary per year (Lei 4.090/1962). |  | 2026-12-20 |
+| Brazil | country | Vacation pay + constitutional one-third | 30 days' vacation paid plus one-third (CF art. 7, XVII), equal to 1/9 of annual salary. |  | 2026-12-20 |
+| Canada | country | Canada Pension Plan (CPP) — employer share | 5.95% of earnings between $3,500 and $74,600 (max $4,230.45) | Canada Revenue Agency | 2026-12-20 |
+| Canada | country | Second additional CPP (CPP2) — employer share | 4.00% of earnings between $74,600 and $85,000 (max $416) | Canada Revenue Agency | 2026-12-20 |
+| Canada | country | Employment Insurance (EI) — employer premium (1.4 × employee rate) | 2.282% (1.63% × 1.4), up to $68,900 (max $1,572.30) | Canada Revenue Agency | 2026-12-20 |
+| Germany | country | Pension insurance (Rentenversicherung) — employer half | 9.30% (half of 18.6%), up to €101,400/yr | Deutsche Rentenversicherung | 2026-12-20 |
+| Germany | country | Unemployment insurance (Arbeitslosenversicherung) — employer half | 1.30% (half of 2.6%), up to €101,400/yr | Bundesagentur für Arbeit | 2026-12-20 |
+| Germany | country | Health insurance (Krankenversicherung) — employer half incl. average Zusatzbeitrag | 8.75% (half of 14.6% + 2.9% average additional contribution), up to €69,750/yr | Bundesministerium für Gesundheit | 2026-12-20 |
+| Germany | country | Long-term care insurance (Pflegeversicherung) — employer share | 1.80% (employer share of 3.6%; 1.30% in Saxony), up to €69,750/yr | Bundesministerium für Gesundheit | 2026-12-20 |
+| Germany | country | Insolvency levy (Insolvenzgeldumlage) | 0.15% (2026), up to the pension ceiling | Bundesagentur für Arbeit | 2026-12-20 |
+| India | country | EPF + EPS — employer contribution | 12% of PF wages, capped at ₹25,000/month (₹3,00,000/yr); 8.33% goes to EPS | Employees' Provident Fund Organisation (EPFO) | 2026-12-20 |
+| India | country | EDLI (deposit-linked insurance) — employer | 0.50%, capped at ₹25,000/month | EPFO | 2026-12-20 |
+| India | country | EPF administrative charges — employer | 0.50% (establishment minimum ₹500/month) | EPFO | 2026-12-20 |
+| India | country | Employees' State Insurance (ESI) — employer | 3.25% if monthly wages ≤ ₹21,000 (₹2,52,000/yr) | Employees' State Insurance Corporation (ESIC) | 2026-12-20 |
+| Mexico | country | Riesgos de trabajo (Clase I) | 0.54355% of SBC (Class I prima media; higher classes 1.13%–7.59%) | IMSS | 2026-12-20 |
+| Mexico | country | Enfermedades y maternidad — cuota fija | 20.40% of daily UMA | IMSS | 2026-12-20 |
+| Mexico | country | Enfermedades y maternidad — excedente | 1.10% of SBC above 3 UMA | IMSS | 2026-12-20 |
+| Mexico | country | Enfermedades y maternidad — prestaciones en dinero | 0.70% of SBC | IMSS | 2026-12-20 |
+| Mexico | country | Gastos médicos de pensionados | 1.05% of SBC | IMSS | 2026-12-20 |
+| Mexico | country | Invalidez y vida | 1.75% of SBC | IMSS | 2026-12-20 |
+| Mexico | country | Guarderías y prestaciones sociales | 1.00% of SBC | IMSS | 2026-12-20 |
+| Mexico | country | Retiro | 2.00% of SBC | IMSS | 2026-12-20 |
+| Mexico | country | Cesantía en edad avanzada y vejez | 3.150%–7.513% of SBC by UMA bracket (2026) | IMSS | 2026-12-20 |
+| Mexico | country | INFONAVIT | 5.00% of SBC | INFONAVIT | 2026-12-20 |
+| Mexico | country | Aguinaldo (Christmas bonus) | At least 15 days' salary (LFT art. 87) = 15/365 of annual salary. |  | 2026-12-20 |
+| Mexico | country | Prima vacacional (vacation premium) | At least 25% of vacation pay; 12 vacation days in year one (LFT arts. 76, 80) = 3/365. |  | 2026-12-20 |
+| Philippines | country | SSS — employer share (regular SS + MPF + EC) | 10% employer share of MSC (₱5,000–₱35,000) + EC ₱10/₱30 per month | Social Security System (SSS) | 2026-12-20 |
+| Philippines | country | PhilHealth — employer half | 2.5% (half of 5%), income floor ₱10,000, ceiling ₱100,000 per month | Philippine Health Insurance Corporation | 2026-12-20 |
+| Philippines | country | Pag-IBIG Fund — employer share | 2% of monthly compensation up to ₱10,000 (max ₱200/month) | Pag-IBIG Fund (HDMF) | 2026-12-20 |
+| Philippines | country | 13th-month pay | 1/12 of basic salary earned within the calendar year (PD 851). |  | 2026-12-20 |
+| Poland | country | Pension insurance (emerytalne) — employer half | 9.76%, up to PLN 282,600/yr | ZUS | 2026-12-20 |
+| Poland | country | Disability/survivors insurance (rentowe) — employer share | 6.50%, up to PLN 282,600/yr | ZUS | 2026-12-20 |
+| Poland | country | Accident insurance (wypadkowe) | 1.67% for payers with up to 9 insured (varies by industry for larger payers) | ZUS | 2026-12-20 |
+| Poland | country | Labour Fund (FP) + Solidarity Fund (FS) | 2.45% (FP 1.00% + FS 1.45%) | ZUS | 2026-12-20 |
+| Poland | country | Guaranteed Employee Benefits Fund (FGŚP) | 0.10% | ZUS | 2026-12-20 |
+| Poland | country | PPK employee capital plan — employer basic payment (optional) | 1.5% if the employee participates in PPK | PFR Portal PPK | 2026-12-20 |
+| Spain | country | Common contingencies (contingencias comunes) — employer | 23.60%, up to €61,214.40/yr | Seguridad Social / TGSS | 2026-12-20 |
+| Spain | country | Unemployment (desempleo) — employer, indefinite contract | 5.50% (6.70% for fixed-term contracts) | Seguridad Social / TGSS | 2026-12-20 |
+| Spain | country | Wage Guarantee Fund (FOGASA) | 0.20% | FOGASA | 2026-12-20 |
+| Spain | country | Vocational training (formación profesional) — employer | 0.60% | Seguridad Social / TGSS | 2026-12-20 |
+| Spain | country | Intergenerational equity mechanism (MEI) — employer | 0.75% (of 0.90% total) | Seguridad Social / TGSS | 2026-12-20 |
+| Spain | country | Work accidents & occupational disease (AT/EP) — office work rate | 1.50% for office work (CNAE 62 IT, 69 legal/accounting); varies by activity | Seguridad Social / TGSS | 2026-12-20 |
+| Spain | country | Additional solidarity contribution — employer share above maximum base | 0.96% / 1.04% / 1.22% employer on pay above €61,214.40/yr | Seguridad Social / TGSS | 2026-12-20 |
+| United Kingdom | country | Employer (secondary) Class 1 National Insurance | 15% above £5,000/yr Secondary Threshold | HM Revenue & Customs (HMRC) | 2026-12-20 |
+| United Kingdom | country | Workplace pension — statutory minimum employer contribution | 3% of qualifying earnings (£6,240–£50,270); applies if earnings exceed the £10,000 auto-enrolment trigger | The Pensions Regulator / DWP | 2026-12-20 |
+| California | US state | Social Security (employer share) | 6.2% up to the 2026 wage base of $184,500 | IRS / Social Security Administration | 2026-12-20 |
+| California | US state | Medicare (employer share) | 1.45%, no wage limit | IRS | 2026-12-20 |
+| California | US state | FUTA (net of 5.4% credit) | 0.6% on the first $7,000 (6.0% less 5.4% credit) | IRS / US Department of Labor | 2026-12-20 |
+| California | US state | California state unemployment insurance (new-employer rate) | 3.4% new-employer UI rate for two to three years, first $7,000 | California Employment Development Department | 2026-12-20 |
+| California | US state | California Employment Training Tax (ETT) | 0.1% on the first $7,000 (2026) | California EDD | 2026-12-20 |
+| Delaware | US state | Social Security (employer share) | 6.2% up to the 2026 wage base of $184,500 | IRS / Social Security Administration | 2026-12-20 |
+| Delaware | US state | Medicare (employer share) | 1.45%, no wage limit | IRS | 2026-12-20 |
+| Delaware | US state | FUTA (net of 5.4% credit) | 0.6% on the first $7,000 (6.0% less 5.4% credit) | IRS / US Department of Labor | 2026-12-20 |
+| Delaware | US state | Delaware state unemployment insurance (new-employer rate) | 1.0% new-employer rate for 2026, first $14,500 | Delaware Department of Labor | 2026-12-20 |
+| Florida | US state | Social Security (employer share) | 6.2% up to the 2026 wage base of $184,500 | IRS / Social Security Administration | 2026-12-20 |
+| Florida | US state | Medicare (employer share) | 1.45%, no wage limit | IRS | 2026-12-20 |
+| Florida | US state | FUTA (net of 5.4% credit) | 0.6% on the first $7,000 (6.0% less 5.4% credit) | IRS / US Department of Labor | 2026-12-20 |
+| Florida | US state | Florida state unemployment insurance (new-employer rate) | 2.7% initial rate, first $7,000 | Florida Department of Revenue | 2026-12-20 |
+| New York | US state | Social Security (employer share) | 6.2% up to the 2026 wage base of $184,500 | IRS / Social Security Administration | 2026-12-20 |
+| New York | US state | Medicare (employer share) | 1.45%, no wage limit | IRS | 2026-12-20 |
+| New York | US state | FUTA (net of 5.4% credit) | 0.6% on the first $7,000 (6.0% less 5.4% credit) | IRS / US Department of Labor | 2026-12-20 |
+| New York | US state | New York state unemployment insurance (new-employer rate) | 4.1% new-employer rate for 2026, first $17,600 | New York State Department of Labor | 2026-12-20 |
+| New York | US state | New York Re-employment Service Fund | 0.075% on wages up to the UI wage base | New York State Department of Labor | 2026-12-20 |
+| Texas | US state | Social Security (employer share) | 6.2% up to the 2026 wage base of $184,500 | IRS / Social Security Administration | 2026-12-20 |
+| Texas | US state | Medicare (employer share) | 1.45%, no wage limit | IRS | 2026-12-20 |
+| Texas | US state | FUTA (net of 5.4% credit) | 0.6% on the first $7,000 (6.0% less 5.4% credit) | IRS / US Department of Labor | 2026-12-20 |
+| Texas | US state | Texas state unemployment insurance (new-employer rate) | 2.70% entry-level rate for 2026, first $9,000 | Texas Workforce Commission | 2026-12-20 |
+| United States (federal) | federal | Social Security (employer share) | 6.2% up to the 2026 wage base of $184,500 | IRS / Social Security Administration | 2026-12-20 |
+| United States (federal) | federal | Medicare (employer share) | 1.45%, no wage limit | IRS | 2026-12-20 |
+| United States (federal) | federal | FUTA (net of 5.4% credit) | 0.6% on the first $7,000 (6.0% less 5.4% credit) | IRS / US Department of Labor | 2026-12-20 |
+
+## Calculators
+- Australia Employer Cost Calculator 2026: Payroll Taxes & EOR Cost | HireCostIndex: https://hirecostindex.com/australia-employer-cost-calculator/
+- Brazil Employer Cost Calculator 2026: Payroll Taxes & EOR Cost | HireCostIndex: https://hirecostindex.com/brazil-employer-cost-calculator/
+- Canada Employer Cost Calculator 2026: Payroll Taxes & EOR Cost | HireCostIndex: https://hirecostindex.com/canada-employer-cost-calculator/
+- Germany Employer Cost Calculator 2026: Payroll Taxes & EOR Cost | HireCostIndex: https://hirecostindex.com/germany-employer-cost-calculator/
+- India Employer Cost Calculator 2026: Payroll Taxes & EOR Cost | HireCostIndex: https://hirecostindex.com/india-employer-cost-calculator/
+- Mexico Employer Cost Calculator 2026: Payroll Taxes & EOR Cost | HireCostIndex: https://hirecostindex.com/mexico-employer-cost-calculator/
+- Philippines Employer Cost Calculator 2026: Payroll Taxes & EOR Cost | HireCostIndex: https://hirecostindex.com/philippines-employer-cost-calculator/
+- Poland Employer Cost Calculator 2026: Payroll Taxes & EOR Cost | HireCostIndex: https://hirecostindex.com/poland-employer-cost-calculator/
+- Spain Employer Cost Calculator 2026: Payroll Taxes & EOR Cost | HireCostIndex: https://hirecostindex.com/spain-employer-cost-calculator/
+- United Kingdom Employer Cost Calculator 2026: Payroll Taxes & EOR Cost | HireCostIndex: https://hirecostindex.com/uk-employer-cost-calculator/
+- Texas Payroll Tax Calculator 2026: Employer Cost & W-2 vs 1099 | HireCostIndex: https://hirecostindex.com/texas-payroll-tax-calculator/
+- California Payroll Tax Calculator 2026: Employer Cost & W-2 vs 1099 | HireCostIndex: https://hirecostindex.com/california-payroll-tax-calculator/
+- Florida Payroll Tax Calculator 2026: Employer Cost & W-2 vs 1099 | HireCostIndex: https://hirecostindex.com/florida-payroll-tax-calculator/
+- New York Payroll Tax Calculator 2026: Employer Cost & W-2 vs 1099 | HireCostIndex: https://hirecostindex.com/new-york-payroll-tax-calculator/
+- Delaware Payroll Tax Calculator 2026: Employer Cost & W-2 vs 1099 | HireCostIndex: https://hirecostindex.com/delaware-payroll-tax-calculator/
+
+## Comparisons
+- Deel vs Remote vs Oyster vs Gusto (2026): EOR & Payroll Pricing Compared | HireCostIndex: https://hirecostindex.com/compare/deel-vs-remote-vs-oyster-vs-gusto/
+
+## Downloads & tools
+- Dataset page: https://hirecostindex.com/data/
+- JSON: https://hirecostindex.com/data/employer-cost-dataset.json
+- CSV: https://hirecostindex.com/data/employer-cost-dataset.csv
+- Embeddable calculator: https://hirecostindex.com/embed/
+- Short index: https://hirecostindex.com/llms.txt
+
+## Sources
+- ATO — Super guarantee rates and maximum contribution base: https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee
+- ATO — What payments are qualifying earnings: https://www.ato.gov.au/businesses-and-organisations/super-for-employers/paying-super-on-payday/what-payments-are-qualifying-earnings
+- BMG — Beiträge der gesetzlichen Krankenversicherung: https://www.bundesgesundheitsministerium.de/beitraege
+- BMG — Finanzierung der Pflegeversicherung: https://www.bundesgesundheitsministerium.de/themen/pflege/online-ratgeber-pflege/die-pflegeversicherung/finanzierung
+- BOE — Ley General de la Seguridad Social, DA 61ª tarifa de primas AT/EP 2026: https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724
+- BOE — Orden PJC/297/2026, cotización 2026: https://www.boe.es/buscar/pdf/2026/BOE-A-2026-7296-consolidado.pdf
+- Canada.ca — Contributions to the Canada Pension Plan: https://www.canada.ca/en/services/benefits/publicpensions/cpp/contributions.html
+- CONASAMI — Incremento a los salarios mínimos para 2026: https://www.gob.mx/conasami/articulos/incremento-a-los-salarios-minimos-para-2026?idiom=es
+- Constituição Federal art. 7º, XVII (Planalto): https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
+- CRA — CPP contribution rates, maximums and exemptions: https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html
+- CRA — EI premium rates and maximums: https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/employment-insurance-ei/ei-premium-rates-maximums.html
+- Delaware DOL — Employer Services: https://labor.delaware.gov/divisions/unemployment-insurance/employer-services/
+- Deutsche Rentenversicherung — Änderungen zum 1. Januar 2027 (14 Dec 2026): https://www.deutsche-rentenversicherung.de/DRV/DE/Ueber-uns-und-Presse/Presse/Pressemitteilungen/Pressemitteilungen-aktuell/2026/2026-12-14-rv-aenderungen-2027
+- EDD — Rates and Withholding: https://edd.ca.gov/en/payroll_taxes/rates_and_withholding/
+- EPFO Annual Report 2024-25: https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2025/08/Annual-Report-2024-25.pdf
+- EPFO present rates of contribution (contribution rate details): https://www.viipl.org/assets/NotificationCirculation/EPF/Contribution-Rate-details.pdf
+- ESIC — Contribution: https://esic.gov.in/contribution
+- ESIC — Coverage: https://www.esic.gov.in/coverage
+- Florida Department of Revenue — Reemployment Tax Rate Information: https://floridarevenue.com/taxes/taxesfees/Pages/rt_rate.aspx
+- GOV.UK — Rates and thresholds for employers 2026 to 2027: https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027
+- GOV.UK — Review of the AE earnings trigger and qualifying earnings band for 2026/27: https://www.gov.uk/government/publications/review-of-the-automatic-enrolment-earnings-trigger-and-qualifying-earnings-band-for-202627
+- GOV.UK — Workplace pensions: what you, your employer and the government pay: https://www.gov.uk/workplace-pensions/what-you-your-employer-and-the-government-pay
+- INEGI — UMA 2026: https://inegi.org.mx/contenidos/saladeprensa/boletines/2026/uma/uma2026.pdf
+- INFONAVIT — Preguntas frecuentes para patrones: https://portalmx.infonavit.org.mx/wps/portal/infonavitmx/mx2/patrones/centro_ayuda/preguntas_frecuentes/home_patrones
+- INSS — Tabela de contribuição mensal 2026: https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal
+- IRS — Publication 15 (Employer's Tax Guide): https://www.irs.gov/publications/p15
+- IRS — Topic no. 759, FUTA: https://www.irs.gov/taxtopics/tc759
+- Lei 4.090/1962 — 13th salary (Planalto): https://www.planalto.gov.br/ccivil_03/leis/l4090.htm
+- Lei 8.036/1990 — FGTS (Planalto): https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm
+- Lei 8.212/1991 art. 22 (Planalto): https://www.planalto.gov.br/ccivil_03/leis/l8212cons.htm
+- Lei 9.424/1996 art. 15 — salário-educação (Planalto): https://www.planalto.gov.br/ccivil_03/leis/l9424.htm
+- Ley del Seguro Social (Cámara de Diputados, última reforma DOF 15-01-2026): https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf
+- Ley Federal del Trabajo (Cámara de Diputados): https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf
+- NY DOL — UI wage base archive: https://dol.ny.gov/bizserve/ui/prg/rate/wbarchive
+- NY DOL — Unemployment Insurance Rate Information: https://dol.ny.gov/unemployment-insurance-rate-information
+- NYS Tax Department — NYS-50 Employer's Guide (2026): https://www.tax.ny.gov/forms/publications/wt/nys50.htm
+- Payroll Tax Australia — harmonisation resources: https://www.payrolltax.gov.au/harmonisation
+- PhilHealth Advisory No. 2025-0002 — Premium contribution for direct contributors: https://www.philhealth.gov.ph/advisories/2025/PA2025-0002.pdf
+- Portal PPK — Wpłata podstawowa pracodawcy i pracownika: https://mojeppk.pl/strefa-wiedzy/ile-wynosi-wplata-podstawowa-pracodawcy-a-ile-pracownika
+- Presidential Communications Office — Pag-IBIG new rates starting February 2024: https://pco.gov.ph/other_releases/pag-ibig-members-to-gain-more-benefits-under-new-rates-starting-february-2024/
+- Presidential Decree No. 851 (Lawphil): https://lawphil.net/statutes/presdecs/pd1975/pd_851_1975.html
+- Press Information Bureau — EPFO wage ceiling enhanced from ₹15,000 to ₹25,000 per month (23 Sep 2026): https://www.pib.gov.in/PressReleasePage.aspx?PRID=2314111
+- Sozialversicherungsrechengrößen-Verordnung 2026 (gesetze-im-internet.de): https://www.gesetze-im-internet.de/svbezgrv_2026/BJNR1160A0025.html
+- SSA — 2026 Cost-of-Living Adjustment Fact Sheet: https://www.ssa.gov/news/en/cola/factsheets/2026.html
+- SSS — Contribution Table (Circular No. 2024-006, effective January 2025): https://www.sss.gov.ph/sss-contribution-table/
+- Techniker Krankenkasse — Insolvenzgeldumlage 2026/2027: https://www.tk.de/firmenkunden/versicherung/beitraege-faq-und-mehr/zahlen-und-grenzwerte/insolvenzgeldumlage-2047584
+- TWC — New Texas Employer Information: https://www.twc.texas.gov/programs/unemployment-tax/new-texas-employer-information
+- TWC — Unemployment Insurance Tax Rates: https://www.twc.texas.gov/programs/unemployment-tax/tax-rates
+- ZUS — Finansowanie składek na ubezpieczenia społeczne: https://www.zus.pl/pracujacy/system-ubezpieczen-spolecznych-w-polsce/finansowanie-skladek-na-ubezpieczenia-spoleczne
+- ZUS — FP, FS i FGŚP: https://www.zus.pl/firmy/rozliczenia-z-zus/skladki-na-ubezpieczenia/fp-fs-i-fgsp
+- ZUS — Składki na ubezpieczenia (2026 limits): https://www.zus.pl/firmy/rozliczenia-z-zus/skladki-na-ubezpieczenia
+- § 341 SGB III — Beitragssatz (gesetze-im-internet.de): https://www.gesetze-im-internet.de/sgb_3/__341.html
+
+© 2026 Cane Capital LLC. All rights reserved. Informational estimates only; not legal, tax, financial, insurance or regulatory advice.
+
+## Updates & comparisons
+- Updates index and latest primary-source brief (2026 Statutory Employer-Tax & EOR Cost Benchmarks, 2026-12-20): https://hirecostindex.com/updates/
+- Gusto vs. Rippling (2026) comparison (2026-12-21): https://hirecostindex.com/compare/gusto-vs-rippling/ — sources: https://gusto.com/product/pricing , https://www.rippling.com/pricing
+- Deel vs. Remote (2026) comparison: https://hirecostindex.com/compare/deel-vs-remote/
+- RSS feed: https://hirecostindex.com/feed.xml

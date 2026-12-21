@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { vendorUrl, vendorRel, pricing } from '../../lib/links.mjs';
 import { countries, states, countryPath, statePath } from '../../lib/data.mjs';
+import NextSteps from '../../components/NextSteps.astro';
 const path = '/compare/deel-vs-remote-vs-oyster-vs-gusto/';
 const cols = [
   { key: 'deel', name: 'Deel' },
@@ -34,10 +35,12 @@ const crumbLd = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', i
 const appLd = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Team Cost Estimator: Deel vs Remote vs Oyster vs Gusto', applicationCategory: 'FinanceApplication', operatingSystem: 'Any (web browser)', url: 'https://hirecostindex.com' + path, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@type': 'Organization', name: 'Cane Capital LLC' } };
 ---
 <Base title="Deel vs Remote vs Oyster vs Gusto (2026): EOR & Payroll Pricing Compared | HireCostIndex" description="Side-by-side comparison of Deel, Remote, Oyster and Gusto: public EOR, contractor and US payroll starting prices, coverage and best-fit scenarios, with a team platform-fee estimator." path={path} jsonLd={[appLd, faqLd, crumbLd]}>
+  <div class="page-hero"><div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Comparison</nav>
   <div class="eyebrow">Vendor comparison · prices checked 20 Dec 2026</div>
   <h1>Deel vs Remote vs Oyster vs Gusto</h1>
   <p class="lede">A side-by-side look at public starting prices for global Employer of Record (EOR), contractor management and US payroll. Platform fees are only part of the cost: add statutory employer costs from our <a href="/#countries">country</a> and <a href="/#states">US state</a> calculators. <a href="/disclosure/">Affiliate disclosure</a>.</p>
+  </div></div>
 
   <div class="table-scroll">
     <table>
@@ -45,7 +48,7 @@ const appLd = { '@context': 'https://schema.org', '@type': 'SoftwareApplication'
       <tbody>
         {matrix.map((row) => <tr><td><strong>{row.label}</strong></td>{cols.map((c) => <td>{row.get(c.key)}</td>)}</tr>)}
         <tr><td><strong>Best for</strong></td>{cols.map((c) => <td>{bestFor[c.key]}</td>)}</tr>
-        <tr><td><strong>Official pricing</strong></td>{cols.map((c) => <td><a href={vendorUrl(c.key, 'compare')} rel={vendorRel(c.key)} target="_blank">Visit {c.name}</a></td>)}</tr>
+        <tr><td><strong>Official pricing</strong></td>{cols.map((c) => <td><a class="btn" style="padding:8px 12px!important;font-size:.85rem;white-space:nowrap" href={vendorUrl(c.key, 'compare')} rel={vendorRel(c.key)} target="_blank" data-partner={c.key} data-cta-slot="compare-table" data-page="compare">Visit {c.name} &rarr;</a></td>)}</tr>
       </tbody>
     </table>
   </div>
@@ -98,4 +101,5 @@ const appLd = { '@context': 'https://schema.org', '@type': 'SoftwareApplication'
     ['intl', 'contr', 'usemp'].forEach((id) => document.getElementById(id).addEventListener('input', run));
     run();
   </script>
+  <NextSteps />
 </Base>

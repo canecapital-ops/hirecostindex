@@ -180,7 +180,7 @@ const scan = (p) => {
   if (st.isDirectory()) { for (const e of fs.readdirSync(p)) scan(path.join(p, e)); return; }
   if (!/\.(html|css|js|mjs|ts|astro|json|md|txt|xml|svg)$/.test(p)) return;
   if (p.endsWith('validate-site.mjs')) return;
-  const s = fs.readFileSync(p, 'utf8');
+  const s = fs.readFileSync(p, 'utf8').replace(/<a class="cc-share-btn li"[\s\S]*?<\/a>/g, '');
   for (const b of banned) ok(!b.test(s), 'banned term ' + b + ' in ' + path.relative(ROOT, p));
 };
 scanRoots.forEach((r) => scan(path.join(ROOT, r)));

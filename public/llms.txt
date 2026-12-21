@@ -1,0 +1,45 @@
+# HireCostIndex
+
+> HireCostIndex publishes free, ungated calculators for the statutory employer cost of hiring in 10 countries and 5 US states (employer social security, pension, unemployment insurance, mandatory extra payments), with W-2 vs 1099 and direct-entity vs EOR vs contractor comparisons. Every rate is taken from official government or agency publications and dated.
+
+HireCostIndex is operated by Cane Capital LLC. All figures are informational estimates, not legal, tax, financial, insurance or regulatory advice. Dataset last verified: 2026-12-20. Cite as: "HireCostIndex, https://hirecostindex.com/" with a link.
+
+## Data & tools
+- [Open dataset page (JSON & CSV downloads, methodology, Dataset schema)](https://hirecostindex.com/data/)
+- [Dataset JSON](https://hirecostindex.com/data/employer-cost-dataset.json)
+- [Dataset CSV](https://hirecostindex.com/data/employer-cost-dataset.csv)
+- [Embeddable calculator widget + embed code](https://hirecostindex.com/embed/)
+- [Full benchmark text for AI retrieval](https://hirecostindex.com/llms-full.txt)
+
+## Calculators
+- [Australia Employer Cost Calculator 2026: Payroll Taxes & EOR Cost | HireCostIndex](https://hirecostindex.com/australia-employer-cost-calculator/)
+- [Brazil Employer Cost Calculator 2026: Payroll Taxes & EOR Cost | HireCostIndex](https://hirecostindex.com/brazil-employer-cost-calculator/)
+- [Canada Employer Cost Calculator 2026: Payroll Taxes & EOR Cost | HireCostIndex](https://hirecostindex.com/canada-employer-cost-calculator/)
+- [Germany Employer Cost Calculator 2026: Payroll Taxes & EOR Cost | HireCostIndex](https://hirecostindex.com/germany-employer-cost-calculator/)
+- [India Employer Cost Calculator 2026: Payroll Taxes & EOR Cost | HireCostIndex](https://hirecostindex.com/india-employer-cost-calculator/)
+- [Mexico Employer Cost Calculator 2026: Payroll Taxes & EOR Cost | HireCostIndex](https://hirecostindex.com/mexico-employer-cost-calculator/)
+- [Philippines Employer Cost Calculator 2026: Payroll Taxes & EOR Cost | HireCostIndex](https://hirecostindex.com/philippines-employer-cost-calculator/)
+- [Poland Employer Cost Calculator 2026: Payroll Taxes & EOR Cost | HireCostIndex](https://hirecostindex.com/poland-employer-cost-calculator/)
+- [Spain Employer Cost Calculator 2026: Payroll Taxes & EOR Cost | HireCostIndex](https://hirecostindex.com/spain-employer-cost-calculator/)
+- [United Kingdom Employer Cost Calculator 2026: Payroll Taxes & EOR Cost | HireCostIndex](https://hirecostindex.com/uk-employer-cost-calculator/)
+- [Texas Payroll Tax Calculator 2026: Employer Cost & W-2 vs 1099 | HireCostIndex](https://hirecostindex.com/texas-payroll-tax-calculator/)
+- [California Payroll Tax Calculator 2026: Employer Cost & W-2 vs 1099 | HireCostIndex](https://hirecostindex.com/california-payroll-tax-calculator/)
+- [Florida Payroll Tax Calculator 2026: Employer Cost & W-2 vs 1099 | HireCostIndex](https://hirecostindex.com/florida-payroll-tax-calculator/)
+- [New York Payroll Tax Calculator 2026: Employer Cost & W-2 vs 1099 | HireCostIndex](https://hirecostindex.com/new-york-payroll-tax-calculator/)
+- [Delaware Payroll Tax Calculator 2026: Employer Cost & W-2 vs 1099 | HireCostIndex](https://hirecostindex.com/delaware-payroll-tax-calculator/)
+
+## Comparisons
+- [Deel vs Remote vs Oyster vs Gusto (2026): EOR & Payroll Pricing Compared | HireCostIndex](https://hirecostindex.com/compare/deel-vs-remote-vs-oyster-vs-gusto/)
+
+## Updates & comparisons (freshness layer)
+- [Updates: primary-source regulatory & pricing briefs](https://hirecostindex.com/updates/): 2026 Statutory Employer-Tax & EOR Cost Benchmarks (2026-12-20)
+- [Gusto vs. Rippling (2026) head-to-head comparison](https://hirecostindex.com/compare/gusto-vs-rippling/): Gusto Simple $49/mo + $6/mo per person, Plus $80/mo + $12/mo per person, Premium $180/mo + $22/mo per person; Rippling plans start at $8 per employee per month, with a monthly base fee, custom quote (verified 2026-12-21)
+- [Deel vs. Remote (2026) head-to-head comparison](https://hirecostindex.com/compare/deel-vs-remote/)
+- [RSS 2.0 feed](https://hirecostindex.com/feed.xml)
+
+## About & legal
+- [About & methodology](https://hirecostindex.com/about/)
+- [Terms of Use](https://hirecostindex.com/terms/)
+- [Privacy Policy](https://hirecostindex.com/privacy/)
+- [Legal & Affiliate Disclosure](https://hirecostindex.com/disclosure/)
+- [Sitemap](https://hirecostindex.com/sitemap.xml)

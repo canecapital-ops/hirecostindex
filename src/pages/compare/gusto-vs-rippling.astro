@@ -1,0 +1,119 @@
+---
+import Base from '../../layouts/Base.astro';
+import { vendorUrl, vendorRel } from '../../lib/links.mjs';
+import { countries, states, countryPath, statePath } from '../../lib/data.mjs';
+import NextSteps from '../../components/NextSteps.astro';
+const path = '/compare/gusto-vs-rippling/';
+const faqs = [{"q":"How much does Gusto cost in 2026?","a":"Gusto publishes three payroll plans: Simple at $49/mo + $6/mo per person, Plus at $80/mo + $12/mo per person, and Premium at $180/mo + $22/mo per person. Gusto states it is month-to-month and you can cancel anytime."},{"q":"How much does Rippling cost in 2026?","a":"Rippling does not publish plan prices. Its official pricing page states that Rippling plans start at $8 per employee per month, with a monthly base fee, and that total cost depends on the products and services chosen; customers are asked to contact Rippling for a custom quote. Rippling Payroll pricing is likewise quoted based on the number of employees and products selected."},{"q":"Is Gusto or Rippling cheaper?","a":"It depends on your quote. Gusto's cost can be calculated directly from its published base fee plus per-person price. Rippling publishes only a starting point of $8 per employee per month plus a monthly base fee, so a like-for-like comparison requires Rippling's custom quote."},{"q":"How are contractors billed?","a":"Gusto states U.S. contractors are billed at the plan's per-person cost, only in months when they are paid, and that global contractor payments have no monthly per-contractor fee, with $5 per payment to US-based bank accounts plus possible foreign exchange variation. Rippling's pricing page does not publish contractor pricing."},{"q":"Are there startup discounts?","a":"Rippling states it offers a startup program that gives eligible US VC-backed startups free access to Rippling for 6 months, subject to funding status and stage. Gusto's pricing page checked on December 21, 2026 did not list a startup free-trial program."}];
+const jsonLd = [{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much does Gusto cost in 2026?","acceptedAnswer":{"@type":"Answer","text":"Gusto publishes three payroll plans: Simple at $49/mo + $6/mo per person, Plus at $80/mo + $12/mo per person, and Premium at $180/mo + $22/mo per person. Gusto states it is month-to-month and you can cancel anytime."}},{"@type":"Question","name":"How much does Rippling cost in 2026?","acceptedAnswer":{"@type":"Answer","text":"Rippling does not publish plan prices. Its official pricing page states that Rippling plans start at $8 per employee per month, with a monthly base fee, and that total cost depends on the products and services chosen; customers are asked to contact Rippling for a custom quote. Rippling Payroll pricing is likewise quoted based on the number of employees and products selected."}},{"@type":"Question","name":"Is Gusto or Rippling cheaper?","acceptedAnswer":{"@type":"Answer","text":"It depends on your quote. Gusto's cost can be calculated directly from its published base fee plus per-person price. Rippling publishes only a starting point of $8 per employee per month plus a monthly base fee, so a like-for-like comparison requires Rippling's custom quote."}},{"@type":"Question","name":"How are contractors billed?","acceptedAnswer":{"@type":"Answer","text":"Gusto states U.S. contractors are billed at the plan's per-person cost, only in months when they are paid, and that global contractor payments have no monthly per-contractor fee, with $5 per payment to US-based bank accounts plus possible foreign exchange variation. Rippling's pricing page does not publish contractor pricing."}},{"@type":"Question","name":"Are there startup discounts?","acceptedAnswer":{"@type":"Answer","text":"Rippling states it offers a startup program that gives eligible US VC-backed startups free access to Rippling for 6 months, subject to funding status and stage. Gusto's pricing page checked on December 21, 2026 did not list a startup free-trial program."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hirecostindex.com/"},{"@type":"ListItem","position":2,"name":"Updates","item":"https://hirecostindex.com/updates/"},{"@type":"ListItem","position":3,"name":"Gusto vs. Rippling (2026)","item":"https://hirecostindex.com/compare/gusto-vs-rippling/"}]},{"@context":"https://schema.org","@type":"WebPage","name":"Gusto vs. Rippling (2026)","url":"https://hirecostindex.com/compare/gusto-vs-rippling/","datePublished":"2026-12-21","dateModified":"2026-12-21","publisher":{"@type":"Organization","name":"Cane Capital LLC"},"citation":["https://gusto.com/product/pricing","https://www.rippling.com/pricing"]}];
+---
+<Base title={"Gusto vs. Rippling (2026): US Payroll Pricing, Plans & Contractors Compared | HireCostIndex"} description={"Head-to-head comparison of Gusto and Rippling: Gusto's published Simple, Plus and Premium plan prices, Rippling's official 'starts at $8 per employee per month' pricing and custom-quote model, contractor billing and best-fit scenarios, checked December 21, 2026."} path={"/compare/gusto-vs-rippling/"} jsonLd={jsonLd}>
+
+  <div class="page-hero"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/compare/deel-vs-remote-vs-oyster-vs-gusto/">Comparison</a> &rsaquo; Gusto vs. Rippling</nav>
+  <div class="eyebrow">Head-to-head &middot; prices checked 21 Dec 2026</div>
+  <h1>Gusto vs. Rippling: US payroll pricing, plans and contractors</h1>
+  <p class="lede">A focused side-by-side of Gusto and Rippling using each vendor's official pricing page. Gusto publishes exact plan prices; Rippling publishes a starting price and quotes each company individually. Payroll software fees are only part of the cost of a hire: add statutory employer costs from our <a href="/#states">US state</a> and <a href="/#countries">country</a> calculators. <a href="/disclosure/">Affiliate disclosure</a>.</p>
+  </div></div>
+
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Feature</th><th>Gusto</th><th>Rippling</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Pricing transparency</strong></td><td>Published plan prices (base fee + per-person monthly fee)</td><td>Custom quote; &ldquo;Choose the products you need, get per-employee pricing, see your custom quote&rdquo;</td></tr>
+        <tr><td><strong>Entry plan / starting price</strong></td><td>Simple: $49/mo + $6/mo per person</td><td>Plans start at $8 per employee per month, with a monthly base fee</td></tr>
+        <tr><td><strong>Mid-tier plan</strong></td><td>Plus: $80/mo + $12/mo per person</td><td>Not published; modular, most products priced per employee per month</td></tr>
+        <tr><td><strong>Top plan</strong></td><td>Premium: $180/mo + $22/mo per person</td><td>Not published; contact Rippling for a custom quote</td></tr>
+        <tr><td><strong>Payroll pricing</strong></td><td>Unlimited payrolls per month on every plan; tax filings and payments included</td><td>Depends on the number of employees and products selected; custom quote</td></tr>
+        <tr><td><strong>Multi-state payroll</strong></td><td>Included with Plus and Premium; multi-location payroll included with Premium</td><td>Not stated on the pricing page checked</td></tr>
+        <tr><td><strong>Contractors</strong></td><td>U.S. contractors billed at the plan per-person cost, only in months paid; global contractor payments in 120+ countries, $5 per payment to US-based bank accounts</td><td>Not published on the pricing page checked</td></tr>
+        <tr><td><strong>Contract terms</strong></td><td>Month-to-month; cancel anytime (vendor statement)</td><td>Not stated on the pricing page checked</td></tr>
+        <tr><td><strong>Startup offer</strong></td><td>Not listed on the pricing page checked</td><td>Eligible US VC-backed startups: free access to Rippling for 6 months (eligibility depends on funding status and stage)</td></tr>
+        <tr><td><strong>Official pricing</strong></td><td><a class="btn" style="padding:8px 12px!important;font-size:.85rem;white-space:nowrap" href={vendorUrl('gusto', 'compare_gusto_vs_rippling')} rel={vendorRel('gusto')} target="_blank" data-partner="gusto" data-cta-slot="compare-table" data-page="gusto-vs-rippling">Visit Gusto &rarr;</a></td><td><a class="btn" style="padding:8px 12px!important;font-size:.85rem;white-space:nowrap" href="https://www.rippling.com/pricing" rel="noopener" target="_blank" data-partner="rippling" data-cta-slot="compare-table" data-page="gusto-vs-rippling">Visit Rippling &rarr;</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">Sources: <a href="https://gusto.com/product/pricing" rel="noopener" target="_blank">Gusto pricing</a> and <a href="https://www.rippling.com/pricing" rel="noopener" target="_blank">Rippling pricing</a>, read 21 Dec 2026. Starting prices only; add-ons, negotiated and enterprise pricing may differ. See also the <a href="/compare/deel-vs-remote-vs-oyster-vs-gusto/">four-provider matrix</a> and <a href="/compare/deel-vs-remote/">Deel vs. Remote</a>.</p>
+
+  <h2>Best-fit matrix</h2>
+  <div class="cc-bestfit">
+    <div class="card"><h3 style="margin-top:0">Choose Gusto if&hellip;</h3><ul><li>You want predictable, published pricing you can budget before talking to sales: $49/mo + $6/mo per person on Simple, $80/mo + $12/mo per person on Plus, $180/mo + $22/mo per person on Premium.</li><li>You want a month-to-month plan with unlimited payroll runs, and US contractors billed only in months you pay them.</li><li>You pay employees in more than one state and want multi-state payroll included (Plus and Premium).</li></ul></div>
+    <div class="card"><h3 style="margin-top:0">Choose Rippling if&hellip;</h3><ul><li>You want a modular platform where pricing depends on the products you select and the number of employees, and you are comfortable requesting a custom quote.</li><li>You are an eligible US VC-backed startup that may qualify for Rippling's stated 6 months of free access.</li><li>You want to bundle HR, IT, payroll and finance products on one platform and compare the quote against Gusto's published plans.</li></ul></div>
+  </div>
+
+  <h2>Annual platform-fee estimator</h2>
+  <p>Estimates annual <em>payroll platform fees only</em>. Gusto figures use its published base + per-person prices. Rippling shows only the published floor of $8 per employee per month, <strong>excluding Rippling's monthly base fee and any additional products</strong>, which Rippling does not publish; your actual Rippling quote may be higher. Salary, benefits and statutory employer taxes are not included.</p>
+  <div class="grid cols-2 card">
+    <div>
+      <label class="fld" for="people">Employees and paid US contractors</label>
+      <input id="people" type="number" min="0" value="10" />
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Provider / plan</th><th>Basis</th><th class="num">Est. annual platform fees</th></tr></thead>
+        <tbody>
+          <tr><td>Gusto Simple</td><td>$49/mo + $6/mo per person</td><td class="num" id="est-gs">$1,308</td></tr>
+          <tr><td>Gusto Plus</td><td>$80/mo + $12/mo per person</td><td class="num" id="est-gp">$2,400</td></tr>
+          <tr><td>Gusto Premium</td><td>$180/mo + $22/mo per person</td><td class="num" id="est-gpr">$4,800</td></tr>
+          <tr><td>Rippling (published floor)</td><td>From $8 per employee/month + unpublished monthly base fee</td><td class="num" id="est-rip">$960 + base fee</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2>Frequently asked questions</h2>
+  {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+
+  <h2>Primary sources</h2>
+  <ul class="cc-src-list">
+    <li><a href="https://gusto.com/product/pricing" target="_blank" rel="noopener">Gusto &mdash; Pricing, Plans &amp; Fees (2026)</a> &mdash; verified December 21, 2026</li>
+    <li><a href="https://www.rippling.com/pricing" target="_blank" rel="noopener">Rippling &mdash; Pricing</a> &mdash; verified December 21, 2026</li>
+  </ul>
+
+  <h2>Estimate statutory costs first</h2>
+  <div class="chips">
+    {states.map((s) => <a class="chip" href={statePath(s)}>{s.name}</a>)}
+    {countries.map((c) => <a class="chip" href={countryPath(c)}>{c.name}</a>)}
+  </div>
+  <p><a href="/updates/">Latest regulatory &amp; pricing updates &rarr;</a></p>
+
+  <script>
+    const g = (id) => Math.max(0, Number(document.getElementById(id).value) || 0);
+    const usd = (v) => '$' + Math.round(v).toLocaleString('en-US');
+    function run() {
+      const n = g('people');
+      document.getElementById('est-gs').textContent = usd((49 + n * 6) * 12);
+      document.getElementById('est-gp').textContent = usd((80 + n * 12) * 12);
+      document.getElementById('est-gpr').textContent = usd((180 + n * 22) * 12);
+      document.getElementById('est-rip').textContent = usd(n * 8 * 12) + ' + base fee';
+    }
+    document.getElementById('people').addEventListener('input', run);
+    run();
+  </script>
+  <NextSteps />
+
+  <div class="wrap" style="margin-bottom:8px"><p class="small">Prices and terms verified December 21, 2026 from official vendor pages. Informational only; confirm current terms with each vendor. Gusto and Rippling are trademarks of their respective owners; HireCostIndex is not affiliated with either.</p></div>
+</Base>
+<style is:global>
+.cc-fresh{--f-ink:var(--p-ink,#0b1220);--f-muted:var(--p-muted,#56657a);--f-line:var(--p-line,#e3e8ef);--f-accent:var(--p-accent,#0f766e);--f-soft:var(--p-accent-soft,#ecfdf5);--f-surface:var(--p-surface,#fff);margin:22px 0 6px}
+.cc-fresh-inner{display:grid;grid-template-columns:auto 1fr;gap:14px 20px;align-items:center;padding:16px 20px;border:1px solid var(--f-line);border-left:4px solid var(--f-accent);border-radius:var(--p-radius,14px);background:var(--f-surface);box-shadow:var(--p-shadow,0 1px 2px rgba(11,18,32,.05))}
+.cc-fresh-label{font-family:var(--p-display,inherit);font-weight:800;color:var(--f-ink);font-size:.95rem;line-height:1.3;display:flex;flex-direction:column;gap:4px;min-width:210px}
+.cc-fresh-label .cc-fresh-live{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--f-accent)}
+.cc-fresh-label .cc-fresh-live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--f-accent);box-shadow:0 0 0 3px var(--f-soft)}
+.cc-fresh-items{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cc-fresh-item{display:block;padding:10px 12px;border-radius:10px;border:1px solid var(--f-line);text-decoration:none!important;color:var(--f-ink)!important;transition:border-color .15s,background .15s}
+.cc-fresh-item:hover,.cc-fresh-item:focus-visible{border-color:var(--f-accent);background:var(--f-soft);outline:none}
+.cc-fresh-item small{display:block;font-size:.72rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--f-muted);margin-bottom:3px}
+.cc-fresh-item span{display:block;font-weight:600;font-size:.9rem;line-height:1.35}
+.cc-fresh-all{grid-column:2;font-size:.82rem;margin-top:-4px}
+@media (max-width:820px){.cc-fresh-inner{grid-template-columns:1fr}.cc-fresh-items{grid-template-columns:1fr}.cc-fresh-all{grid-column:1}}
+.cc-upd-list{display:grid;gap:14px;margin:18px 0}
+.cc-upd-card{border:1px solid var(--p-line,#e3e8ef);border-radius:var(--p-radius,14px);background:var(--p-surface,#fff);padding:20px 22px;box-shadow:var(--p-shadow,none)}
+.cc-upd-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.78rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--p-muted,#56657a);margin-bottom:8px}
+.cc-upd-meta .cc-tag{padding:3px 9px;border-radius:999px;background:var(--p-accent-soft,#ecfdf5);color:var(--p-accent,#0f766e)}
+.cc-upd-card h2,.cc-upd-card h3{margin:0 0 8px;font-size:1.2rem}
+.cc-src-list{font-size:.9rem;line-height:1.6;padding-left:20px}
+.cc-bestfit{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:720px){.cc-bestfit{grid-template-columns:1fr}.cc-upd-card{padding:16px}}
+.cc-cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+</style>

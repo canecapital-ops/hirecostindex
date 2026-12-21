@@ -1,0 +1,109 @@
+---
+import Base from '../../layouts/Base.astro';
+import { vendorUrl, vendorRel } from '../../lib/links.mjs';
+import { countries, states, countryPath, statePath } from '../../lib/data.mjs';
+import NextSteps from '../../components/NextSteps.astro';
+const path = '/compare/deel-vs-remote/';
+const faqs = [{"q": "Is Deel or Remote cheaper for Employer of Record?", "a": "Both publish an EOR starting price of $599 per employee per month; Remote states its $599 price applies to annual contracts. Salary and statutory employer costs in the hiring country are additional, so total cost depends on headcount, country and contract terms."}, {"q": "Which is cheaper for international contractors?", "a": "Remote lists Contractor Management starting at $29 per contractor per month. Deel lists contractor management starting at $49 per contractor per month. Both also offer a Contractor of Record option starting at $325."}, {"q": "Which covers more countries for EOR?", "a": "Deel states EOR coverage in 130+ countries and 150+ countries supported overall. Remote states EOR hiring in 90+ countries without a local entity. Coverage claims are vendor-published and can change."}, {"q": "Are there setup fees?", "a": "Remote states there are no setup, onboarding or platform fees. Check Deel's current terms directly, as fees can vary by product and contract."}];
+const jsonLd = [{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Deel or Remote cheaper for Employer of Record?", "acceptedAnswer": {"@type": "Answer", "text": "Both publish an EOR starting price of $599 per employee per month; Remote states its $599 price applies to annual contracts. Salary and statutory employer costs in the hiring country are additional, so total cost depends on headcount, country and contract terms."}}, {"@type": "Question", "name": "Which is cheaper for international contractors?", "acceptedAnswer": {"@type": "Answer", "text": "Remote lists Contractor Management starting at $29 per contractor per month. Deel lists contractor management starting at $49 per contractor per month. Both also offer a Contractor of Record option starting at $325."}}, {"@type": "Question", "name": "Which covers more countries for EOR?", "acceptedAnswer": {"@type": "Answer", "text": "Deel states EOR coverage in 130+ countries and 150+ countries supported overall. Remote states EOR hiring in 90+ countries without a local entity. Coverage claims are vendor-published and can change."}}, {"@type": "Question", "name": "Are there setup fees?", "acceptedAnswer": {"@type": "Answer", "text": "Remote states there are no setup, onboarding or platform fees. Check Deel's current terms directly, as fees can vary by product and contract."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://hirecostindex.com/"}, {"@type": "ListItem", "position": 2, "name": "Updates", "item": "https://hirecostindex.com/updates/"}, {"@type": "ListItem", "position": 3, "name": "Deel vs. Remote (2026)", "item": "https://hirecostindex.com/compare/deel-vs-remote/"}]}, {"@context": "https://schema.org", "@type": "WebPage", "name": "Deel vs. Remote (2026)", "url": "https://hirecostindex.com/compare/deel-vs-remote/", "dateModified": "2026-12-20", "publisher": {"@type": "Organization", "name": "Cane Capital LLC"}}];
+---
+<Base title={"Deel vs. Remote (2026): EOR, Contractor Pricing & Coverage Compared | HireCostIndex"} description={"Head-to-head comparison of Deel and Remote: verified public EOR and contractor management starting prices, country coverage, US payroll/PEO options and best-fit scenarios, checked December 20, 2026."} path={"/compare/deel-vs-remote/"} jsonLd={jsonLd}>
+
+  <div class="page-hero"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/compare/deel-vs-remote-vs-oyster-vs-gusto/">Comparison</a> › Deel vs. Remote</nav>
+  <div class="eyebrow">Head-to-head · prices checked 20 Dec 2026</div>
+  <h1>Deel vs. Remote: EOR, contractor pricing and coverage</h1>
+  <p class="lede">A focused side-by-side of Deel and Remote using public starting prices from each vendor's official pricing page. Platform fees are only part of the cost: add statutory employer costs from our <a href="/#countries">country</a> and <a href="/#states">US state</a> calculators. <a href="/disclosure/">Affiliate disclosure</a>.</p>
+  </div></div>
+
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Feature</th><th>Deel</th><th>Remote</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Employer of Record (EOR)</strong></td><td>Starting at $599 per EOR employee/month</td><td>Starting at $599 per employee/month, for annual contracts</td></tr>
+        <tr><td><strong>EOR country coverage (vendor claim)</strong></td><td>EOR in 130+ countries; 150+ countries supported overall</td><td>Hire in 90+ countries without a local entity</td></tr>
+        <tr><td><strong>Contractor management</strong></td><td>Starting at $49 per contractor/month</td><td>Starting at $29 per contractor/month (only contractors actively worked with that month)</td></tr>
+        <tr><td><strong>Contractor Management Plus</strong></td><td>Not separately listed on the pricing page checked</td><td>Starting at $99 per contractor/month; misclassification indemnity up to $100K per contractor</td></tr>
+        <tr><td><strong>Contractor of Record</strong></td><td>Starting at $325 per hire</td><td>Starting at $325 per contractor/month</td></tr>
+        <tr><td><strong>Payroll for entities you own</strong></td><td>US PEO starting at $125 per employee/month</td><td>Global payroll starting at $19 per employee/month; US PEO starting at $99 per employee/month</td></tr>
+        <tr><td><strong>Setup / platform fees</strong></td><td>Confirm with vendor</td><td>No setup, onboarding or platform fees (vendor statement)</td></tr>
+        <tr><td><strong>Official pricing</strong></td><td><a class="btn" style="padding:8px 12px!important;font-size:.85rem;white-space:nowrap" href={vendorUrl('deel', 'compare_deel_vs_remote')} rel={vendorRel('deel')} target="_blank" data-partner="deel" data-cta-slot="compare-table" data-page="deel-vs-remote">Visit Deel &rarr;</a></td><td><a class="btn" style="padding:8px 12px!important;font-size:.85rem;white-space:nowrap" href={vendorUrl('remote', 'compare_deel_vs_remote')} rel={vendorRel('remote')} target="_blank" data-partner="remote" data-cta-slot="compare-table" data-page="deel-vs-remote">Visit Remote &rarr;</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">Sources: <a href="https://www.deel.com/pricing" rel="noopener" target="_blank">Deel pricing</a> and <a href="https://remote.com/pricing" rel="noopener" target="_blank">Remote pricing</a>, read 20 Dec 2026. Starting prices only; negotiated, annual and enterprise pricing may differ. See also the <a href="/compare/deel-vs-remote-vs-oyster-vs-gusto/">four-provider matrix</a>.</p>
+
+  <h2>Best-fit matrix</h2>
+  <div class="cc-bestfit">
+    <div class="card"><h3 style="margin-top:0">Choose Deel if…</h3><ul><li>You hire employees in a wide range of countries and want EOR coverage the vendor states as 130+ countries.</li><li>You want EOR, contractors, recruiting tools and a US PEO on one platform.</li></ul></div>
+    <div class="card"><h3 style="margin-top:0">Choose Remote if…</h3><ul><li>You manage international contractors and want the lower published contractor starting price ($29 vs. $49 per contractor/month).</li><li>You already own entities and want global payroll (from $19 per employee/month), or want a stated no-setup-fee model.</li></ul></div>
+  </div>
+
+  <h2>Annual platform-fee estimator</h2>
+  <p>Estimates annual <em>platform fees only</em> from published starting prices. Salary and statutory employer costs are not included.</p>
+  <div class="grid cols-2 card">
+    <div>
+      <label class="fld" for="intl">International EOR employees</label>
+      <input id="intl" type="number" min="0" value="3" />
+      <label class="fld" for="contr" style="margin-top:12px">International contractors</label>
+      <input id="contr" type="number" min="0" value="2" />
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Provider</th><th>Basis</th><th class="num">Est. annual platform fees</th></tr></thead>
+        <tbody>
+          <tr><td>Deel</td><td>EOR $599 + contractors $49 per month</td><td class="num" id="est-deel">$22,740</td></tr>
+          <tr><td>Remote</td><td>EOR $599 (annual contracts) + contractors $29 per month</td><td class="num" id="est-remote">$22,260</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2>Frequently asked questions</h2>
+  {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+
+  <h2>Estimate statutory costs first</h2>
+  <div class="chips">
+    {countries.map((c) => <a class="chip" href={countryPath(c)}>{c.name}</a>)}
+    {states.map((s) => <a class="chip" href={statePath(s)}>{s.name}</a>)}
+  </div>
+  <p><a href="/updates/">Latest regulatory &amp; pricing updates &rarr;</a></p>
+
+  <script>
+    const g = (id) => Math.max(0, Number(document.getElementById(id).value) || 0);
+    const usd = (v) => '$' + Math.round(v).toLocaleString('en-US');
+    function run() {
+      const i = g('intl'), c = g('contr');
+      document.getElementById('est-deel').textContent = usd((i * 599 + c * 49) * 12);
+      document.getElementById('est-remote').textContent = usd((i * 599 + c * 29) * 12);
+    }
+    ['intl', 'contr'].forEach((id) => document.getElementById(id).addEventListener('input', run));
+    run();
+  </script>
+  <NextSteps />
+
+  <div class="wrap" style="margin-bottom:8px"><p class="small">Prices and terms verified December 20, 2026 from official vendor pages. Informational only; confirm current terms with each vendor.</p></div>
+</Base>
+<style is:global>
+.cc-fresh{--f-ink:var(--p-ink,#0b1220);--f-muted:var(--p-muted,#56657a);--f-line:var(--p-line,#e3e8ef);--f-accent:var(--p-accent,#0f766e);--f-soft:var(--p-accent-soft,#ecfdf5);--f-surface:var(--p-surface,#fff);margin:22px 0 6px}
+.cc-fresh-inner{display:grid;grid-template-columns:auto 1fr;gap:14px 20px;align-items:center;padding:16px 20px;border:1px solid var(--f-line);border-left:4px solid var(--f-accent);border-radius:var(--p-radius,14px);background:var(--f-surface);box-shadow:var(--p-shadow,0 1px 2px rgba(11,18,32,.05))}
+.cc-fresh-label{font-family:var(--p-display,inherit);font-weight:800;color:var(--f-ink);font-size:.95rem;line-height:1.3;display:flex;flex-direction:column;gap:4px;min-width:210px}
+.cc-fresh-label .cc-fresh-live{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--f-accent)}
+.cc-fresh-label .cc-fresh-live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--f-accent);box-shadow:0 0 0 3px var(--f-soft)}
+.cc-fresh-items{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cc-fresh-item{display:block;padding:10px 12px;border-radius:10px;border:1px solid var(--f-line);text-decoration:none!important;color:var(--f-ink)!important;transition:border-color .15s,background .15s}
+.cc-fresh-item:hover,.cc-fresh-item:focus-visible{border-color:var(--f-accent);background:var(--f-soft);outline:none}
+.cc-fresh-item small{display:block;font-size:.72rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--f-muted);margin-bottom:3px}
+.cc-fresh-item span{display:block;font-weight:600;font-size:.9rem;line-height:1.35}
+.cc-fresh-all{grid-column:2;font-size:.82rem;margin-top:-4px}
+@media (max-width:820px){.cc-fresh-inner{grid-template-columns:1fr}.cc-fresh-items{grid-template-columns:1fr}.cc-fresh-all{grid-column:1}}
+.cc-upd-list{display:grid;gap:14px;margin:18px 0}
+.cc-upd-card{border:1px solid var(--p-line,#e3e8ef);border-radius:var(--p-radius,14px);background:var(--p-surface,#fff);padding:20px 22px;box-shadow:var(--p-shadow,none)}
+.cc-upd-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.78rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--p-muted,#56657a);margin-bottom:8px}
+.cc-upd-meta .cc-tag{padding:3px 9px;border-radius:999px;background:var(--p-accent-soft,#ecfdf5);color:var(--p-accent,#0f766e)}
+.cc-upd-card h2,.cc-upd-card h3{margin:0 0 8px;font-size:1.2rem}
+.cc-src-list{font-size:.9rem;line-height:1.6;padding-left:20px}
+.cc-bestfit{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:720px){.cc-bestfit{grid-template-columns:1fr}.cc-upd-card{padding:16px}}
+.cc-cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+</style>
