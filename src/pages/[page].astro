@@ -1,0 +1,173 @@
+---
+import Base from '../layouts/Base.astro';
+import VendorCTA from '../components/VendorCTA.astro';
+import { countries, states, countryPath, statePath, COMPARE_PATH } from '../lib/data.mjs';
+import { computeEmployerCost, computeOptional } from '../lib/engine.mjs';
+
+export function getStaticPaths() {
+  return [
+    ...countries.map((c) => ({ params: { page: c.slug + '-employer-cost-calculator' }, props: { ds: c } })),
+    ...states.map((s) => ({ params: { page: s.slug + '-payroll-tax-calculator' }, props: { ds: s } })),
+  ];
+}
+const { ds } = Astro.props;
+const isState = ds.type === 'state';
+const path = isState ? statePath(ds) : countryPath(ds);
+const res = computeEmployerCost(ds, ds.defaultSalary);
+const optional = computeOptional(ds, ds.defaultSalary);
+const fmt = (v, d = 0) => new Intl.NumberFormat(ds.locale, { style: 'currency', currency: ds.currency, maximumFractionDigits: d, minimumFractionDigits: d }).format(v);
+const pct = (v) => (v * 100).toFixed(2) + '%';
+const place = isState ? ds.name : ds.name === 'United Kingdom' ? 'the UK' : ds.name;
+const title = isState
+  ? ds.name + ' Payroll Tax Calculator 2026: Employer Cost & W-2 vs 1099 | HireCostIndex'
+  : ds.name + ' Employer Cost Calculator 2026: Payroll Taxes & EOR Cost | HireCostIndex';
+const description = isState
+  ? 'Free ' + ds.name + ' payroll tax calculator: employer Social Security, Medicare, FUTA and ' + ds.name + ' SUTA at the 2026 new-employer rate, plus W-2 vs 1099 cost comparison. Official sources cited.'
+  : 'Free ' + ds.name + ' employer cost calculator: statutory employer contributions, total cost of employment and burden %, with a direct entity vs EOR vs contractor snapshot. Official sources cited.';
+
+const faqs = isState ? [
+  { q: 'What payroll taxes does a ' + ds.name + ' employer pay in 2026?', a: 'Federal employer taxes are Social Security at 6.2% up to the 2026 wage base of $184,500, Medicare at 1.45% with no limit, and FUTA at a net 0.6% on the first $7,000. ' + ds.name + ' also charges state unemployment insurance (SUTA) at a rate that depends on the employer; this calculator uses the published 2026 new-employer rate.' },
+  { q: 'How is the W-2 vs 1099 comparison calculated?', a: 'The W-2 column is gross salary plus employer payroll taxes. The 1099 column assumes the same gross amount is paid to a properly classified independent contractor, where the business generally does not pay employer FICA, FUTA or SUTA. Worker classification is determined by law, not by preference.' },
+  { q: 'Does this include income tax withholding?', a: 'No. Income tax and the employee share of FICA are withheld from the employee\'s wages and are not an additional employer cost. Only employer-side taxes are shown.' },
+  { q: 'Are these rates guaranteed?', a: 'No. Rates are estimates based on official 2026 publications as verified on ' + ds.lastVerifiedDate + '. Experience-rated SUTA rates, local taxes and benefits can change the actual cost.' },
+] : [
+  { q: 'What is the employer burden in ' + ds.name + '?', a: 'Employer burden is the statutory cost an employer pays on top of gross salary, such as social security, pension, unemployment or insurance contributions. At the default salary of ' + fmt(ds.defaultSalary) + ', statutory employer contributions are about ' + pct(res.burdenOnSalary) + ' of salary' + (res.extrasTotal > 0 ? ', and mandatory extra payments raise the total uplift to about ' + pct(res.totalUplift) : '') + '.' },
+  { q: 'What is the difference between hiring through a local entity and an EOR?', a: 'With your own entity you employ the person directly and pay salary plus statutory employer costs, plus the cost of setting up and running the entity. An Employer of Record (EOR) is the legal employer in ' + ds.name + ' and charges a platform fee on top of employment costs. Published EOR starting prices for Deel, Remote and Oyster are $599 per employee per month (checked 20 Dec 2026).' },
+  { q: 'Is hiring a contractor cheaper?', a: 'A genuine independent contractor is generally paid a fee without employer social contributions, but misclassification can create back taxes, penalties and liability. Rules differ by country and the snapshot here is illustrative only.' },
+  { q: 'Where do the rates come from?', a: 'Every rate and ceiling is taken from official government or agency publications listed in the Sources section, verified on ' + ds.lastVerifiedDate + ' for ' + ds.effectiveYear + '.' },
+];
+
+const appLd = {
+  '@context': 'https://schema.org', '@type': 'SoftwareApplication',
+  name: isState ? ds.name + ' Payroll Tax Calculator' : ds.name + ' Employer Cost Calculator',
+  applicationCategory: 'FinanceApplication', operatingSystem: 'Any (web browser)',
+  url: 'https://hirecostindex.com' + path,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  publisher: { '@type': 'Organization', name: 'Cane Capital LLC' }
+};
+const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+const crumbLd = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://hirecostindex.com/' },
+  { '@type': 'ListItem', position: 2, name: isState ? ds.name + ' Payroll Tax Calculator' : ds.name + ' Employer Cost Calculator', item: 'https://hirecostindex.com' + path } ] };
+
+const rateRows = ds.engine === 'mexico' ? ds.contributions : ds.contributions;
+const others = isState ? states.filter(s => s.slug !== ds.slug) : countries.filter(c => c.slug !== ds.slug);
+const clientData = JSON.stringify(ds).split("<").join("\\u003c");
+---
+<Base title={title} description={description} path={path} jsonLd={[appLd, faqLd, crumbLd]}>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href={isState ? '/#states' : '/#countries'}>{isState ? 'US States' : 'Countries'}</a> › {ds.name}</nav>
+  <div class="eyebrow">{isState ? 'US state payroll tax · ' + ds.effectiveYear : ds.name + ' employer cost · ' + ds.effectiveYear}</div>
+  <h1>{isState ? ds.name + ' Payroll Tax Calculator: Employer Cost & W-2 vs 1099' : ds.name + ' Employer Cost & EOR Calculator'}</h1>
+  <p class="lede">{ds.summary}</p>
+  <p class="small">Last verified {ds.lastVerifiedDate} from official sources listed below. Estimates only, not tax or legal advice.</p>
+
+  <section class="grid cols-2" aria-label="Calculator" data-calc data-kind={isState ? 'state' : 'country'}>
+    <div class="card">
+      <label class="fld" for="salary">{isState ? 'Annual W-2 salary (USD)' : 'Annual gross salary (' + ds.currency + ')'}</label>
+      <div class="input-row">
+        <input id="salary" type="number" inputmode="decimal" min="0" step={ds.salaryStep} value={ds.defaultSalary} />
+      </div>
+      <input id="salary-range" type="range" min={ds.salaryMin} max={ds.salaryMax} step={ds.salaryStep} value={ds.defaultSalary} aria-label="Salary slider" style="margin-top:14px" />
+      <p class="small">Move the slider or type a salary. Results update instantly — no sign-up.</p>
+      <div class="kpis">
+        <div class="kpi hl"><div class="lbl">Total employer cost / yr</div><div class="val" data-out="total">{fmt(res.totalCost)}</div></div>
+        <div class="kpi"><div class="lbl">Per month</div><div class="val" data-out="monthly">{fmt(res.monthlyCost)}</div></div>
+        <div class="kpi"><div class="lbl">Statutory burden</div><div class="val" data-out="burden">{pct(res.burdenOnSalary)}</div></div>
+        <div class="kpi"><div class="lbl">Total uplift vs salary</div><div class="val" data-out="uplift">{pct(res.totalUplift)}</div></div>
+      </div>
+    </div>
+    <div class="card table-scroll">
+      <table>
+        <thead><tr><th>Employer cost line</th><th class="num">Annual</th><th class="num">Monthly</th></tr></thead>
+        <tbody data-out="lines">
+          <tr><td>Gross salary</td><td class="num" data-out="salary">{fmt(res.salary)}</td><td class="num">{fmt(res.salary / 12)}</td></tr>
+          {res.extras.map((x) => <tr data-extra={x.id}><td>{x.name}</td><td class="num">{fmt(x.annual)}</td><td class="num">{fmt(x.annual / 12)}</td></tr>)}
+          {res.lines.map((l) => <tr data-line={l.id}><td>{l.name}</td><td class="num">{fmt(l.annual)}</td><td class="num">{fmt(l.annual / 12)}</td></tr>)}
+          <tr class="total"><td>Total cost of employment</td><td class="num" data-out="total2">{fmt(res.totalCost)}</td><td class="num" data-out="monthly2">{fmt(res.monthlyCost)}</td></tr>
+        </tbody>
+      </table>
+      {optional.length > 0 && <p class="small" data-out="optional">Optional: {optional.map(o => o.name + ' ≈ ' + fmt(o.annual) + '/yr').join('; ')} (not included above).</p>}
+    </div>
+  </section>
+
+  <h2>{isState ? 'W-2 employee vs 1099 contractor: employer cost' : 'Direct entity vs EOR vs contractor: cost snapshot'}</h2>
+  {!isState && (
+    <div class="scenarios" data-scenarios>
+      <div class="scenario"><strong>Own local entity</strong><div class="val" data-out="sc-entity">{fmt(res.totalCost)}</div><p class="small">Salary + statutory employer costs + mandatory extras. Excludes entity setup, accounting and local administration costs.</p></div>
+      <div class="scenario"><strong>Employer of Record (EOR)</strong><div class="val" data-out="sc-eor">{fmt(res.totalCost)} + $7,188</div><p class="small">Same employment costs plus an EOR platform fee. $7,188/yr = 12 × $599, the published starting EOR price for Deel, Remote and Oyster (checked 20 Dec 2026). Fees are billed in USD.</p></div>
+      <div class="scenario"><strong>Independent contractor</strong><div class="val" data-out="sc-contractor">{fmt(res.salary)}</div><p class="small">Illustrative: same gross amount paid as contractor fees, with no employer statutory contributions. Misclassification risk applies.</p></div>
+    </div>
+  )}
+  {isState && (
+    <div class="scenarios" data-scenarios>
+      <div class="scenario"><strong>W-2 employee</strong><div class="val" data-out="sc-w2">{fmt(res.totalCost)}</div><p class="small">Salary plus employer FICA, FUTA and {ds.name} SUTA{ds.slug === 'california' ? ' and ETT' : ''}{ds.slug === 'new-york' ? ' and re-employment service fund' : ''}.</p></div>
+      <div class="scenario"><strong>1099 contractor</strong><div class="val" data-out="sc-1099">{fmt(res.salary)}</div><p class="small">Same gross amount paid to a properly classified independent contractor; the business generally pays no employer payroll taxes.</p></div>
+      <div class="scenario"><strong>Difference</strong><div class="val" data-out="sc-diff">{fmt(res.totalCost - res.salary)}</div><p class="small">Extra employer payroll tax cost of the W-2 employee. Benefits, workers' compensation and paid leave are excluded.</p></div>
+    </div>
+  )}
+
+  <h2>Verified statutory rates — {ds.effectiveYear}</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Contribution</th><th>Rate / basis</th><th>Agency</th></tr></thead>
+      <tbody>
+        {rateRows.map((c) => <tr><td>{c.name}{c.optional && <span class="tag">optional</span>}</td><td>{c.rateLabel}</td><td>{c.agency}</td></tr>)}
+      </tbody>
+    </table>
+  </div>
+  {ds.mandatoryExtras && ds.mandatoryExtras.length > 0 && (
+    <>
+      <h3>Mandatory extra payments</h3>
+      <ul>{ds.mandatoryExtras.map((x) => <li><strong>{x.name}:</strong> {x.note}</li>)}</ul>
+    </>
+  )}
+  {ds.notes && ds.notes.length > 0 && (
+    <div class="note"><strong>Assumptions &amp; exclusions</strong><ul>{ds.notes.map((n) => <li>{n}</li>)}</ul></div>
+  )}
+
+  <h2>Primary sources</h2>
+  <ul>
+    {ds.sources.map((s) => <li><a href={s.url} rel="noopener" target="_blank">{s.name}</a>{s.note && <span class="small"> — {s.note}</span>}</li>)}
+  </ul>
+  <p class="small">Verified {ds.lastVerifiedDate}. Rates change; always confirm with the relevant agency or a qualified adviser before making payroll decisions.</p>
+
+  <h2>Frequently asked questions</h2>
+  {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+
+  <VendorCTA kind={isState ? 'state' : 'country'} place={ds.name} />
+
+  <h2>{isState ? 'Other US state payroll tax calculators' : 'Other country employer cost calculators'}</h2>
+  <div class="chips">
+    {others.map((o) => <a class="chip" href={isState ? statePath(o) : countryPath(o)}>{o.name}</a>)}
+    {isState ? countries.slice(0, 4).map((o) => <a class="chip" href={countryPath(o)}>{o.name}</a>) : states.map((o) => <a class="chip" href={statePath(o)}>{o.name}</a>)}
+    <a class="chip" href={COMPARE_PATH}>Deel vs Remote vs Oyster vs Gusto</a>
+  </div>
+
+  <script type="application/json" id="calc-data" set:html={clientData}></script>
+  <script>
+    import { computeEmployerCost, computeOptional } from '../lib/engine.mjs';
+    const el = document.getElementById('calc-data');
+    const ds = JSON.parse(el.textContent);
+    const root = document.querySelector('[data-calc]');
+    const kind = root.getAttribute('data-kind');
+    const num = document.getElementById('salary');
+    const rng = document.getElementById('salary-range');
+    const money = (v) => new Intl.NumberFormat(ds.locale, { style: 'currency', currency: ds.currency, maximumFractionDigits: 0 }).format(v);
+    const pct = (v) => (v * 100).toFixed(2) + '%';
+    const set = (k, v) => document.querySelectorAll('[data-out="' + k + '"]').forEach((n) => { n.textContent = v; });
+    function render(v) {
+      const r = computeEmployerCost(ds, v);
+      set('total', money(r.totalCost)); set('total2', money(r.totalCost));
+      set('monthly', money(r.monthlyCost)); set('monthly2', money(r.monthlyCost));
+      set('burden', pct(r.burdenOnSalary)); set('uplift', pct(r.totalUplift)); set('salary', money(r.salary));
+      r.lines.forEach((l) => { const row = document.querySelector('[data-line="' + l.id + '"]'); if (row) { row.children[1].textContent = money(l.annual); row.children[2].textContent = money(l.annual / 12); if (ds.engine === 'mexico') row.children[0].textContent = l.name; } });
+      r.extras.forEach((x) => { const row = document.querySelector('[data-extra="' + x.id + '"]'); if (row) { row.children[1].textContent = money(x.annual); row.children[2].textContent = money(x.annual / 12); } });
+      const opt = computeOptional(ds, v);
+      if (opt.length) set('optional', 'Optional: ' + opt.map((o) => o.name + ' ≈ ' + money(o.annual) + '/yr').join('; ') + ' (not included above).');
+      if (kind === 'state') { set('sc-w2', money(r.totalCost)); set('sc-1099', money(r.salary)); set('sc-diff', money(r.totalCost - r.salary)); }
+      else { set('sc-entity', money(r.totalCost)); set('sc-eor', money(r.totalCost) + ' + $7,188'); set('sc-contractor', money(r.salary)); }
+    }
+    num.addEventListener('input', () => { rng.value = num.value; render(Number(num.value)); });
+    rng.addEventListener('input', () => { num.value = rng.value; render(Number(rng.value)); });
+  </script>
+</Base>

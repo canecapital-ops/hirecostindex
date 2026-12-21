@@ -1,0 +1,20 @@
+{
+  "name": "hirecostindex",
+  "version": "1.0.0",
+  "description": "HireCostIndex - statutory employer cost calculators by country and US state (Cane Capital LLC)",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "validate": "node scripts/validate-site.mjs",
+    "check": "npm run build && npm run validate"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "module",
+  "dependencies": {
+    "astro": "^7.5.2"
+  },
+  "private": true
+}

@@ -1,0 +1,35 @@
+---
+import { vendorUrl, vendorRel, vendors, pricing } from '../lib/links.mjs';
+const { kind = 'country', place = '', subId = '' } = Astro.props;
+const keys = kind === 'state' ? ['gusto', 'deel', 'airwallex'] : ['deel', 'remote', 'oyster', 'airwallex'];
+const blurb = {
+  deel: kind === 'state' ? 'US PEO, global EOR and contractor management.' : 'EOR, contractor management and global payroll in one platform.',
+  remote: 'EOR and contractor management with owned-entity payroll.',
+  oyster: 'EOR for distributed teams hiring abroad.',
+  gusto: 'US payroll, tax filings, benefits and HR for small businesses.',
+  airwallex: 'Multi-currency business accounts and cross-border payouts to contractors and teams.'
+};
+const priceOf = (k) => {
+  const p = pricing[k];
+  if (!p) return '';
+  if (k === 'gusto') return p.usPayroll.split(';')[0];
+  if (k === 'airwallex') return '';
+  return p.eorLabel;
+};
+const heading = kind === 'state' ? 'Run ' + place + ' payroll or hire abroad?' : 'Hiring in ' + place + ' without a local entity?';
+const sid = subId || place.toLowerCase().replace(/\s+/g, '-');
+---
+<section class="cta" aria-labelledby="cta-h">
+  <h2 id="cta-h" style="margin-top:0">{heading}</h2>
+  <p>Compare providers using the statutory costs above. Prices shown are public starting prices from each vendor's official pricing page (checked 20 Dec 2026). <a href="/compare/deel-vs-remote-vs-oyster-vs-gusto/">See the full comparison</a>. <a href="/disclosure/">Affiliate disclosure</a>.</p>
+  <div class="vendors">
+    {keys.map((k) => (
+      <div class="vendor">
+        <div class="nm">{vendors[k].name}</div>
+        <p>{blurb[k]}</p>
+        {priceOf(k) && <p class="small">{priceOf(k)}</p>}
+        <a class="btn ghost" href={vendorUrl(k, sid)} rel={vendorRel(k)} target="_blank">Visit {vendors[k].name}</a>
+      </div>
+    ))}
+  </div>
+</section>

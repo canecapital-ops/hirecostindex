@@ -1,0 +1,101 @@
+---
+import Base from '../layouts/Base.astro';
+import { countries, states, countryPath, statePath, COMPARE_PATH } from '../lib/data.mjs';
+import { computeEmployerCost } from '../lib/engine.mjs';
+
+const rows = [
+  ...countries.map((c) => ({ ds: c, href: countryPath(c), kind: 'Country' })),
+  ...states.map((s) => ({ ds: s, href: statePath(s), kind: 'US state' })),
+].map((r) => {
+  const res = computeEmployerCost(r.ds, r.ds.defaultSalary);
+  const money = (v) => new Intl.NumberFormat(r.ds.locale, { style: 'currency', currency: r.ds.currency, maximumFractionDigits: 0 }).format(v);
+  return { ...r, res, salaryFmt: money(r.ds.defaultSalary), costFmt: money(res.totalCost) };
+});
+const pct = (v) => (v * 100).toFixed(1) + '%';
+const sutaText = (s) => 'Federal FICA + FUTA + ' + s.name + ' SUTA (new employer ' + (s.suta.newEmployerRate * 100).toFixed(2) + '% on first $' + s.suta.wageBase.toLocaleString('en-US') + '). W-2 vs 1099 comparison.';
+const itemLd = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Employer cost calculators', itemListElement: rows.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: r.ds.name, url: 'https://hirecostindex.com' + r.href })) };
+const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
+  { '@type': 'Question', name: 'What is employer burden?', acceptedAnswer: { '@type': 'Answer', text: 'Employer burden is the statutory cost an employer pays on top of gross salary, such as social security, pension, unemployment insurance and mandatory extra payments like a 13th salary.' } },
+  { '@type': 'Question', name: 'Are the calculators free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Every calculator on HireCostIndex is free and ungated, with no sign-up or email required.' } },
+  { '@type': 'Question', name: 'Where do the rates come from?', acceptedAnswer: { '@type': 'Answer', text: 'From official government and agency publications, cited on each calculator page with the date they were last verified.' } },
+] };
+---
+<Base title="HireCostIndex: Employer Cost, EOR & Payroll Tax Calculators by Country and US State" description="Ungated employer cost calculators built from official statutory payroll tax rates for 10 countries and 5 US states. Compare direct entity, EOR and contractor costs, and W-2 vs 1099." path="/" jsonLd={[itemLd, faqLd]}>
+  <div class="eyebrow">Statutory employer cost benchmark · 2026</div>
+  <h1>The true cost of hiring, by country and US state</h1>
+  <p class="lede">Instant, ungated calculators that turn a gross salary into the full employer cost of employment, using statutory rates verified against official government sources. Compare hiring through your own entity, an Employer of Record, or contractors.</p>
+
+  <div class="card" style="margin-top:18px">
+    <label class="fld" for="dir-search">Find a country or US state</label>
+    <input id="dir-search" type="search" placeholder="e.g. Germany, Texas, UK…" autocomplete="off" />
+    <div class="chips" role="group" aria-label="Filter">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="chip" type="button" data-filter="Country" aria-pressed="false">Countries</button>
+      <button class="chip" type="button" data-filter="US state" aria-pressed="false">US states</button>
+    </div>
+    <div class="chips" id="dir-list">
+      {rows.map((r) => <a class="chip dir-item" data-kind={r.kind} data-name={r.ds.name.toLowerCase() + ' ' + r.ds.slug} href={r.href}>{r.ds.name}</a>)}
+    </div>
+    <p class="small" id="dir-empty" hidden>No match. Try another country or state name.</p>
+  </div>
+
+  <h2 id="countries">Statutory employer burden comparison</h2>
+  <p class="small">Burden % = statutory employer contributions ÷ gross salary, at each calculator's default salary. Total uplift also includes mandatory extras such as 13th-month pay, vacation bonus or aguinaldo. Amounts are in local currency and are not converted.</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Jurisdiction</th><th>Type</th><th>Effective period</th><th class="num">Default salary</th><th class="num">Statutory burden</th><th class="num">Total uplift</th><th class="num">Total employer cost</th><th>Calculator</th></tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr class="dir-item" data-kind={r.kind} data-name={r.ds.name.toLowerCase() + ' ' + r.ds.slug}>
+            <td><a href={r.href}>{r.ds.name}</a></td>
+            <td>{r.kind}</td>
+            <td>{r.ds.effectiveYear}</td>
+            <td class="num">{r.salaryFmt}</td>
+            <td class="num">{pct(r.res.burdenOnSalary)}</td>
+            <td class="num">{pct(r.res.totalUplift)}</td>
+            <td class="num">{r.costFmt}</td>
+            <td><a href={r.href}>Open →</a></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="states">US state payroll tax calculators</h2>
+  <div class="grid cols-3">
+    {states.map((s) => <a class="card" style="text-decoration:none;color:inherit" href={statePath(s)}><strong>{s.name}</strong><p class="small">{sutaText(s)}</p></a>)}
+  </div>
+
+  <h2>Country employer cost &amp; EOR calculators</h2>
+  <div class="grid cols-3">
+    {countries.map((c) => <a class="card" style="text-decoration:none;color:inherit" href={countryPath(c)}><strong>{c.name}</strong><p class="small">{c.effectiveYear}. Direct entity vs EOR vs contractor snapshot.</p></a>)}
+  </div>
+
+  <section class="cta">
+    <h2 style="margin-top:0">Flagship comparison: Deel vs Remote vs Oyster vs Gusto</h2>
+    <p>Side-by-side matrix of public starting prices, EOR, contractor and US payroll fit, plus an interactive team-cost estimator.</p>
+    <a class="btn" href={COMPARE_PATH}>Open the comparison matrix</a>
+  </section>
+
+  <h2>How we calculate</h2>
+  <p>Each calculator applies employer-side statutory contributions only, with official wage ceilings, thresholds and brackets. Variable items such as industry-specific accident premiums, benefits and entity setup costs are excluded or shown as stated assumptions. Read the <a href="/about/">methodology</a>.</p>
+
+  <script>
+    const input = document.getElementById('dir-search');
+    const items = Array.from(document.querySelectorAll('.dir-item'));
+    const buttons = Array.from(document.querySelectorAll('[data-filter]'));
+    let kind = 'all';
+    function apply() {
+      const q = input.value.trim().toLowerCase();
+      let shown = 0;
+      items.forEach((it) => {
+        const ok = (kind === 'all' || it.getAttribute('data-kind') === kind) && (!q || it.getAttribute('data-name').includes(q));
+        it.hidden = !ok;
+        if (ok && it.tagName === 'A') shown++;
+      });
+      document.getElementById('dir-empty').hidden = shown > 0;
+    }
+    input.addEventListener('input', apply);
+    buttons.forEach((b) => b.addEventListener('click', () => { kind = b.getAttribute('data-filter'); buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); apply(); }));
+  </script>
+</Base>

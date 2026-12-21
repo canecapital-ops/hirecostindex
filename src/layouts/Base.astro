@@ -1,0 +1,59 @@
+---
+import '../styles/global.css';
+const { title, description, path = '/', jsonLd = [], noindex = false } = Astro.props;
+const canonical = new URL(path, 'https://hirecostindex.com').toString();
+const siteLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'HireCostIndex',
+  url: 'https://hirecostindex.com/',
+  publisher: { '@type': 'Organization', name: 'Cane Capital LLC' }
+};
+const blocks = [siteLd, ...jsonLd];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {noindex && <meta name="robots" content="noindex" />}
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="HireCostIndex" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  {blocks.map((b) => <script type="application/ld+json" set:html={JSON.stringify(b)} />)}
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="/">HireCost<span>Index</span></a>
+      <nav class="main" aria-label="Main">
+        <a href="/#countries">Countries</a>
+        <a href="/#states">US States</a>
+        <a href="/compare/deel-vs-remote-vs-oyster-vs-gusto/">Compare</a>
+        <a href="/about/">Methodology</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <slot />
+  </main>
+  <footer class="site">
+    <div class="wrap">
+      <p><strong>HireCostIndex</strong> is published by Cane Capital LLC. Estimates only — not legal, tax or payroll advice.</p>
+      <p>
+        <a href="/about/">About &amp; Methodology</a>
+        <a href="/disclosure/">Affiliate Disclosure</a>
+        <a href="/privacy/">Privacy Policy</a>
+        <a href="/terms/">Terms of Use</a>
+      </p>
+      <p class="small" style="color:#9fb1c7">© 2026 Cane Capital LLC. Statutory rates verified against official sources; see each page for citations and verification date.</p>
+    </div>
+  </footer>
+</body>
+</html>

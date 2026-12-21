@@ -1,0 +1,87 @@
+{
+  "_comment": "Single source of truth for outbound vendor links. trackingUrl stays null until Cane Capital LLC's PartnerStack/Impact affiliate links are approved and issued. Never invent affiliate IDs. When a trackingUrl is set, it is used instead of officialUrl, and the SubID is appended with subIdParam.",
+  "lastVerifiedDate": "2026-12-20",
+  "subIdParam": "subid",
+  "vendors": {
+    "deel": {
+      "name": "Deel",
+      "officialUrl": "https://www.deel.com/",
+      "pricingUrl": "https://www.deel.com/pricing",
+      "trackingUrl": null,
+      "network": "PartnerStack",
+      "programUrl": "https://market.partnerstack.com/page/deel",
+      "bestFor": "Global EOR, contractors and US PEO"
+    },
+    "remote": {
+      "name": "Remote",
+      "officialUrl": "https://remote.com/",
+      "pricingUrl": "https://remote.com/pricing",
+      "trackingUrl": null,
+      "network": "Impact",
+      "programUrl": "https://remote.com/partners/affiliates",
+      "bestFor": "Global EOR and contractor management"
+    },
+    "oyster": {
+      "name": "Oyster",
+      "officialUrl": "https://www.oysterhr.com/",
+      "pricingUrl": "https://www.oysterhr.com/pricing",
+      "trackingUrl": null,
+      "network": "PartnerStack",
+      "programUrl": "https://market.partnerstack.com/page/oyster",
+      "bestFor": "Global EOR for distributed teams"
+    },
+    "gusto": {
+      "name": "Gusto",
+      "officialUrl": "https://gusto.com/",
+      "pricingUrl": "https://gusto.com/product/pricing",
+      "trackingUrl": null,
+      "network": "PartnerStack",
+      "programUrl": "https://market.partnerstack.com/program/gusto",
+      "bestFor": "US payroll, benefits and HR"
+    },
+    "airwallex": {
+      "name": "Airwallex",
+      "officialUrl": "https://www.airwallex.com/",
+      "pricingUrl": "https://www.airwallex.com/",
+      "trackingUrl": null,
+      "network": "PartnerStack",
+      "programUrl": "https://market.partnerstack.com/program/airwallex",
+      "bestFor": "Multi-currency accounts and cross-border contractor payouts"
+    }
+  },
+  "pricing": {
+    "_comment": "Public starting prices read from official vendor pricing pages on 2026-12-20. Starting prices only; final quotes vary.",
+    "deel": {
+      "eorMonthly": 599,
+      "eorLabel": "Starting at $599 per EOR employee/month",
+      "contractorMonthly": 49,
+      "contractorLabel": "Starting at $49 per contractor/month",
+      "eorCoverage": "EOR in 130+ countries; 150+ countries supported overall",
+      "usPayroll": "US PEO starting at $125 per employee/month"
+    },
+    "remote": {
+      "eorMonthly": 599,
+      "eorLabel": "$599 per employee/month on annual contracts",
+      "contractorMonthly": 29,
+      "contractorLabel": "$29 per contractor/month (Contractor Management)",
+      "eorCoverage": "EOR in 90+ countries",
+      "usPayroll": "Global payroll for owned entities $19 per employee/month; PEO from $99 per employee/month"
+    },
+    "oyster": {
+      "eorMonthly": 599,
+      "eorLabel": "USD 599 per employee/month on annual contracts",
+      "contractorMonthly": 29,
+      "contractorLabel": "USD 29 per contractor/month (free for 30 days)",
+      "eorCoverage": "EOR in 120+ countries",
+      "usPayroll": "Not a US payroll provider"
+    },
+    "gusto": {
+      "eorMonthly": null,
+      "eorLabel": "No global EOR product listed",
+      "contractorMonthly": null,
+      "contractorLabel": "US contractors billed at plan per-person rate in months paid; global contractor payments $5 per payment to US bank accounts",
+      "eorCoverage": "US-focused",
+      "usPayroll": "Simple $49/mo + $6/mo per person; Plus $80/mo + $12/mo per person; Premium $180/mo + $22/mo per person"
+    }
+  }
+}

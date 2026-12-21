@@ -1,0 +1,101 @@
+---
+import Base from '../../layouts/Base.astro';
+import { vendorUrl, vendorRel, pricing } from '../../lib/links.mjs';
+import { countries, states, countryPath, statePath } from '../../lib/data.mjs';
+const path = '/compare/deel-vs-remote-vs-oyster-vs-gusto/';
+const cols = [
+  { key: 'deel', name: 'Deel' },
+  { key: 'remote', name: 'Remote' },
+  { key: 'oyster', name: 'Oyster' },
+  { key: 'gusto', name: 'Gusto' },
+];
+const matrix = [
+  { label: 'Employer of Record (EOR)', get: (k) => pricing[k].eorLabel },
+  { label: 'EOR country coverage (vendor claim)', get: (k) => pricing[k].eorCoverage },
+  { label: 'Contractor management', get: (k) => pricing[k].contractorLabel },
+  { label: 'US payroll fit', get: (k) => pricing[k].usPayroll },
+];
+const bestFor = {
+  deel: 'Companies mixing global EOR, contractors and US PEO on one platform.',
+  remote: 'Global EOR and contractor compliance, plus payroll for entities you already own.',
+  oyster: 'Distributed teams hiring full-time employees abroad through an EOR.',
+  gusto: 'US small businesses running domestic payroll, benefits and HR.',
+};
+const faqs = [
+  { q: 'How much does an Employer of Record cost?', a: 'Deel, Remote and Oyster each publish an EOR starting price of $599 per employee per month (Remote and Oyster state this is for annual contracts). Statutory employment costs in the hiring country are additional.' },
+  { q: 'Which is best for US payroll?', a: 'Gusto is a US payroll, benefits and HR platform with plans starting at $49/mo plus $6/mo per person (Simple). Deel offers a US PEO starting at $125 per employee/month. Remote lists global payroll for owned entities at $19 per employee per month and PEO from $99.' },
+  { q: 'Does the platform fee include salary and employer taxes?', a: 'No. EOR and payroll fees are service fees. Salary, statutory employer contributions and mandatory payments are separate; use our country and state calculators to estimate them.' },
+  { q: 'Are these prices guaranteed?', a: 'No. They are public starting prices read from each vendor\'s official pricing page on 20 Dec 2026 and can change. Confirm current pricing with the vendor.' },
+];
+const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+const crumbLd = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://hirecostindex.com/' },
+  { '@type': 'ListItem', position: 2, name: 'Deel vs Remote vs Oyster vs Gusto', item: 'https://hirecostindex.com' + path } ] };
+const appLd = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Team Cost Estimator: Deel vs Remote vs Oyster vs Gusto', applicationCategory: 'FinanceApplication', operatingSystem: 'Any (web browser)', url: 'https://hirecostindex.com' + path, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@type': 'Organization', name: 'Cane Capital LLC' } };
+---
+<Base title="Deel vs Remote vs Oyster vs Gusto (2026): EOR & Payroll Pricing Compared | HireCostIndex" description="Side-by-side comparison of Deel, Remote, Oyster and Gusto: public EOR, contractor and US payroll starting prices, coverage and best-fit scenarios, with a team platform-fee estimator." path={path} jsonLd={[appLd, faqLd, crumbLd]}>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Comparison</nav>
+  <div class="eyebrow">Vendor comparison · prices checked 20 Dec 2026</div>
+  <h1>Deel vs Remote vs Oyster vs Gusto</h1>
+  <p class="lede">A side-by-side look at public starting prices for global Employer of Record (EOR), contractor management and US payroll. Platform fees are only part of the cost: add statutory employer costs from our <a href="/#countries">country</a> and <a href="/#states">US state</a> calculators. <a href="/disclosure/">Affiliate disclosure</a>.</p>
+
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Feature</th>{cols.map((c) => <th>{c.name}</th>)}</tr></thead>
+      <tbody>
+        {matrix.map((row) => <tr><td><strong>{row.label}</strong></td>{cols.map((c) => <td>{row.get(c.key)}</td>)}</tr>)}
+        <tr><td><strong>Best for</strong></td>{cols.map((c) => <td>{bestFor[c.key]}</td>)}</tr>
+        <tr><td><strong>Official pricing</strong></td>{cols.map((c) => <td><a href={vendorUrl(c.key, 'compare')} rel={vendorRel(c.key)} target="_blank">Visit {c.name}</a></td>)}</tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">Sources: <a href="https://www.deel.com/pricing" rel="noopener" target="_blank">Deel pricing</a>, <a href="https://remote.com/pricing" rel="noopener" target="_blank">Remote pricing</a>, <a href="https://www.oysterhr.com/pricing" rel="noopener" target="_blank">Oyster pricing</a>, <a href="https://gusto.com/product/pricing" rel="noopener" target="_blank">Gusto pricing</a>. Starting prices only; negotiated, annual and enterprise pricing may differ.</p>
+
+  <h2>Team platform-fee estimator</h2>
+  <p>Estimates annual <em>platform fees only</em> from published starting prices. Salary and statutory employer costs are not included.</p>
+  <div class="grid cols-2 card">
+    <div>
+      <label class="fld" for="intl">International EOR employees</label>
+      <input id="intl" type="number" min="0" value="3" />
+      <label class="fld" for="contr" style="margin-top:12px">International contractors</label>
+      <input id="contr" type="number" min="0" value="2" />
+      <label class="fld" for="usemp" style="margin-top:12px">US W-2 employees (Gusto Simple)</label>
+      <input id="usemp" type="number" min="0" value="5" />
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Provider</th><th>Basis</th><th class="num">Est. annual platform fees</th></tr></thead>
+        <tbody>
+          <tr><td>Deel</td><td>EOR $599 + contractors $49 per month</td><td class="num" id="est-deel">$22,740</td></tr>
+          <tr><td>Remote</td><td>EOR $599 + contractors $29 per month</td><td class="num" id="est-remote">$22,260</td></tr>
+          <tr><td>Oyster</td><td>EOR $599 + contractors $29 per month</td><td class="num" id="est-oyster">$22,260</td></tr>
+          <tr><td>Gusto (US payroll only)</td><td>Simple $49/mo + $6 per US person</td><td class="num" id="est-gusto">$948</td></tr>
+        </tbody>
+      </table>
+      <p class="small">Gusto does not list a global EOR product, so its estimate covers US employees only. Contractor pricing shown is each vendor's standard contractor management starting price.</p>
+    </div>
+  </div>
+
+  <h2>Frequently asked questions</h2>
+  {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+
+  <h2>Estimate statutory costs first</h2>
+  <div class="chips">
+    {countries.map((c) => <a class="chip" href={countryPath(c)}>{c.name}</a>)}
+    {states.map((s) => <a class="chip" href={statePath(s)}>{s.name}</a>)}
+  </div>
+
+  <script>
+    const g = (id) => Math.max(0, Number(document.getElementById(id).value) || 0);
+    const usd = (v) => '$' + Math.round(v).toLocaleString('en-US');
+    function run() {
+      const i = g('intl'), c = g('contr'), u = g('usemp');
+      document.getElementById('est-deel').textContent = usd((i * 599 + c * 49) * 12);
+      document.getElementById('est-remote').textContent = usd((i * 599 + c * 29) * 12);
+      document.getElementById('est-oyster').textContent = usd((i * 599 + c * 29) * 12);
+      document.getElementById('est-gusto').textContent = u > 0 ? usd((49 + u * 6) * 12) : usd(0);
+    }
+    ['intl', 'contr', 'usemp'].forEach((id) => document.getElementById(id).addEventListener('input', run));
+    run();
+  </script>
+</Base>
