@@ -108,6 +108,8 @@ Suggested citation: HireCostIndex (2026). HireCostIndex Employer Cost Dataset. C
 - Florida Payroll Tax Calculator 2026: Employer Cost & W-2 vs 1099 | HireCostIndex: https://hirecostindex.com/florida-payroll-tax-calculator/
 - New York Payroll Tax Calculator 2026: Employer Cost & W-2 vs 1099 | HireCostIndex: https://hirecostindex.com/new-york-payroll-tax-calculator/
 - Delaware Payroll Tax Calculator 2026: Employer Cost & W-2 vs 1099 | HireCostIndex: https://hirecostindex.com/delaware-payroll-tax-calculator/
+- US Employee True Cost Calculator 2026: Salary + FICA + FUTA/SUTA + Workers' Comp + Benefits by State | HireCostIndex: https://hirecostindex.com/employee-true-cost-calculator/
+- 1099 Contractor vs W-2 Employee Cost Comparison Calculator 2026 (by State) | HireCostIndex: https://hirecostindex.com/1099-vs-w2-cost-calculator/
 
 ## Comparisons
 - Deel vs Remote vs Oyster vs Gusto (2026): EOR & Payroll Pricing Compared | HireCostIndex: https://hirecostindex.com/compare/deel-vs-remote-vs-oyster-vs-gusto/

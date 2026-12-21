@@ -1,0 +1,230 @@
+---
+import Base from '../layouts/Base.astro';
+import VendorCTA from '../components/VendorCTA.astro';
+import NextSteps from '../components/NextSteps.astro';
+import { states, statePath } from '../lib/data.mjs';
+import { computeEmployerCost } from '../lib/engine.mjs';
+
+const sorted = [...states].sort((a, b) => a.name.localeCompare(b.name));
+const path = '/employee-true-cost-calculator/';
+const title = 'US Employee True Cost Calculator 2026: Salary + FICA + FUTA/SUTA + Workers\' Comp + Benefits by State | HireCostIndex';
+const description = 'Calculate the true annual cost of a W-2 employee: gross salary plus employer Social Security, Medicare, FUTA and state unemployment tax (2026 new-employer rates for TX, CA, FL, NY, DE), plus your workers\' comp, benefits and overhead. Official IRS/SSA/state sources cited.';
+
+const def = sorted.find((s) => s.slug === 'texas');
+const D = { salary: 75000, benefitsPct: 0, wcPer100: 0, overhead: 0 };
+const r0 = computeEmployerCost(def, D.salary);
+const fmt = (v, d = 0) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: d, minimumFractionDigits: d }).format(v);
+const pct = (v) => (v * 100).toFixed(2) + '%';
+
+const faqs = [
+  { q: 'How much does a W-2 employee really cost an employer?', a: 'More than salary. On top of gross pay, the employer pays Social Security (6.2% up to the 2026 wage base of $184,500), Medicare (1.45%, no limit), FUTA (net 0.6% on the first $7,000) and state unemployment tax (SUTA). At the ' + def.name + ' 2026 new-employer rate, a ' + fmt(D.salary) + ' salary costs about ' + fmt(r0.totalCost) + ' before workers\' compensation, benefits, payroll service fees and overhead.' },
+  { q: 'Why does the calculator ask me to enter workers\' comp and benefits?', a: 'Workers\' compensation premiums depend on the state, the insurer and the job classification rate per $100 of payroll, and benefits vary by employer. There is no single statutory rate, so the calculator uses the figures you enter (from your insurance quote and benefits budget) instead of assuming one.' },
+  { q: 'Which state unemployment rates are used?', a: 'The published 2026 new-employer (entry-level) SUTA rates and taxable wage bases for Texas, California, Florida, New York and Delaware, from each state\'s unemployment agency, verified 2026-12-20. California also charges the 0.1% Employment Training Tax and New York the 0.075% Re-employment Service Fund. Experienced employers receive different rates.' },
+  { q: 'Does this include income tax withholding?', a: 'No. Federal and state income tax and the employee share of FICA are withheld from the employee\'s wages; they are not an extra employer cost.' },
+  { q: 'Can I use this for hourly employees?', a: 'Yes. Multiply the hourly wage by expected annual hours (for example 2,080 for full time) and enter the result as the annual salary.' }
+];
+
+const appLd = {
+  '@context': 'https://schema.org', '@type': 'WebApplication',
+  name: 'US Employee True Cost Calculator 2026',
+  applicationCategory: 'FinanceApplication', operatingSystem: 'Any (web browser)',
+  url: 'https://hirecostindex.com' + path,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  publisher: { '@type': 'Organization', name: 'Cane Capital LLC' }
+};
+const datasetLd = {
+  '@context': 'https://schema.org', '@type': 'Dataset',
+  name: 'HireCostIndex 2026 US Employer Payroll Tax Dataset (federal + TX, CA, FL, NY, DE)',
+  description: 'Employer Social Security, Medicare and FUTA rates and wage bases, plus 2026 state unemployment insurance new-employer rates and wage bases for five US states, verified against IRS, SSA and state agency publications.',
+  url: 'https://hirecostindex.com/data/',
+  dateModified: '2026-12-20',
+  creator: { '@type': 'Organization', name: 'Cane Capital LLC' },
+  distribution: [
+    { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: 'https://hirecostindex.com/data/employer-cost-dataset.json' },
+    { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: 'https://hirecostindex.com/data/employer-cost-dataset.csv' }
+  ]
+};
+const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+const crumbLd = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://hirecostindex.com/' },
+  { '@type': 'ListItem', position: 2, name: 'US Employee True Cost Calculator', item: 'https://hirecostindex.com' + path } ] };
+
+const clientData = JSON.stringify(sorted.map((s) => ({ slug: s.slug, name: s.name, contributions: s.contributions, sources: s.sources.filter((x) => !/ssa\.gov|irs\.gov/.test(x.url)) }))).split('<').join('\\u003c');
+const hoursPerYear = 2080;
+---
+<Base title={title} description={description} path={path} jsonLd={[appLd, datasetLd, faqLd, crumbLd]}>
+  <div class="page-hero"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/#states">US States</a> › Employee True Cost</nav>
+  <div class="eyebrow">US employee cost · 2026</div>
+  <h1>US Employee True Cost Calculator: Salary + FICA + FUTA/SUTA + Workers' Comp + Benefits</h1>
+  <p class="lede">Find out what a W-2 hire really costs per year, month and hour: gross salary plus employer Social Security, Medicare, FUTA and your state's unemployment tax, plus the workers' compensation, benefits and overhead you enter.</p>
+  <p class="small">Federal rates from IRS/SSA (re-checked 21 Dec 2026); state rates verified 20 Dec 2026 from official state agencies listed below. Estimates only, not tax or payroll advice.</p>
+  </div></div>
+
+  <section class="grid cols-2" aria-label="Calculator" data-calc>
+    <div class="card">
+      <label class="fld" for="salary">Annual W-2 salary (USD)</label>
+      <div class="input-row">
+        <input id="salary" type="number" inputmode="decimal" min="0" step="1000" value={D.salary} />
+      </div>
+      <input id="salary-range" type="range" min="20000" max="400000" step="1000" value={D.salary} aria-label="Salary slider" style="margin-top:14px" />
+
+      <label class="fld" for="state" style="margin-top:14px;display:block">State of employment</label>
+      <select id="state" style="width:100%">
+        {sorted.map((s) => <option value={s.slug} selected={s.slug === def.slug}>{s.name}</option>)}
+      </select>
+
+      <label class="fld" for="benefits" style="margin-top:14px;display:block">Employer benefits (% of salary: health, retirement match, etc.)</label>
+      <div class="input-row"><input id="benefits" type="number" inputmode="decimal" min="0" max="100" step="0.5" value={D.benefitsPct} /></div>
+
+      <label class="fld" for="wc" style="margin-top:14px;display:block">Workers' comp rate ($ per $100 of payroll, from your quote)</label>
+      <div class="input-row"><input id="wc" type="number" inputmode="decimal" min="0" step="0.1" value={D.wcPer100} /></div>
+
+      <label class="fld" for="overhead" style="margin-top:14px;display:block">Other annual cost per employee (payroll service, equipment, overhead) ($)</label>
+      <div class="input-row"><input id="overhead" type="number" inputmode="decimal" min="0" step="100" value={D.overhead} /></div>
+      <p class="small">Benefits, workers' comp and overhead default to $0 because they depend on your quotes. Results update instantly — no sign-up.</p>
+
+      <div class="kpis">
+        <div class="kpi hl"><div class="lbl">True employer cost / yr</div><div class="val" data-out="total">{fmt(r0.totalCost)}</div></div>
+        <div class="kpi"><div class="lbl">Per month</div><div class="val" data-out="monthly">{fmt(r0.monthlyCost)}</div></div>
+        <div class="kpi"><div class="lbl">Per hour (2,080 hrs)</div><div class="val" data-out="hourly">{fmt(r0.totalCost / hoursPerYear, 2)}</div></div>
+        <div class="kpi"><div class="lbl">Cost above salary</div><div class="val" data-out="uplift">{pct(r0.totalUplift)}</div></div>
+      </div>
+      <div class="cb" data-breakdown>
+        <div class="cb-head"><span>Where the employee cost goes</span><span data-cb-total>{fmt(r0.totalCost)} / yr</span></div>
+        <div class="cb-stack" data-cb-stack aria-hidden="true"></div>
+        <div class="cb-legend" data-cb-legend></div>
+      </div>
+    </div>
+    <div class="card table-scroll">
+      <table>
+        <thead><tr><th>Employer cost line</th><th class="num">Annual</th><th class="num">Monthly</th></tr></thead>
+        <tbody>
+          <tr><td>Gross salary</td><td class="num" data-out="salary">{fmt(D.salary)}</td><td class="num" data-out="salary-m">{fmt(D.salary / 12)}</td></tr>
+        </tbody>
+        <tbody data-out="lines">
+          {r0.lines.map((l) => <tr data-line={l.id}><td>{l.name}</td><td class="num">{fmt(l.annual)}</td><td class="num">{fmt(l.annual / 12)}</td></tr>)}
+          <tr data-extra="benefits"><td>Employer benefits</td><td class="num">$0</td><td class="num">$0</td></tr>
+          <tr data-extra="wc"><td>Workers' compensation</td><td class="num">$0</td><td class="num">$0</td></tr>
+          <tr data-extra="overhead"><td>Other cost per employee</td><td class="num">$0</td><td class="num">$0</td></tr>
+          <tr class="total"><td>True cost of employment</td><td class="num" data-out="total2">{fmt(r0.totalCost)}</td><td class="num" data-out="monthly2">{fmt(r0.monthlyCost)}</td></tr>
+        </tbody>
+      </table>
+      <p class="small">Statutory payroll taxes use the 2026 new-employer SUTA rate for the selected state. Texas notes workers' compensation is optional for most private employers; it is included only if you enter a rate.</p>
+    </div>
+  </section>
+
+  <h2>Compare the 5 verified states at <span data-out="cmp-salary">{fmt(D.salary)}</span></h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>State</th><th>New-employer SUTA</th><th class="num">Statutory employer taxes</th><th class="num">Salary + statutory taxes</th></tr></thead>
+      <tbody data-out="cmp">
+        {sorted.map((s) => { const r = computeEmployerCost(s, D.salary); return (
+          <tr data-cmp={s.slug}><td><a href={statePath(s)}>{s.name}</a></td><td>{(s.suta.newEmployerRate * 100).toFixed(2).replace(/\.?0+$/, '')}% on first {fmt(s.suta.wageBase)}</td><td class="num">{fmt(r.totalCost - r.salary)}</td><td class="num">{fmt(r.totalCost)}</td></tr>
+        ); })}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Verified statutory rates — 2026</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Contribution</th><th>Rate / basis</th><th>Agency</th></tr></thead>
+      <tbody>
+        <tr><td>Social Security (employer share)</td><td>6.2% up to the 2026 wage base of $184,500</td><td>IRS / Social Security Administration</td></tr>
+        <tr><td>Medicare (employer share)</td><td>1.45%, no wage limit</td><td>IRS</td></tr>
+        <tr><td>FUTA (net of 5.4% credit)</td><td>0.6% on the first $7,000</td><td>IRS / US Department of Labor</td></tr>
+        {sorted.map((s) => s.contributions.filter((c) => !['ss', 'medicare', 'futa'].includes(c.id)).map((c) => <tr><td>{c.name}</td><td>{c.rateLabel}</td><td>{c.agency}</td></tr>))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Primary sources</h2>
+  <ul>
+    <li><a href="https://www.ssa.gov/news/en/cola/factsheets/2026.html" rel="noopener" target="_blank">SSA — 2026 Cost-of-Living Adjustment Fact Sheet</a><span class="small"> — 2026 Social Security wage base $184,500; OASDI 6.2%; Medicare 1.45%</span></li>
+    <li><a href="https://www.irs.gov/taxtopics/tc759" rel="noopener" target="_blank">IRS — Topic no. 759, FUTA</a><span class="small"> — 6.0% on first $7,000; credit up to 5.4%</span></li>
+    <li><a href="https://www.irs.gov/publications/p15" rel="noopener" target="_blank">IRS — Publication 15 (Employer's Tax Guide)</a></li>
+    {sorted.map((s) => s.sources.filter((x) => !/ssa\.gov|irs\.gov/.test(x.url)).map((x) => <li><a href={x.url} rel="noopener" target="_blank">{x.name}</a>{x.note && <span class="small"> — {x.note}</span>}</li>))}
+  </ul>
+  <p class="small">Federal sources re-checked 21 Dec 2026; state sources verified 20 Dec 2026. Rates change; confirm with the relevant agency or a qualified adviser before making payroll decisions.</p>
+
+  <h2>Frequently asked questions</h2>
+  {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+
+  <VendorCTA kind="state" place="US" subId="employee-true-cost" />
+
+  <h2>Related calculators</h2>
+  <div class="chips">
+    <a class="chip" href="/1099-vs-w2-cost-calculator/">1099 Contractor vs W-2 Employee Cost</a>
+    {sorted.map((s) => <a class="chip" href={statePath(s)}>{s.name} Payroll Tax</a>)}
+    <a class="chip" href="/compare/gusto-vs-rippling/">Gusto vs Rippling</a>
+  </div>
+
+  <script type="application/json" id="calc-data" set:html={clientData}></script>
+  <script>
+    import { computeEmployerCost } from '../lib/engine.mjs';
+    const list = JSON.parse(document.getElementById('calc-data').textContent);
+    const by = {}; list.forEach((s) => { by[s.slug] = s; });
+    const $ = (id) => document.getElementById(id);
+    const num = (id) => { const v = parseFloat($(id).value); return isFinite(v) && v > 0 ? v : 0; };
+    const money = (v, d = 0) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: d, minimumFractionDigits: d }).format(v);
+    const pct = (v) => (v * 100).toFixed(2) + '%';
+    const set = (k, v) => document.querySelectorAll('[data-out="' + k + '"]').forEach((n) => { n.textContent = v; });
+    const colors = ['#0f8a6a', '#4adeb0', '#2bb38c', '#8fe3c8', '#0b6b52', '#6fd3b3'];
+    const extraColors = { benefits: '#d9a441', wc: '#c2843a', overhead: '#e6bf6a' };
+    function render() {
+      const salary = num('salary');
+      const ds = by[$('state').value];
+      const r = computeEmployerCost(ds, salary);
+      const benefits = salary * Math.min(num('benefits'), 100) / 100;
+      const wc = salary * num('wc') / 100;
+      const overhead = num('overhead');
+      const total = r.totalCost + benefits + wc + overhead;
+      set('total', money(total)); set('total2', money(total));
+      set('monthly', money(total / 12)); set('monthly2', money(total / 12));
+      set('hourly', money(total / 2080, 2));
+      set('uplift', salary > 0 ? pct(total / salary - 1) : '0.00%');
+      set('salary', money(salary)); set('salary-m', money(salary / 12));
+      const tbody = document.querySelector('[data-out="lines"]');
+      tbody.querySelectorAll('[data-line]').forEach((n) => n.remove());
+      const anchor = tbody.querySelector('[data-extra="benefits"]');
+      r.lines.forEach((l) => {
+        const tr = document.createElement('tr'); tr.setAttribute('data-line', l.id);
+        tr.innerHTML = '<td></td><td class="num"></td><td class="num"></td>';
+        tr.children[0].textContent = l.name; tr.children[1].textContent = money(l.annual); tr.children[2].textContent = money(l.annual / 12);
+        tbody.insertBefore(tr, anchor);
+      });
+      [['benefits', benefits], ['wc', wc], ['overhead', overhead]].forEach(([k, v]) => {
+        const row = tbody.querySelector('[data-extra="' + k + '"]');
+        row.children[1].textContent = money(v); row.children[2].textContent = money(v / 12);
+      });
+      // stacked breakdown
+      const segs = [{ k: 'salary', label: 'Gross salary', v: salary, c: '#0b1f33' }]
+        .concat(r.lines.map((l, i) => ({ k: l.id, label: l.name, v: l.annual, c: colors[i % colors.length] })))
+        .concat([{ k: 'benefits', label: 'Employer benefits', v: benefits, c: extraColors.benefits }, { k: 'wc', label: "Workers' compensation", v: wc, c: extraColors.wc }, { k: 'overhead', label: 'Other cost per employee', v: overhead, c: extraColors.overhead }]);
+      const stack = document.querySelector('[data-cb-stack]'), leg = document.querySelector('[data-cb-legend]');
+      stack.innerHTML = ''; leg.innerHTML = '';
+      segs.forEach((s) => {
+        const share = total > 0 ? s.v / total * 100 : 0;
+        if (s.v > 0) { const d = document.createElement('div'); d.className = 'cb-seg'; d.style.width = share.toFixed(2) + '%'; d.style.background = s.c; d.title = s.label; stack.appendChild(d); }
+        const it = document.createElement('div'); it.className = 'cb-item';
+        it.innerHTML = '<i></i><span></span><b></b>';
+        it.querySelector('i').style.background = s.c; it.querySelector('span').textContent = s.label; it.querySelector('b').textContent = share.toFixed(1) + '%';
+        leg.appendChild(it);
+      });
+      set('cmp-salary', money(salary));
+      document.querySelector('[data-cb-total]').textContent = money(total) + ' / yr';
+      list.forEach((s) => {
+        const rr = computeEmployerCost(s, salary);
+        const row = document.querySelector('[data-cmp="' + s.slug + '"]');
+        if (row) { row.children[2].textContent = money(rr.totalCost - rr.salary); row.children[3].textContent = money(rr.totalCost); }
+      });
+    }
+    $('salary').addEventListener('input', () => { $('salary-range').value = $('salary').value; render(); });
+    $('salary-range').addEventListener('input', () => { $('salary').value = $('salary-range').value; render(); });
+    ['benefits', 'wc', 'overhead'].forEach((id) => $(id).addEventListener('input', render));
+    $('state').addEventListener('change', render);
+    render();
+  </script>
+  <NextSteps />
+</Base>

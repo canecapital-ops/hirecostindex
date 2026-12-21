@@ -1,0 +1,201 @@
+---
+import Base from '../layouts/Base.astro';
+import VendorCTA from '../components/VendorCTA.astro';
+import NextSteps from '../components/NextSteps.astro';
+import { states, statePath } from '../lib/data.mjs';
+import { computeEmployerCost } from '../lib/engine.mjs';
+
+const sorted = [...states].sort((a, b) => a.name.localeCompare(b.name));
+const path = '/1099-vs-w2-cost-calculator/';
+const title = '1099 Contractor vs W-2 Employee Cost Comparison Calculator 2026 (by State) | HireCostIndex';
+const description = 'Compare the cost of a W-2 employee (salary + employer FICA, FUTA, state SUTA, benefits) with a 1099 independent contractor, and see the self-employment tax the contractor pays. 2026 IRS/SSA and state rates for TX, CA, FL, NY, DE.';
+
+const def = sorted.find((s) => s.slug === 'texas');
+const D = { salary: 75000, benefitsPct: 0, contractorPay: 75000, contractorFees: 0 };
+const r0 = computeEmployerCost(def, D.salary);
+const fmt = (v, d = 0) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: d, minimumFractionDigits: d }).format(v);
+
+// Contractor-side self-employment tax on the default contractor pay (IRS: 92.35% base; 12.4% + 2.9%; 2026 SS base $184,500)
+const SE = { factor: 0.9235, ss: 0.124, med: 0.029, base: 184500 };
+const seBase0 = D.contractorPay * SE.factor;
+const se0 = Math.min(seBase0, SE.base) * SE.ss + seBase0 * SE.med;
+
+const faqs = [
+  { q: 'Is a 1099 contractor cheaper than a W-2 employee?', a: 'From the business side, a properly classified independent contractor is generally paid a fee without employer Social Security, Medicare, FUTA or SUTA, and usually without employee benefits. At ' + fmt(D.salary) + ' in ' + def.name + ', those employer payroll taxes add about ' + fmt(r0.totalCost - r0.salary) + ' for a W-2 employee at 2026 new-employer rates, before benefits. The contractor, however, pays self-employment tax on their net earnings, so headline rates often differ.' },
+  { q: 'How much self-employment tax does a 1099 contractor pay?', a: 'Self-employment tax is 15.3% (12.4% Social Security + 2.9% Medicare) on 92.35% of net self-employment earnings, with the 12.4% portion limited to the 2026 Social Security wage base of $184,500 (IRS; SSA). On ' + fmt(D.contractorPay) + ' of net contractor earnings that is about ' + fmt(se0) + '. The contractor can deduct half of SE tax for income-tax purposes.' },
+  { q: 'Can I choose to treat a worker as a 1099 contractor to save money?', a: 'No. Worker classification depends on the working relationship under federal and state law, not on what the parties prefer or what a contract says. Misclassification can lead to back taxes, penalties and liability. Review IRS and Department of Labor guidance or consult a qualified adviser.' },
+  { q: 'Which states are covered?', a: 'Texas, California, Florida, New York and Delaware, using each state\'s published 2026 new-employer unemployment tax rate and wage base (verified 20 Dec 2026), plus federal employer taxes.' },
+  { q: 'What is excluded?', a: 'Income taxes, workers\' compensation (unless you add it under benefits/other W-2 costs), overtime, paid leave, state disability or paid-family-leave programs, local taxes, and contractor-platform fees unless you enter them.' }
+];
+
+const appLd = {
+  '@context': 'https://schema.org', '@type': 'WebApplication',
+  name: '1099 Contractor vs W-2 Employee Cost Comparison Calculator 2026',
+  applicationCategory: 'FinanceApplication', operatingSystem: 'Any (web browser)',
+  url: 'https://hirecostindex.com' + path,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  publisher: { '@type': 'Organization', name: 'Cane Capital LLC' }
+};
+const datasetLd = {
+  '@context': 'https://schema.org', '@type': 'Dataset',
+  name: 'HireCostIndex 2026 US Employer Payroll Tax Dataset (federal + TX, CA, FL, NY, DE)',
+  description: 'Employer Social Security, Medicare and FUTA rates and wage bases, plus 2026 state unemployment insurance new-employer rates and wage bases for five US states, verified against IRS, SSA and state agency publications.',
+  url: 'https://hirecostindex.com/data/',
+  dateModified: '2026-12-20',
+  creator: { '@type': 'Organization', name: 'Cane Capital LLC' },
+  distribution: [
+    { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: 'https://hirecostindex.com/data/employer-cost-dataset.json' },
+    { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: 'https://hirecostindex.com/data/employer-cost-dataset.csv' }
+  ]
+};
+const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+const crumbLd = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://hirecostindex.com/' },
+  { '@type': 'ListItem', position: 2, name: '1099 vs W-2 Cost Calculator', item: 'https://hirecostindex.com' + path } ] };
+
+const clientData = JSON.stringify({ se: SE, states: sorted.map((s) => ({ slug: s.slug, name: s.name, contributions: s.contributions })) }).split('<').join('\\u003c');
+---
+<Base title={title} description={description} path={path} jsonLd={[appLd, datasetLd, faqLd, crumbLd]}>
+  <div class="page-hero"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/#states">US States</a> › 1099 vs W-2</nav>
+  <div class="eyebrow">US hiring model comparison · 2026</div>
+  <h1>1099 Contractor vs W-2 Employee Cost Comparison Calculator</h1>
+  <p class="lede">Compare what a W-2 employee costs your business (salary + employer FICA + FUTA + state unemployment tax + benefits) with paying a 1099 independent contractor, and see the self-employment tax the contractor pays on their side.</p>
+  <p class="small">Federal rates from IRS/SSA (re-checked 21 Dec 2026); state rates verified 20 Dec 2026. Worker classification is determined by law, not preference. Estimates only, not tax or legal advice.</p>
+  </div></div>
+
+  <section class="grid cols-2" aria-label="Calculator" data-calc>
+    <div class="card">
+      <label class="fld" for="salary">W-2 annual salary (USD)</label>
+      <div class="input-row"><input id="salary" type="number" inputmode="decimal" min="0" step="1000" value={D.salary} /></div>
+      <input id="salary-range" type="range" min="20000" max="400000" step="1000" value={D.salary} aria-label="Salary slider" style="margin-top:14px" />
+
+      <label class="fld" for="state" style="margin-top:14px;display:block">State of employment</label>
+      <select id="state" style="width:100%">
+        {sorted.map((s) => <option value={s.slug} selected={s.slug === def.slug}>{s.name}</option>)}
+      </select>
+
+      <label class="fld" for="benefits" style="margin-top:14px;display:block">W-2 benefits &amp; other W-2-only costs (% of salary)</label>
+      <div class="input-row"><input id="benefits" type="number" inputmode="decimal" min="0" max="100" step="0.5" value={D.benefitsPct} /></div>
+
+      <label class="fld" for="contractor" style="margin-top:14px;display:block">1099 contractor annual pay (USD)</label>
+      <div class="input-row"><input id="contractor" type="number" inputmode="decimal" min="0" step="1000" value={D.contractorPay} /></div>
+
+      <label class="fld" for="cfees" style="margin-top:14px;display:block">Contractor platform / payment fees per year (USD)</label>
+      <div class="input-row"><input id="cfees" type="number" inputmode="decimal" min="0" step="50" value={D.contractorFees} /></div>
+      <p class="small">Set contractor pay equal to salary for a like-for-like comparison, or enter the contractor's actual quote. Results update instantly — no sign-up.</p>
+
+      <div class="kpis">
+        <div class="kpi hl"><div class="lbl">W-2 employer cost / yr</div><div class="val" data-out="w2">{fmt(r0.totalCost)}</div></div>
+        <div class="kpi"><div class="lbl">1099 cost to business / yr</div><div class="val" data-out="c1099">{fmt(D.contractorPay)}</div></div>
+        <div class="kpi"><div class="lbl">Difference (W-2 − 1099)</div><div class="val" data-out="diff">{fmt(r0.totalCost - D.contractorPay)}</div></div>
+        <div class="kpi"><div class="lbl">Contractor self-employment tax</div><div class="val" data-out="se">{fmt(se0)}</div></div>
+      </div>
+    </div>
+    <div class="card table-scroll">
+      <table>
+        <thead><tr><th>Cost line</th><th class="num">W-2 employee</th><th class="num">1099 contractor</th></tr></thead>
+        <tbody>
+          <tr><td>Gross pay</td><td class="num" data-out="w2-pay">{fmt(D.salary)}</td><td class="num" data-out="c-pay">{fmt(D.contractorPay)}</td></tr>
+          <tr><td>Employer payroll taxes (FICA, FUTA, state)</td><td class="num" data-out="w2-tax">{fmt(r0.totalCost - r0.salary)}</td><td class="num">$0</td></tr>
+          <tr><td>Benefits &amp; other W-2-only costs</td><td class="num" data-out="w2-ben">$0</td><td class="num">$0</td></tr>
+          <tr><td>Platform / payment fees</td><td class="num">—</td><td class="num" data-out="c-fees">$0</td></tr>
+          <tr class="total"><td>Total cost to business</td><td class="num" data-out="w2b">{fmt(r0.totalCost)}</td><td class="num" data-out="cb">{fmt(D.contractorPay)}</td></tr>
+          <tr><td>Worker-side payroll / self-employment tax</td><td class="num" data-out="w2-emp">{fmt(Math.min(D.salary, SE.base) * 0.062 + D.salary * 0.0145)}</td><td class="num" data-out="se2">{fmt(se0)}</td></tr>
+        </tbody>
+      </table>
+      <p class="small">Worker-side W-2 amount is the employee's 6.2% Social Security + 1.45% Medicare withholding. Contractor amount is self-employment tax (15.3% on 92.35% of net earnings). Income tax is excluded on both sides.</p>
+      <div class="cb" data-breakdown>
+        <div class="cb-head"><span>Total cost to business</span></div>
+        <div class="cb-rows" data-cb-rows></div>
+      </div>
+    </div>
+  </section>
+
+  <h2>W-2 statutory employer taxes by state at <span data-out="cmp-salary">{fmt(D.salary)}</span></h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>State</th><th>New-employer SUTA</th><th class="num">W-2 statutory taxes</th><th class="num">W-2 salary + taxes</th><th class="num">Same pay as 1099</th></tr></thead>
+      <tbody>
+        {sorted.map((s) => { const r = computeEmployerCost(s, D.salary); return (
+          <tr data-cmp={s.slug}><td><a href={statePath(s)}>{s.name}</a></td><td>{(s.suta.newEmployerRate * 100).toFixed(2).replace(/\.?0+$/, '')}% on first {fmt(s.suta.wageBase)}</td><td class="num">{fmt(r.totalCost - r.salary)}</td><td class="num">{fmt(r.totalCost)}</td><td class="num" data-cmp-c>{fmt(D.salary)}</td></tr>
+        ); })}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note"><strong>Classification matters.</strong> This comparison is a cost illustration only. Whether a worker is an employee or an independent contractor depends on the facts of the working relationship under IRS, US Department of Labor and state rules. See the <a href="https://www.irs.gov/businesses/small-businesses-self-employed/independent-contractor-self-employed-or-employee" rel="noopener" target="_blank">IRS guidance on independent contractor vs. employee</a>.</div>
+
+  <h2>Primary sources</h2>
+  <ul>
+    <li><a href="https://www.ssa.gov/news/en/cola/factsheets/2026.html" rel="noopener" target="_blank">SSA — 2026 Cost-of-Living Adjustment Fact Sheet</a><span class="small"> — 2026 Social Security wage base $184,500; OASDI 6.2%; Medicare 1.45%; self-employed 15.30%</span></li>
+    <li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes" rel="noopener" target="_blank">IRS — Self-employment tax (Social Security and Medicare taxes)</a><span class="small"> — 15.3% = 12.4% + 2.9%; 2026 limit $184,500</span></li>
+    <li><a href="https://www.irs.gov/taxtopics/tc554" rel="noopener" target="_blank">IRS — Topic no. 554, Self-employment tax</a><span class="small"> — 92.35% of net earnings</span></li>
+    <li><a href="https://www.irs.gov/taxtopics/tc759" rel="noopener" target="_blank">IRS — Topic no. 759, FUTA</a><span class="small"> — 6.0% on first $7,000; credit up to 5.4%</span></li>
+    <li><a href="https://www.irs.gov/publications/p15" rel="noopener" target="_blank">IRS — Publication 15 (Employer's Tax Guide)</a></li>
+    {sorted.map((s) => s.sources.filter((x) => !/ssa\.gov|irs\.gov/.test(x.url)).map((x) => <li><a href={x.url} rel="noopener" target="_blank">{x.name}</a>{x.note && <span class="small"> — {x.note}</span>}</li>))}
+  </ul>
+  <p class="small">Federal sources re-checked 21 Dec 2026; state sources verified 20 Dec 2026.</p>
+
+  <h2>Frequently asked questions</h2>
+  {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+
+  <VendorCTA kind="state" place="US" subId="1099-vs-w2" />
+
+  <h2>Related calculators</h2>
+  <div class="chips">
+    <a class="chip" href="/employee-true-cost-calculator/">US Employee True Cost Calculator</a>
+    {sorted.map((s) => <a class="chip" href={statePath(s)}>{s.name} Payroll Tax &amp; W-2 vs 1099</a>)}
+    <a class="chip" href="/compare/deel-vs-remote-vs-oyster-vs-gusto/">Deel vs Remote vs Oyster vs Gusto</a>
+  </div>
+
+  <script type="application/json" id="calc-data" set:html={clientData}></script>
+  <script>
+    import { computeEmployerCost } from '../lib/engine.mjs';
+    const D = JSON.parse(document.getElementById('calc-data').textContent);
+    const by = {}; D.states.forEach((s) => { by[s.slug] = s; });
+    const $ = (id) => document.getElementById(id);
+    const num = (id) => { const v = parseFloat($(id).value); return isFinite(v) && v > 0 ? v : 0; };
+    const money = (v) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(v);
+    const set = (k, v) => document.querySelectorAll('[data-out="' + k + '"]').forEach((n) => { n.textContent = v; });
+    function seTax(net) { if (net < 400) return 0; const b = net * D.se.factor; return Math.min(b, D.se.base) * D.se.ss + b * D.se.med; }
+    function render() {
+      const salary = num('salary');
+      const ds = by[$('state').value];
+      const r = computeEmployerCost(ds, salary);
+      const ben = salary * Math.min(num('benefits'), 100) / 100;
+      const w2 = r.totalCost + ben;
+      const cpay = num('contractor'), cfees = num('cfees');
+      const c = cpay + cfees;
+      set('w2', money(w2)); set('w2b', money(w2));
+      set('c1099', money(c)); set('cb', money(c));
+      set('diff', money(w2 - c));
+      const se = seTax(cpay); set('se', money(se)); set('se2', money(se));
+      set('w2-pay', money(salary)); set('c-pay', money(cpay));
+      set('w2-tax', money(r.totalCost - r.salary)); set('w2-ben', money(ben)); set('c-fees', money(cfees));
+      set('w2-emp', money(Math.min(salary, D.se.base) * 0.062 + salary * 0.0145));
+      set('cmp-salary', money(salary));
+      D.states.forEach((s) => {
+        const rr = computeEmployerCost(s, salary);
+        const row = document.querySelector('[data-cmp="' + s.slug + '"]');
+        if (row) { row.children[2].textContent = money(rr.totalCost - rr.salary); row.children[3].textContent = money(rr.totalCost); row.querySelector('[data-cmp-c]').textContent = money(salary); }
+      });
+      const rows = document.querySelector('[data-cb-rows]'); rows.innerHTML = '';
+      const items = [{ label: 'W-2 employee: total cost to business', v: w2, alt: false }, { label: '1099 contractor: total cost to business', v: c, alt: true }];
+      const max = Math.max(w2, c, 0);
+      items.forEach((i) => {
+        const el = document.createElement('div'); el.className = 'cb-row' + (i.alt ? ' alt' : '');
+        el.innerHTML = '<div class="cb-meta"><span></span><b></b></div><div class="cb-track"><div class="cb-fill"></div></div>';
+        el.querySelector('.cb-meta span').textContent = i.label; el.querySelector('.cb-meta b').textContent = money(i.v);
+        el.querySelector('.cb-fill').style.width = (max > 0 ? Math.max(2, i.v / max * 100) : 0).toFixed(2) + '%';
+        rows.appendChild(el);
+      });
+    }
+    $('salary').addEventListener('input', () => { $('salary-range').value = $('salary').value; render(); });
+    $('salary-range').addEventListener('input', () => { $('salary').value = $('salary-range').value; render(); });
+    ['benefits', 'contractor', 'cfees'].forEach((id) => $(id).addEventListener('input', render));
+    $('state').addEventListener('change', render);
+    render();
+  </script>
+  <NextSteps />
+</Base>
