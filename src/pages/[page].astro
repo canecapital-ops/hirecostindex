@@ -124,7 +124,7 @@ const clientData = JSON.stringify(ds).split("<").join("\\u003c");
     </div>
   )}
 
-  {isState && <TimeCampCTA placement={ds.slug + "-payroll-below-calculator"} />}
+  <TimeCampCTA placement={(isState ? ds.slug + "-payroll" : ds.slug + "-employer") + "-below-calculator"} />
 
   <h2>Verified statutory rates — {ds.effectiveYear}</h2>
   <div class="table-scroll">

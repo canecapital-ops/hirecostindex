@@ -9,7 +9,7 @@ import { computeEmployerCost } from '../lib/engine.mjs';
 const sorted = [...states].sort((a, b) => a.name.localeCompare(b.name));
 const path = '/1099-vs-w2-cost-calculator/';
 const title = '1099 Contractor vs W-2 Employee Cost Comparison Calculator 2026 (by State) | HireCostIndex';
-const description = 'Compare the cost of a W-2 employee (salary + employer FICA, FUTA, state SUTA, benefits) with a 1099 independent contractor, and see the self-employment tax the contractor pays. 2026 IRS/SSA and state rates for TX, CA, FL, NY, DE.';
+const description = 'Compare the cost of a W-2 employee (salary + employer FICA, FUTA, state SUTA, benefits) with a 1099 independent contractor, and see the self-employment tax the contractor pays. 2026 IRS/SSA and state rates for TX, CA, FL, NY, DE, GA, IL, NC.';
 
 const def = sorted.find((s) => s.slug === 'texas');
 const D = { salary: 75000, benefitsPct: 0, contractorPay: 75000, contractorFees: 0 };
@@ -25,7 +25,7 @@ const faqs = [
   { q: 'Is a 1099 contractor cheaper than a W-2 employee?', a: 'From the business side, a properly classified independent contractor is generally paid a fee without employer Social Security, Medicare, FUTA or SUTA, and usually without employee benefits. At ' + fmt(D.salary) + ' in ' + def.name + ', those employer payroll taxes add about ' + fmt(r0.totalCost - r0.salary) + ' for a W-2 employee at 2026 new-employer rates, before benefits. The contractor, however, pays self-employment tax on their net earnings, so headline rates often differ.' },
   { q: 'How much self-employment tax does a 1099 contractor pay?', a: 'Self-employment tax is 15.3% (12.4% Social Security + 2.9% Medicare) on 92.35% of net self-employment earnings, with the 12.4% portion limited to the 2026 Social Security wage base of $184,500 (IRS; SSA). On ' + fmt(D.contractorPay) + ' of net contractor earnings that is about ' + fmt(se0) + '. The contractor can deduct half of SE tax for income-tax purposes.' },
   { q: 'Can I choose to treat a worker as a 1099 contractor to save money?', a: 'No. Worker classification depends on the working relationship under federal and state law, not on what the parties prefer or what a contract says. Misclassification can lead to back taxes, penalties and liability. Review IRS and Department of Labor guidance or consult a qualified adviser.' },
-  { q: 'Which states are covered?', a: 'Texas, California, Florida, New York and Delaware, using each state\'s published 2026 new-employer unemployment tax rate and wage base (verified 20 Dec 2026), plus federal employer taxes.' },
+  { q: 'Which states are covered?', a: 'Texas, California, Florida, New York, Delaware, Georgia, Illinois and North Carolina, using each state\'s published 2026 new-employer unemployment tax rate and wage base (verified 20 Dec 2026), plus federal employer taxes.' },
   { q: 'What is excluded?', a: 'Income taxes, workers\' compensation (unless you add it under benefits/other W-2 costs), overtime, paid leave, state disability or paid-family-leave programs, local taxes, and contractor-platform fees unless you enter them.' }
 ];
 
@@ -39,8 +39,8 @@ const appLd = {
 };
 const datasetLd = {
   '@context': 'https://schema.org', '@type': 'Dataset',
-  name: 'HireCostIndex 2026 US Employer Payroll Tax Dataset (federal + TX, CA, FL, NY, DE)',
-  description: 'Employer Social Security, Medicare and FUTA rates and wage bases, plus 2026 state unemployment insurance new-employer rates and wage bases for five US states, verified against IRS, SSA and state agency publications.',
+  name: 'HireCostIndex 2026 US Employer Payroll Tax Dataset (federal + TX, CA, FL, NY, DE, GA, IL, NC)',
+  description: 'Employer Social Security, Medicare and FUTA rates and wage bases, plus 2026 state unemployment insurance new-employer rates and wage bases for eight US states, verified against IRS, SSA and state agency publications.',
   url: 'https://hirecostindex.com/data/',
   dateModified: '2026-12-20',
   creator: { '@type': 'Organization', name: 'Cane Capital LLC' },

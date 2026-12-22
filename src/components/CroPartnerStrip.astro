@@ -1,0 +1,35 @@
+---
+// CRO strip (Dec 21, 2026): above-the-fold trust badges + live TimeCamp partner CTA on content pages.
+// Link carries data-affiliate="timecamp" so the UET listener records "timecamp_affiliate_click".
+const path = Astro.url.pathname;
+const hide = ['/terms/', '/privacy/', '/disclosure/', '/embed/', '/404'].some((p) => path.startsWith(p));
+---
+{!hide && (
+<aside class="cro-strip" aria-label="Partner offer and trust badges" data-cro-strip="timecamp">
+  <div class="cro-strip-inner">
+    <ul class="cro-badges">
+      <li>2026 Primary-Source Verified</li>
+      <li>Updated Dec 2026</li>
+      <li>Free Instant Calculator</li>
+    </ul>
+    <div class="cro-offer">
+      <span class="cro-offer-text">Track actual payroll &amp; billable hours<small>TimeCamp &middot; partner link &middot; <a href="/disclosure/">disclosure</a></small></span>
+      <a class="cro-btn" href="https://www.timecamp.com/r/ufdrzaav/" target="_blank" rel="sponsored noopener" data-affiliate="timecamp" data-partner="timecamp" data-cta-slot="cro-strip">Try TimeCamp free &rarr;</a>
+    </div>
+  </div>
+</aside>
+)}
+<style is:global>
+.cro-strip{background:linear-gradient(90deg,var(--p-accent-soft,#f1f5f9) 0%,#fff 70%);border-bottom:1px solid var(--p-line,#e3e8ef);border-top:3px solid var(--p-accent,#0f766e)}
+.cro-strip-inner{max-width:var(--p-max,1160px);margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px 22px;flex-wrap:wrap}
+.cro-badges{display:flex;flex-wrap:wrap;gap:6px 8px;list-style:none;margin:0;padding:0}
+.cro-badges li{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:#fff;border:1px solid var(--p-line,#e3e8ef);font-size:.76rem;font-weight:700;color:var(--p-ink,#0f172a);white-space:nowrap}
+.cro-badges li::before{content:"\2713";color:var(--p-accent,#0f766e);font-weight:800}
+.cro-offer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cro-offer-text{font-size:.84rem;font-weight:600;color:var(--p-ink,#0f172a)}
+.cro-offer-text small{display:block;font-weight:500;font-size:.72rem;color:var(--p-muted,#56657a)}
+.cro-btn{display:inline-flex;align-items:center;justify-content:center;padding:9px 16px;border-radius:10px;background:var(--p-accent,#0f766e);color:#fff!important;font-weight:800;font-size:.86rem;text-decoration:none!important;box-shadow:0 1px 2px rgba(11,18,32,.12);white-space:nowrap;transition:filter .15s ease,transform .15s ease}
+.cro-btn:hover,.cro-btn:focus-visible{filter:brightness(.92);transform:translateY(-1px);outline:2px solid var(--p-accent,#0f766e);outline-offset:2px}
+.cro-btn.alt{background:#fff;color:var(--p-ink,#0f172a)!important;border:1.5px solid var(--p-accent,#0f766e)}
+@media (max-width:720px){.cro-strip-inner{padding:10px 16px}.cro-offer{width:100%}.cro-offer-text{flex:1 1 100%}.cro-btn{flex:1 1 auto}}
+</style>

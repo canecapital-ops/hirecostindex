@@ -9,7 +9,7 @@ import { computeEmployerCost } from '../lib/engine.mjs';
 const sorted = [...states].sort((a, b) => a.name.localeCompare(b.name));
 const path = '/employee-true-cost-calculator/';
 const title = 'US Employee True Cost Calculator 2026: Salary + FICA + FUTA/SUTA + Workers\' Comp + Benefits by State | HireCostIndex';
-const description = 'Calculate the true annual cost of a W-2 employee: gross salary plus employer Social Security, Medicare, FUTA and state unemployment tax (2026 new-employer rates for TX, CA, FL, NY, DE), plus your workers\' comp, benefits and overhead. Official IRS/SSA/state sources cited.';
+const description = 'Calculate the true annual cost of a W-2 employee: gross salary plus employer Social Security, Medicare, FUTA and state unemployment tax (2026 new-employer rates for TX, CA, FL, NY, DE, GA, IL, NC), plus your workers\' comp, benefits and overhead. Official IRS/SSA/state sources cited.';
 
 const def = sorted.find((s) => s.slug === 'texas');
 const D = { salary: 75000, benefitsPct: 0, wcPer100: 0, overhead: 0 };
@@ -20,7 +20,7 @@ const pct = (v) => (v * 100).toFixed(2) + '%';
 const faqs = [
   { q: 'How much does a W-2 employee really cost an employer?', a: 'More than salary. On top of gross pay, the employer pays Social Security (6.2% up to the 2026 wage base of $184,500), Medicare (1.45%, no limit), FUTA (net 0.6% on the first $7,000) and state unemployment tax (SUTA). At the ' + def.name + ' 2026 new-employer rate, a ' + fmt(D.salary) + ' salary costs about ' + fmt(r0.totalCost) + ' before workers\' compensation, benefits, payroll service fees and overhead.' },
   { q: 'Why does the calculator ask me to enter workers\' comp and benefits?', a: 'Workers\' compensation premiums depend on the state, the insurer and the job classification rate per $100 of payroll, and benefits vary by employer. There is no single statutory rate, so the calculator uses the figures you enter (from your insurance quote and benefits budget) instead of assuming one.' },
-  { q: 'Which state unemployment rates are used?', a: 'The published 2026 new-employer (entry-level) SUTA rates and taxable wage bases for Texas, California, Florida, New York and Delaware, from each state\'s unemployment agency, verified 2026-12-20. California also charges the 0.1% Employment Training Tax and New York the 0.075% Re-employment Service Fund. Experienced employers receive different rates.' },
+  { q: 'Which state unemployment rates are used?', a: 'The published 2026 new-employer (entry-level) SUTA rates and taxable wage bases for Texas, California, Florida, New York, Delaware, Georgia, Illinois and North Carolina, from each state\'s unemployment agency, verified 2026-12-20. California also charges the 0.1% Employment Training Tax and New York the 0.075% Re-employment Service Fund. Experienced employers receive different rates.' },
   { q: 'Does this include income tax withholding?', a: 'No. Federal and state income tax and the employee share of FICA are withheld from the employee\'s wages; they are not an extra employer cost.' },
   { q: 'Can I use this for hourly employees?', a: 'Yes. Multiply the hourly wage by expected annual hours (for example 2,080 for full time) and enter the result as the annual salary.' }
 ];
@@ -35,8 +35,8 @@ const appLd = {
 };
 const datasetLd = {
   '@context': 'https://schema.org', '@type': 'Dataset',
-  name: 'HireCostIndex 2026 US Employer Payroll Tax Dataset (federal + TX, CA, FL, NY, DE)',
-  description: 'Employer Social Security, Medicare and FUTA rates and wage bases, plus 2026 state unemployment insurance new-employer rates and wage bases for five US states, verified against IRS, SSA and state agency publications.',
+  name: 'HireCostIndex 2026 US Employer Payroll Tax Dataset (federal + TX, CA, FL, NY, DE, GA, IL, NC)',
+  description: 'Employer Social Security, Medicare and FUTA rates and wage bases, plus 2026 state unemployment insurance new-employer rates and wage bases for eight US states, verified against IRS, SSA and state agency publications.',
   url: 'https://hirecostindex.com/data/',
   dateModified: '2026-12-20',
   creator: { '@type': 'Organization', name: 'Cane Capital LLC' },

@@ -16,9 +16,9 @@ console.log('1) Data schema validation');
 const countries = listJson('data/countries').map((f) => [f, readJson(path.join(ROOT, 'data/countries', f))]);
 const states = listJson('data/states').map((f) => [f, readJson(path.join(ROOT, 'data/states', f))]);
 ok(countries.length === 10, 'expected 10 country files, got ' + countries.length);
-ok(states.length === 5, 'expected 5 state files, got ' + states.length);
+ok(states.length === 8, 'expected 8 state files, got ' + states.length);
 const expectedCountries = ['uk','germany','canada','india','brazil','mexico','poland','philippines','spain','australia'];
-const expectedStates = ['texas','california','florida','new-york','delaware'];
+const expectedStates = ['texas','california','florida','new-york','delaware','georgia','illinois','north-carolina'];
 for (const s of expectedCountries) ok(countries.some(([f, d]) => d.slug === s), 'missing country ' + s);
 for (const s of expectedStates) ok(states.some(([f, d]) => d.slug === s), 'missing state ' + s);
 
@@ -26,7 +26,7 @@ const formulas = new Set(['percent','percentAboveThreshold','percentOfBand','per
 for (const [f, d] of [...countries, ...states]) {
   const tag = f + ': ';
   for (const k of ['slug','name','currency','effectiveYear','lastVerifiedDate','defaultSalary','summary','sources']) ok(d[k] !== undefined && d[k] !== '', tag + 'missing ' + k);
-  ok(d.lastVerifiedDate === '2026-12-20', tag + 'lastVerifiedDate must be 2026-12-20');
+  ok(['2026-12-20','2026-12-21'].includes(d.lastVerifiedDate), tag + 'lastVerifiedDate must be 2026-12-20 or 2026-12-21');
   ok(f === d.slug + '.json', tag + 'filename must match slug');
   ok(Array.isArray(d.sources) && d.sources.length >= 1, tag + 'needs sources');
   for (const s of d.sources || []) {
@@ -106,6 +106,10 @@ ok(near(contrib(S['new-york'], 75000), base + 17600 * 0.041 + 17600 * 0.00075), 
 ok(near(contrib(S.delaware, 75000), base + 14500 * 0.01), 'Delaware');
 ok(near(contrib(S.texas, 250000), 184500 * 0.062 + 250000 * 0.0145 + 42 + 243), 'Texas SS wage base cap');
 ok(near(computeEmployerCost(S.texas, 0).totalCost, 0), 'zero salary');
+// New Dec 21 states at $75,000
+ok(near(contrib(S.georgia, 75000), base + 9500 * 0.027), 'Georgia');
+ok(near(contrib(S.illinois, 75000), base + 14250 * 0.0335), 'Illinois');
+ok(near(contrib(S['north-carolina'], 75000), base + 34200 * 0.01), 'North Carolina');
 
 console.log('3) Built output: routes, JSON-LD, links, content rules');
 ok(fs.existsSync(DIST), 'dist/ exists (run npm run build first)');
@@ -123,7 +127,7 @@ for (const r of expectedRoutes) {
   ok(fs.existsSync(f), 'missing route ' + r);
   if (fs.existsSync(f)) html[r] = fs.readFileSync(f, 'utf8');
 }
-ok(expectedRoutes.length === 21, 'expected 21 routes');
+ok(expectedRoutes.length === 24, 'expected 24 routes');
 const calcRoutes = expectedRoutes.filter((r) => r.includes('calculator'));
 for (const r of calcRoutes) {
   const h = html[r] || '';

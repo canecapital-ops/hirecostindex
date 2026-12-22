@@ -1,6 +1,6 @@
 # HireCostIndex
 
-> HireCostIndex publishes free, ungated calculators for the statutory employer cost of hiring in 10 countries and 5 US states (employer social security, pension, unemployment insurance, mandatory extra payments), with W-2 vs 1099 and direct-entity vs EOR vs contractor comparisons. Every rate is taken from official government or agency publications and dated.
+> HireCostIndex publishes free, ungated calculators for the statutory employer cost of hiring in 10 countries and 8 US states (employer social security, pension, unemployment insurance, mandatory extra payments), with W-2 vs 1099 and direct-entity vs EOR vs contractor comparisons. Every rate is taken from official government or agency publications and dated.
 
 HireCostIndex is operated by Cane Capital LLC. All figures are informational estimates, not legal, tax, financial, insurance or regulatory advice. Dataset last verified: 2026-12-20. Cite as: "HireCostIndex, https://hirecostindex.com/" with a link.
 
@@ -27,6 +27,9 @@ HireCostIndex is operated by Cane Capital LLC. All figures are informational est
 - [Florida Payroll Tax Calculator 2026: Employer Cost & W-2 vs 1099 | HireCostIndex](https://hirecostindex.com/florida-payroll-tax-calculator/)
 - [New York Payroll Tax Calculator 2026: Employer Cost & W-2 vs 1099 | HireCostIndex](https://hirecostindex.com/new-york-payroll-tax-calculator/)
 - [Delaware Payroll Tax Calculator 2026: Employer Cost & W-2 vs 1099 | HireCostIndex](https://hirecostindex.com/delaware-payroll-tax-calculator/)
+- [Georgia Payroll Tax Calculator 2026: Employer Cost & W-2 vs 1099 | HireCostIndex](https://hirecostindex.com/georgia-payroll-tax-calculator/)
+- [Illinois Payroll Tax Calculator 2026: Employer Cost & W-2 vs 1099 | HireCostIndex](https://hirecostindex.com/illinois-payroll-tax-calculator/)
+- [North Carolina Payroll Tax Calculator 2026: Employer Cost & W-2 vs 1099 | HireCostIndex](https://hirecostindex.com/north-carolina-payroll-tax-calculator/)
 - [US Employee True Cost Calculator 2026: Salary + FICA + FUTA/SUTA + Workers' Comp + Benefits by State | HireCostIndex](https://hirecostindex.com/employee-true-cost-calculator/)
 - [1099 Contractor vs W-2 Employee Cost Comparison Calculator 2026 (by State) | HireCostIndex](https://hirecostindex.com/1099-vs-w2-cost-calculator/)
 

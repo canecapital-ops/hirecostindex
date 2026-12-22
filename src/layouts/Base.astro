@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import '../styles/design-v2.css';
 import SisterNetwork from '../components/SisterNetwork.astro';
+import CroPartnerStrip from '../components/CroPartnerStrip.astro';
 const { title, description, path = '/', jsonLd = [], noindex = false } = Astro.props;
 const canonical = new URL(path, 'https://hirecostindex.com').toString();
 const siteLd = {
@@ -68,7 +69,9 @@ const isInner = Astro.url.pathname !== '/' && Astro.url.pathname !== '';
       </nav>
     </div>
   </header>
-  <main class="wrap">
+  
+  <CroPartnerStrip />
+<main class="wrap">
     <slot />
   </main>
   <footer class="site">

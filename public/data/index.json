@@ -10,8 +10,8 @@
   "datasets": [
     {
       "name": "HireCostIndex Employer Cost Dataset",
-      "recordCount": 75,
-      "dateModified": "2026-12-20",
+      "recordCount": 87,
+      "dateModified": "2026-12-21",
       "landingPage": "https://hirecostindex.com/data/",
       "endpoints": [
         {
@@ -41,7 +41,10 @@
     "https://hirecostindex.com/california-payroll-tax-calculator/",
     "https://hirecostindex.com/florida-payroll-tax-calculator/",
     "https://hirecostindex.com/new-york-payroll-tax-calculator/",
-    "https://hirecostindex.com/delaware-payroll-tax-calculator/"
+    "https://hirecostindex.com/delaware-payroll-tax-calculator/",
+    "https://hirecostindex.com/georgia-payroll-tax-calculator/",
+    "https://hirecostindex.com/illinois-payroll-tax-calculator/",
+    "https://hirecostindex.com/north-carolina-payroll-tax-calculator/"
   ],
   "comparisons": [
     "https://hirecostindex.com/compare/deel-vs-remote-vs-oyster-vs-gusto/"
