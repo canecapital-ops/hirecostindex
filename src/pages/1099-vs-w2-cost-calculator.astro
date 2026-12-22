@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import TimeCampCTA from '../components/TimeCampCTA.astro';
+import BenefitXOfferCard from '../components/BenefitXOfferCard.astro';
 import VendorCTA from '../components/VendorCTA.astro';
 import NextSteps from '../components/NextSteps.astro';
 import { states, statePath } from '../lib/data.mjs';
@@ -114,6 +115,8 @@ const clientData = JSON.stringify({ se: SE, states: sorted.map((s) => ({ slug: s
   </section>
 
   <TimeCampCTA placement="1099-vs-w2-below-calculator" />
+
+  <BenefitXOfferCard placement="1099-vs-w2" />
 
   <h2>W-2 statutory employer taxes by state at <span data-out="cmp-salary">{fmt(D.salary)}</span></h2>
   <div class="table-scroll">

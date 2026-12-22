@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { vendorUrl, vendorRel, pricing } from '../../lib/links.mjs';
 import { countries, states, countryPath, statePath } from '../../lib/data.mjs';
 import NextSteps from '../../components/NextSteps.astro';
+import BenefitXOfferCard from '../../components/BenefitXOfferCard.astro';
 const path = '/compare/deel-vs-remote-vs-oyster-vs-gusto/';
 const cols = [
   { key: 'deel', name: 'Deel' },
@@ -101,5 +102,6 @@ const appLd = { '@context': 'https://schema.org', '@type': 'SoftwareApplication'
     ['intl', 'contr', 'usemp'].forEach((id) => document.getElementById(id).addEventListener('input', run));
     run();
   </script>
+  <BenefitXOfferCard placement="compare" />
   <NextSteps />
 </Base>

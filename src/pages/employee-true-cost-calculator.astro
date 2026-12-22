@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import TimeCampCTA from '../components/TimeCampCTA.astro';
+import BenefitXOfferCard from '../components/BenefitXOfferCard.astro';
 import VendorCTA from '../components/VendorCTA.astro';
 import NextSteps from '../components/NextSteps.astro';
 import { states, statePath } from '../lib/data.mjs';
@@ -116,6 +117,8 @@ const hoursPerYear = 2080;
   </section>
 
   <TimeCampCTA placement="employee-true-cost-below-calculator" />
+
+  <BenefitXOfferCard placement="employee-true-cost" />
 
   <h2>Compare the 5 verified states at <span data-out="cmp-salary">{fmt(D.salary)}</span></h2>
   <div class="table-scroll">

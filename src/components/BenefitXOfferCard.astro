@@ -1,0 +1,67 @@
+---
+// BenefitX partner CTA card (Dec 21, 2026): health benefits for employers without a group plan.
+// CTA links carry data-affiliate="benefitx" so the UET listener in layouts/Base.astro records "benefitx_affiliate_click".
+// Product facts per portal.benefitx.com/start (checked Dec 21, 2026): employer sets a monthly dollar amount per
+// employee, employees choose their own coverage, BenefitX generates plan documents and handles IRS paperwork;
+// $0 setup, $45 per enrolled employee per month, no minimums. Never publish commission rates on the site.
+import { BENEFITX_AFFILIATE_URL, isBenefitXLive } from "../config/affiliates";
+
+export interface Props {
+  placement?: string;
+}
+const { placement = "benefitx-offer" } = Astro.props;
+const live = isBenefitXLive();
+const href = BENEFITX_AFFILIATE_URL.trim();
+const hid = "bx-h-" + placement.replace(/[^a-z0-9-]/gi, "");
+---
+{live && (
+  <section class="bx-section" aria-labelledby={hid} data-partner-card="benefitx">
+    <div class="bx-card">
+      <div class="bx-copy">
+        <div class="bx-kicker">Employee Health Benefits &middot; Partner</div>
+        <h2 id={hid} class="bx-title">Offer health benefits without a group plan</h2>
+        <p class="bx-text">
+          Benefits are a big part of the true cost of an employee. BenefitX lets an employer set a monthly dollar
+          amount per employee, and each employee picks the coverage they want. BenefitX generates the plan documents
+          and handles the paperwork the IRS expects. Pricing is $0 setup and a flat fee per enrolled employee per
+          month, with no minimums. Confirm current pricing and eligibility on their site.
+        </p>
+        <ul class="bx-points">
+          <li>Fixed monthly benefits budget per employee</li>
+          <li>Employees choose their own coverage</li>
+          <li>Plan documents &amp; IRS paperwork handled</li>
+        </ul>
+      </div>
+      <div class="bx-action">
+        <a
+          class="btn bx-cta benefitx-affiliate-cta"
+          href={href}
+          target="_blank"
+          rel="sponsored noopener noreferrer"
+          data-affiliate="benefitx"
+          data-cta-slot={placement}
+        >
+          See BenefitX for employers &rarr;
+        </a>
+        <div class="bx-foot">
+          Affiliate link: Cane Capital LLC may earn a commission if you sign up with BenefitX, at no extra cost to you.
+          Pricing and terms are set by BenefitX. <a href="/disclosure/">Affiliate disclosure</a>
+        </div>
+      </div>
+    </div>
+  </section>
+)}
+<style>
+.bx-section{margin:22px 0 8px}
+.bx-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,300px);gap:24px;align-items:center;padding:24px 26px;border-radius:var(--p-radius,14px);background:linear-gradient(135deg,#eef4ff 0%,#fff 58%);border:1px solid #c9d8f5;border-left:5px solid #2456c4;box-shadow:var(--p-shadow,0 1px 2px rgba(11,18,32,.05))}
+.bx-kicker{font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#1e46a3}
+.bx-title{margin:8px 0 8px!important;font-family:var(--p-display);font-size:clamp(1.15rem,2.2vw,1.45rem);font-weight:800;letter-spacing:-.015em;color:var(--p-ink,#0b1220);line-height:1.25}
+.bx-text{margin:0;font-size:.93rem;line-height:1.55;color:var(--p-muted,#56657a)}
+.bx-points{display:flex;flex-wrap:wrap;gap:6px 14px;list-style:none;padding:0;margin:12px 0 0}
+.bx-points li{position:relative;padding-left:18px;font-size:.84rem;font-weight:600;color:var(--p-ink,#0b1220)}
+.bx-points li::before{content:"\2713";position:absolute;left:0;color:#2456c4;font-weight:800}
+.bx-action{display:flex;flex-direction:column;gap:8px;text-align:center}
+.bx-action .btn{width:100%;box-sizing:border-box;justify-content:center;background:#2456c4;border-color:#2456c4;color:#fff}
+.bx-foot{font-size:.76rem;line-height:1.45;color:var(--p-muted,#56657a)}
+@media (max-width:760px){.bx-card{grid-template-columns:1fr;padding:20px 18px;gap:16px}}
+</style>

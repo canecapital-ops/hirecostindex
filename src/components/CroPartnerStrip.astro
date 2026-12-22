@@ -1,6 +1,9 @@
 ---
 // CRO strip (Dec 21, 2026): above-the-fold trust badges + live TimeCamp partner CTA on content pages.
 // Link carries data-affiliate="timecamp" so the UET listener records "timecamp_affiliate_click".
+// BenefitX (live Dec 21, 2026) -> UET "benefitx_affiliate_click"; no data-partner so the tracking URL stays verbatim.
+import { BENEFITX_AFFILIATE_URL, isBenefitXLive } from "../config/affiliates";
+const bx = isBenefitXLive();
 const path = Astro.url.pathname;
 const hide = ['/terms/', '/privacy/', '/disclosure/', '/embed/', '/404'].some((p) => path.startsWith(p));
 ---
@@ -15,6 +18,7 @@ const hide = ['/terms/', '/privacy/', '/disclosure/', '/embed/', '/404'].some((p
     <div class="cro-offer">
       <span class="cro-offer-text">Track actual payroll &amp; billable hours<small>TimeCamp &middot; partner link &middot; <a href="/disclosure/">disclosure</a></small></span>
       <a class="cro-btn" href="https://www.timecamp.com/r/ufdrzaav/" target="_blank" rel="sponsored noopener" data-affiliate="timecamp" data-partner="timecamp" data-cta-slot="cro-strip">Try TimeCamp free &rarr;</a>
+      {bx && <a class="cro-btn alt" href={BENEFITX_AFFILIATE_URL} target="_blank" rel="sponsored noopener noreferrer" data-affiliate="benefitx" data-cta-slot="cro-strip">Employee health benefits: BenefitX &rarr;</a>}
     </div>
   </div>
 </aside>

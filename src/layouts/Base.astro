@@ -189,25 +189,33 @@ const isInner = Astro.url.pathname !== '/' && Astro.url.pathname !== '';
       } catch (e) {}
     })();
   </script>
-  {/* Microsoft Advertising UET: TimeCamp partner CTA clicks (a[data-affiliate="timecamp"]) -> custom event "timecamp_affiliate_click" (category "affiliate", label = link href, fallback page path). */}
+  {/* Microsoft Advertising UET: TimeCamp partner CTA clicks (a[data-affiliate="timecamp"]) -> custom event "timecamp_affiliate_click"; BenefitX partner CTA clicks (a[data-affiliate="benefitx"]) -> "benefitx_affiliate_click" (category "affiliate", label = link href, fallback page path). */}
   <script is:inline>
     (function () {
-      var SEL = 'a[data-affiliate="timecamp"]';
+      var RULES = [
+        { sel: 'a[data-affiliate="timecamp"]', ev: 'timecamp_affiliate_click' },
+        { sel: 'a[data-affiliate="benefitx"]', ev: 'benefitx_affiliate_click' }
+      ];
       var lastA = null, lastT = 0;
       function fire(e) {
         try {
           var t = e.target;
           if (t && t.nodeType === 3) t = t.parentNode;
-          var a = t && t.closest ? t.closest(SEL) : null;
+          if (!t || !t.closest) return;
+          var a = null, ev = null;
+          for (var i = 0; i < RULES.length; i++) {
+            a = t.closest(RULES[i].sel);
+            if (a) { ev = RULES[i].ev; break; }
+          }
           if (!a) return;
           var now = Date.now();
           if (a === lastA && now - lastT < 800) return; // de-dupe pointerup + click on the same tap
           lastA = a; lastT = now;
           var label = a.href || a.getAttribute('href') || location.pathname;
           window.uetq = window.uetq || [];
-          window.uetq.push('event', 'timecamp_affiliate_click', {
+          window.uetq.push('event', ev, {
             event_category: 'affiliate',
-            event_action: 'timecamp_affiliate_click',
+            event_action: ev,
             event_label: label
           });
         } catch (err) {}

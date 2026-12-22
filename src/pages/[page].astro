@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import TimeCampCTA from '../components/TimeCampCTA.astro';
+import BenefitXOfferCard from '../components/BenefitXOfferCard.astro';
 import VendorCTA from '../components/VendorCTA.astro';
 import { countries, states, countryPath, statePath, COMPARE_PATH } from '../lib/data.mjs';
 import { computeEmployerCost, computeOptional } from '../lib/engine.mjs';
@@ -125,6 +126,8 @@ const clientData = JSON.stringify(ds).split("<").join("\\u003c");
   )}
 
   <TimeCampCTA placement={(isState ? ds.slug + "-payroll" : ds.slug + "-employer") + "-below-calculator"} />
+
+  <BenefitXOfferCard placement={(isState ? ds.slug + "-payroll" : ds.slug + "-employer")} />
 
   <h2>Verified statutory rates — {ds.effectiveYear}</h2>
   <div class="table-scroll">
