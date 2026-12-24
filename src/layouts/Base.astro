@@ -56,6 +56,33 @@ const isInner = Astro.url.pathname !== '/' && Astro.url.pathname !== '';
   <script is:inline>
   (function(w,d,t,r,u){var f,n,i;w[u]=w[u]||[],f=function(){var o={ti:"343294510",enableAutoSpaTracking:true};o.q=w[u],w[u]=new UET(o),w[u].push("pageLoad")},n=d.createElement(t),n.src=r,n.async=1,n.onload=n.onreadystatechange=function(){var s=this.readyState;s&&s!=="loaded"&&s!=="complete"||(f(),n.onload=n.onreadystatechange=null)},i=d.getElementsByTagName(t)[0],i.parentNode.insertBefore(n,i)})(window,document,"script","//bat.bing.com/bat.js","uetq");
   </script>
+  <!-- Google Ads tag AW-18650905300 (paid search measurement + outbound partner-click tracking). Microsoft UET 343294510 above is unchanged. -->
+  <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=AW-18650905300"></script>
+  <script is:inline>
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function(){ window.dataLayer.push(arguments); };
+    // Consent defaults: no ad personalization/remarketing; ad storage denied when the browser sends Global Privacy Control.
+    (function(){
+      var gpc = false;
+      try { gpc = navigator.globalPrivacyControl === true; } catch (e) {}
+      window.gtag('consent', 'default', {
+        ad_storage: gpc ? 'denied' : 'granted',
+        ad_user_data: gpc ? 'denied' : 'granted',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied'
+      });
+    })();
+    window.gtag('js', new Date());
+    window.gtag('config', 'AW-18650905300');
+    // ---- Google Ads config (single patch point for this site) ----
+    // GOOGLE_ADS_ID: the Google tag ID shared by all 5 Cane Capital sites.
+    window.GOOGLE_ADS_ID = 'AW-18650905300';
+    // GOOGLE_ADS_PARTNER_CLICK_SEND_TO: PATCH POINT. Replace with Google's exact
+    // 'AW-18650905300/<LABEL>' once the partner_affiliate_click conversion action exists.
+    // While the value has no "/<LABEL>" part, partner clicks send only the
+    // 'partner_affiliate_click' event and no 'conversion' event.
+    window.GOOGLE_ADS_PARTNER_CLICK_SEND_TO = 'AW-18650905300';
+  </script>
 </head>
 <body>
   <header class="site">
@@ -218,6 +245,65 @@ const isInner = Astro.url.pathname !== '/' && Astro.url.pathname !== '';
             event_action: ev,
             event_label: label
           });
+        } catch (err) {}
+      }
+      document.addEventListener('click', fire, true);
+      document.addEventListener('auxclick', function (e) { if (e.button === 1) fire(e); }, true);
+      document.addEventListener('contextmenu', fire, true);
+    })();
+  </script>
+  <!-- Google Ads: outbound affiliate/partner link clicks -> gtag event "partner_affiliate_click" {partner_name, site}; also "conversion" once GOOGLE_ADS_PARTNER_CLICK_SEND_TO carries a label. Runs alongside the Microsoft UET click hooks and does not modify them. -->
+  <script is:inline>
+    (function () {
+      var SITE = 'hirecostindex.com';
+      var SEL = 'a[data-affiliate], a[data-partner], a[data-vendor], a[rel~="sponsored"], a.quantum-surety-cta, a.doola-affiliate-cta, a[href*="crm.cfxfactor.com"], a[href*="paytruck.us"], a[href*="partner.samsara.com"], a[href*="make.com/en/register"], a[href*="railway.com?referralCode"], a[href*="railway.app?referralCode"]';
+      var SISTERS = ['hirecostindex.com', 'fleetcostindex.com', 'entityfeeindex.com', 'stackcostindex.com', 'contractorbondindex.com', 'cane.capital'];
+      var lastA = null, lastT = 0;
+      function partnerName(a) {
+        var p = a.getAttribute('data-affiliate') || a.getAttribute('data-partner') || a.getAttribute('data-vendor');
+        if (p) return p;
+        var h = (a.getAttribute('href') || '').toLowerCase();
+        if (h.indexOf('crm.cfxfactor.com') !== -1) return 'cfx-solutions';
+        if (h.indexOf('paytruck.us') !== -1) return 'paytruck';
+        if (h.indexOf('partner.samsara.com') !== -1) return 'samsara';
+        if (h.indexOf('make.com/en/register') !== -1) return 'make';
+        if (h.indexOf('railway.com?referralcode') !== -1 || h.indexOf('railway.app?referralcode') !== -1) return 'railway';
+        try { return new URL(a.href, location.href).hostname.replace(/^www\./, ''); } catch (e) { return 'unknown'; }
+      }
+      function isOutbound(a) {
+        var href = a.getAttribute('href') || '';
+        if (!href || href.charAt(0) === '#') return false;
+        try {
+          var u = new URL(a.href, location.href);
+          if (u.protocol !== 'http:' && u.protocol !== 'https:') return false;
+          var h = u.hostname.replace(/^www\./, '');
+          if (h === location.hostname.replace(/^www\./, '')) return false;
+          for (var i = 0; i < SISTERS.length; i++) { if (h === SISTERS[i]) return false; }
+          return true;
+        } catch (e) { return false; }
+      }
+      function fire(e) {
+        try {
+          var t = e.target;
+          if (t && t.nodeType === 3) t = t.parentNode;
+          var a = t && t.closest ? t.closest(SEL) : null;
+          if (!a || !isOutbound(a)) return;
+          var now = Date.now();
+          if (a === lastA && now - lastT < 800) return; // de-dupe pointerup + click on the same tap
+          lastA = a; lastT = now;
+          if (typeof window.gtag !== 'function') return;
+          var partner = partnerName(a);
+          window.gtag('event', 'partner_affiliate_click', {
+            partner_name: partner,
+            site: SITE,
+            link_url: a.href || a.getAttribute('href') || '',
+            page_path: location.pathname
+          });
+          var sendTo = window.GOOGLE_ADS_PARTNER_CLICK_SEND_TO || '';
+          var slash = sendTo.indexOf('/');
+          if (slash !== -1 && slash < sendTo.length - 1 && sendTo.indexOf('LABEL') === -1 && sendTo.indexOf('<') === -1) {
+            window.gtag('event', 'conversion', { send_to: sendTo, partner_name: partner, site: SITE });
+          }
         } catch (err) {}
       }
       document.addEventListener('click', fire, true);
