@@ -13,7 +13,39 @@ const jsonLd = [{"@context": "https://schema.org", "@type": "CollectionPage", "n
   <p class="lede">Short, dated briefs built only from official government and vendor sources, each with citations and verification dates. Subscribe via the <a href='/feed.xml'>RSS feed</a>.</p>
   </div></div>
 
+    <div id="cc-confirmed-banner" class="cc-pdf-banner" hidden role="status" aria-live="polite">
+    <div class="cc-pdf-banner-copy">
+      <span class="cc-pdf-badge">Subscription confirmed</span>
+      <h2>Your Free 2027 Cheat Sheet PDF Is Ready</h2>
+      <p>Thanks for confirming your email. Download the 1-page <strong>2027 US & Global Employer Payroll Tax Cheat Sheet (1-Page PDF)</strong> below—zero gating, bookmark anytime.</p>
+    </div>
+    <a class="cc-pdf-btn" href="/downloads/hirecostindex-2027-employer-payroll-tax-cheatsheet.pdf" download data-download="lead-magnet-2027">Download Free 1-Page PDF</a>
+  </div>
   <div class="cc-upd-list">
+    <article class="cc-upd-card cc-pdf-callout" id="free-2027-cheatsheet-pdf">
+      <div class="cc-upd-meta"><span class="cc-tag">Free 2027 Reference PDF</span><time datetime="2026-12-25">December 25, 2026</time><span>1-page print-ready cheat sheet</span></div>
+      <h2>2027 US & Global Employer Payroll Tax Cheat Sheet (1-Page PDF)</h2>
+      <p>2027 US federal/state statutory employer taxes (FICA, FUTA, SUTA) and 10-country global employer payroll uplifts verified from official revenue and labor agencies.</p>
+      <div class="cc-cta-row">
+        <a class="cc-pdf-btn" href="/downloads/hirecostindex-2027-employer-payroll-tax-cheatsheet.pdf" download data-download="lead-magnet-2027">Download Free 1-Page PDF</a>
+      </div>
+    </article>
+    <article class="cc-upd-card">
+      <div class="cc-upd-meta"><span class="cc-tag">2027 Comparison</span><time datetime="2026-12-25">December 25, 2026</time><span>Verified repo dataset</span></div>
+      <h3><a href="/compare/california-vs-texas-vs-florida-vs-new-york-employer-cost/">California vs. Texas vs. Florida vs. New York Employer Cost (2027)</a></h3>
+      <p>Verified 2027 statutory employer payroll tax comparison on a $100,000 W-2 salary across the four largest US hiring states. <a href="/compare/california-vs-texas-vs-florida-vs-new-york-employer-cost/">Read the comparison &rarr;</a></p>
+    </article>
+    <article class="cc-upd-card">
+      <div class="cc-upd-meta"><span class="cc-tag">2027 Comparison</span><time datetime="2026-12-25">December 25, 2026</time><span>Verified repo dataset</span></div>
+      <h3><a href="/compare/uk-vs-germany-vs-spain-vs-poland-employer-cost/">UK vs. Germany vs. Spain vs. Poland Employer Cost (2027)</a></h3>
+      <p>European statutory employer payroll burden comparison across UK, Poland, Germany, and Spain with verified contribution ceilings. <a href="/compare/uk-vs-germany-vs-spain-vs-poland-employer-cost/">Read the comparison &rarr;</a></p>
+    </article>
+    <article class="cc-upd-card">
+      <div class="cc-upd-meta"><span class="cc-tag">2027 Comparison</span><time datetime="2026-12-25">December 25, 2026</time><span>Verified repo dataset</span></div>
+      <h3><a href="/compare/us-vs-canada-vs-mexico-vs-brazil-employer-cost/">US vs. Canada vs. Mexico vs. Brazil Employer Cost (2027)</a></h3>
+      <p>Americas nearshore statutory employer burden comparison including mandatory 13th-month and vacation bonuses in Mexico and Brazil. <a href="/compare/us-vs-canada-vs-mexico-vs-brazil-employer-cost/">Read the comparison &rarr;</a></p>
+    </article>
+
         <article class="cc-upd-card">
       <div class="cc-upd-meta"><span class="cc-tag">Head-to-head comparison</span><time datetime="2026-12-21">December 21, 2026</time><span>Verified against official vendor pricing</span></div>
       <h3><a href="/compare/gusto-vs-rippling/">Gusto vs. Rippling (2026)</a></h3>
@@ -117,4 +149,27 @@ const jsonLd = [{"@context": "https://schema.org", "@type": "CollectionPage", "n
 .cc-bestfit{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media (max-width:720px){.cc-bestfit{grid-template-columns:1fr}.cc-upd-card{padding:16px}}
 .cc-cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+</style>
+<script is:inline>
+  (function () {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      if (params.get('confirmed') === '1') {
+        var b = document.getElementById('cc-confirmed-banner');
+        if (b) b.hidden = false;
+      }
+    } catch (e) {}
+  })();
+</script>
+<style is:global>
+.cc-pdf-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px;margin:18px 0 8px;padding:18px 20px;border-radius:14px;background:#ecfdf5;border:1px solid #a7f3d0;border-left:4px solid #059669;color:#0f172a;box-sizing:border-box;max-width:100%}
+.cc-pdf-banner[hidden]{display:none}
+.cc-pdf-banner-copy{flex:1 1 240px;min-width:0}
+.cc-pdf-badge{display:inline-block;padding:3px 9px;border-radius:999px;background:#059669;color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px}
+.cc-pdf-banner h2{margin:0 0 6px;font-size:1.15rem;color:#0f172a}
+.cc-pdf-banner p{margin:0;font-size:.92rem;line-height:1.5;color:#334155}
+.cc-pdf-callout{border-left:4px solid #059669}
+.cc-pdf-btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border-radius:9px;background:#059669;color:#fff!important;font-weight:700;font-size:.92rem;text-decoration:none!important;white-space:nowrap;box-sizing:border-box;max-width:100%}
+.cc-pdf-btn:hover,.cc-pdf-btn:focus-visible{background:#047857;outline:none}
+@media (max-width:520px){.cc-pdf-btn{width:100%;white-space:normal;text-align:center}}
 </style>

@@ -1,0 +1,75 @@
+---
+import Base from '../../layouts/Base.astro';
+import { states, statePath } from '../../lib/data.mjs';
+import { computeEmployerCost, formatMoney } from '../../lib/engine.mjs';
+import BenefitXOfferCard from '../../components/BenefitXOfferCard.astro';
+import KitNewsletter from '../../components/KitNewsletter.astro';
+import NextSteps from '../../components/NextSteps.astro';
+
+const path = '/compare/california-vs-texas-vs-florida-vs-new-york-employer-cost/';
+const slugs = ['california', 'texas', 'florida', 'new-york'];
+const salary = 100000;
+const rows = slugs.map((slug) => {
+  const s = states.find((x: any) => x.slug === slug);
+  const r = computeEmployerCost(s, salary);
+  return { s, r, href: statePath(s) };
+});
+const faqs = [
+  { q: 'Which of California, Texas, Florida, or New York has the lowest statutory employer payroll tax on a $100,000 salary?', a: 'At a $100,000 annual W-2 salary using new-employer SUTA defaults in our verified 2027 engine, Florida is lowest ($7,881 / 7.88%), followed closely by Texas ($7,935 / 7.94%) and California ($7,937 / 7.94%), while New York is highest ($8,426.80 / 8.43%) due to its higher SUTA wage base and statutory employer assessments.' },
+  { q: 'Why are federal payroll taxes the largest share of US employer burden?', a: 'Every US state shares the same federal statutory floor: 6.2% Social Security up to the annual wage base, 1.45% Medicare on all wages (no cap), and 0.6% net FUTA on the first $7,000 ($42/year). State unemployment (SUTA) and state-specific payroll funds create the state-to-state spread.' },
+  { q: 'Do these figures include optional health benefits or 401(k) matching?', a: 'No. The benchmark table isolates mandatory statutory employer payroll taxes only. Employers offering health benefits can model tax-advantaged ICHRA stipends separately with partners such as BenefitX.' }
+];
+const jsonLd = [
+  { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faqs.map((f) => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } })) },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://hirecostindex.com/" }, { "@type": "ListItem", "position": 2, "name": "Updates", "item": "https://hirecostindex.com/updates/" }, { "@type": "ListItem", "position": 3, "name": "California vs. Texas vs. Florida vs. New York Employer Cost", "item": "https://hirecostindex.com/compare/california-vs-texas-vs-florida-vs-new-york-employer-cost/" }] },
+  { "@context": "https://schema.org", "@type": "WebPage", "name": "California vs. Texas vs. Florida vs. New York Employer Payroll Tax Cost (2027)", "url": "https://hirecostindex.com/compare/california-vs-texas-vs-florida-vs-new-york-employer-cost/", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "publisher": { "@type": "Organization", "name": "Cane Capital LLC" } }
+];
+---
+<Base
+  title="California vs. Texas vs. Florida vs. New York Employer Payroll Tax Cost (2027) | HireCostIndex"
+  description="Verified 2027 statutory employer payroll tax comparison on a $100,000 W-2 salary across California ($7,937), Texas ($7,935), Florida ($7,881), and New York ($8,426.80)."
+  path={path}
+  jsonLd={jsonLd}
+>
+  <div class="page-hero"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/updates/">Updates</a> &rsaquo; CA vs. TX vs. FL vs. NY Employer Cost</nav>
+    <div class="eyebrow">Verified December 2026 &middot; Official Federal &amp; State Tax Schedules</div>
+    <h1>California vs. Texas vs. Florida vs. New York Employer Cost (2027)</h1>
+    <p class="lede">Side-by-side statutory employer payroll tax burden on a <strong>$100,000 W-2 salary</strong> across the four largest US hiring markets, computed directly from our verified 2027 federal FICA/FUTA and state SUTA dataset. <a href="/disclosure/">Affiliate disclosure</a>.</p>
+  </div></div>
+  <div class="wrap" style="padding: 24px 0 40px;">
+    <section class="card" style="margin-bottom:24px;">
+      <h2>Statutory Employer Payroll Tax Benchmark ($100,000 Annual Salary)</h2>
+      <div style="overflow-x:auto; margin-top:12px;">
+        <table class="tbl">
+          <thead><tr><th>State</th><th>Base Salary</th><th>Mandatory Employer Taxes</th><th>Effective Uplift</th><th>Total Employer Cost</th><th>State Calculator</th></tr></thead>
+          <tbody>
+            {rows.map(({ s, r, href }) => (
+              <tr>
+                <td><strong>{s.name}</strong></td>
+                <td>{formatMoney(salary, "USD", "en-US", 0)}</td>
+                <td><strong>{formatMoney(r.contributionsTotal + r.extrasTotal, "USD", "en-US", 2)}</strong></td>
+                <td>{(r.totalUplift * 100).toFixed(2)}%</td>
+                <td>{formatMoney(r.totalCost, "USD", "en-US", 2)}</td>
+                <td><a href={href}>{s.name} Calculator &rarr;</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.88rem;opacity:0.82;margin-top:12px;">Computed using 2027 federal FICA (6.2% OASDI + 1.45% Medicare), net FUTA (0.6% on $7,000), and each state&rsquo;s statutory new-employer SUTA rate and mandatory employer payroll assessments. Excludes optional benefits and Workers&rsquo; Comp.</p>
+    </section>
+    <BenefitXOfferCard placement="compare-us-states" />
+    <section class="card" style="margin:24px 0;">
+      <h2>Frequently Asked Questions</h2>
+      {faqs.map((f) => (
+        <div style="margin-bottom:14px;">
+          <h3 style="font-size:1.02rem;margin:0 0 4px;">{f.q}</h3>
+          <p style="margin:0;opacity:0.86;">{f.a}</p>
+        </div>
+      ))}
+    </section>
+    <KitNewsletter />
+    <NextSteps currentPath={path} />
+  </div>
+</Base>

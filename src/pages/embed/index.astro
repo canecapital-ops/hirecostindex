@@ -115,8 +115,43 @@ const payload = all.map((d) => ({ slug: d.slug, name: d.name, type: d.type, curr
     <h2 id="embed-code-h">Copy embed code</h2>
     <p>Free for informational use on blogs, SBDC, library, association and business sites. Keep the "Powered by" attribution visible. Data is provided as is; see our <a href="/terms/">Terms of Use</a>. Raw data: <a href="/data/">/data/</a>.</p>
     <pre id="embed-snippet">&lt;iframe src="https://hirecostindex.com/embed/?utm_source=embed&amp;utm_medium=widget&amp;subid=embed_host" title="HireCostIndex employer cost calculator" width="100%" height="640" style="border:0;border-radius:16px;max-width:760px" loading="lazy"&gt;&lt;/iframe&gt;
-&lt;p style="font-size:13px"&gt;Powered by &lt;a href="https://hirecostindex.com/"&gt;HireCostIndex&lt;/a&gt;&lt;/p&gt;</pre>
+&lt;p style="font-size:13px"&gt;Powered by &lt;a href="https://hirecostindex.com/" target="_blank" rel="noopener"&gt;HireCostIndex&lt;/a&gt;&lt;/p&gt;</pre>
     <button class="cc-embed-copy" type="button" data-copy="embed-snippet">Copy embed code</button>
+    <hr style="border:0;border-top:1px solid #e2e8f0;margin:24px 0" />
+    <h2 id="static-table-h">Copy Static HTML Rate Table (No iframe required)</h2>
+    <p>Publishing on Substack, Medium, WordPress.com, or a newsletter that strips <code>&lt;iframe&gt;</code> tags? Copy this lightweight inline-styled HTML benchmark table with verified HireCostIndex 2027 data:</p>
+    <pre id="static-table-snippet">&lt;table style=&quot;width:100%;border-collapse:collapse;font-family:system-ui,-apple-system,sans-serif;font-size:14px;&quot;&gt;
+  &lt;thead&gt;
+    &lt;tr style=&quot;background:#0f172a;color:#ffffff;text-align:left;&quot;&gt;
+      &lt;th style=&quot;padding:8px 10px;&quot;&gt;Jurisdiction&lt;/th&gt;
+      &lt;th style=&quot;padding:8px 10px;&quot;&gt;Benchmark Salary&lt;/th&gt;
+      &lt;th style=&quot;padding:8px 10px;&quot;&gt;Statutory Employer Burden&lt;/th&gt;
+      &lt;th style=&quot;padding:8px 10px;&quot;&gt;Effective Uplift&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr style=&quot;border-bottom:1px solid #e2e8f0;&quot;&gt;&lt;td style=&quot;padding:8px 10px;&quot;&gt;US — Florida&lt;/td&gt;&lt;td style=&quot;padding:8px 10px;&quot;&gt;$100,000&lt;/td&gt;&lt;td style=&quot;padding:8px 10px;&quot;&gt;$7,881&lt;/td&gt;&lt;td style=&quot;padding:8px 10px;&quot;&gt;&lt;strong&gt;7.88%&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr style=&quot;border-bottom:1px solid #e2e8f0;background:#f8fafc;&quot;&gt;&lt;td style=&quot;padding:8px 10px;&quot;&gt;US — Texas&lt;/td&gt;&lt;td style=&quot;padding:8px 10px;&quot;&gt;$100,000&lt;/td&gt;&lt;td style=&quot;padding:8px 10px;&quot;&gt;$7,935&lt;/td&gt;&lt;td style=&quot;padding:8px 10px;&quot;&gt;&lt;strong&gt;7.94%&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr style=&quot;border-bottom:1px solid #e2e8f0;&quot;&gt;&lt;td style=&quot;padding:8px 10px;&quot;&gt;US — California&lt;/td&gt;&lt;td style=&quot;padding:8px 10px;&quot;&gt;$100,000&lt;/td&gt;&lt;td style=&quot;padding:8px 10px;&quot;&gt;$7,937&lt;/td&gt;&lt;td style=&quot;padding:8px 10px;&quot;&gt;&lt;strong&gt;7.94%&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr style=&quot;border-bottom:1px solid #e2e8f0;background:#f8fafc;&quot;&gt;&lt;td style=&quot;padding:8px 10px;&quot;&gt;US — New York&lt;/td&gt;&lt;td style=&quot;padding:8px 10px;&quot;&gt;$100,000&lt;/td&gt;&lt;td style=&quot;padding:8px 10px;&quot;&gt;$8,426.80&lt;/td&gt;&lt;td style=&quot;padding:8px 10px;&quot;&gt;&lt;strong&gt;8.43%&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr style=&quot;border-bottom:1px solid #e2e8f0;&quot;&gt;&lt;td style=&quot;padding:8px 10px;&quot;&gt;United Kingdom&lt;/td&gt;&lt;td style=&quot;padding:8px 10px;&quot;&gt;£60,000&lt;/td&gt;&lt;td style=&quot;padding:8px 10px;&quot;&gt;15% NIC &amp;gt;£5,000 + 3% pension&lt;/td&gt;&lt;td style=&quot;padding:8px 10px;&quot;&gt;&lt;strong&gt;15.9%&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr style=&quot;border-bottom:1px solid #e2e8f0;background:#f8fafc;&quot;&gt;&lt;td style=&quot;padding:8px 10px;&quot;&gt;Germany&lt;/td&gt;&lt;td style=&quot;padding:8px 10px;&quot;&gt;€65,000&lt;/td&gt;&lt;td style=&quot;padding:8px 10px;&quot;&gt;Pension + health + UI + care&lt;/td&gt;&lt;td style=&quot;padding:8px 10px;&quot;&gt;&lt;strong&gt;21.3%&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p style=&quot;font-size:12px;color:#475569;margin-top:6px;&quot;&gt;
+  Source: &lt;a href=&quot;https://hirecostindex.com/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;HireCostIndex 2027 Employer Cost Dataset&lt;/a&gt; (verified official statutory tax schedules).
+&lt;/p&gt;</pre>
+    <button class="cc-embed-copy" type="button" data-copy="static-table-snippet">Copy static HTML table</button>
+
+    <hr style="border:0;border-top:1px solid #e2e8f0;margin:24px 0" />
+    <h2 id="cite-data-h">Cite This Data</h2>
+    <p>Journalists, CPAs, SBDCs, and researchers may cite the 2027 US & Global Employer Payroll Tax Dataset freely with attribution:</p>
+    <pre id="cite-html-snippet">Source: &lt;a href=&quot;https://hirecostindex.com/data/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;HireCostIndex (Cane Capital LLC), 2027 US &amp;amp; Global Employer Payroll Tax Dataset&lt;/a&gt; (verified Dec 2026).</pre>
+    <pre id="cite-plain-snippet">Source: HireCostIndex (Cane Capital LLC), 2027 US &amp; Global Employer Payroll Tax Dataset, verified Dec 2026 — https://hirecostindex.com/data/</pre>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px">
+      <button class="cc-embed-copy" type="button" data-copy="cite-html-snippet">Copy HTML Citation</button>
+      <button class="cc-embed-copy" type="button" data-copy="cite-plain-snippet">Copy Plain-Text Citation</button>
+    </div>
     <p class="legal">© 2026 Cane Capital LLC. All rights reserved. · <a href="/">HireCostIndex.com</a> · <a href="/privacy/">Privacy</a> · <a href="/disclosure/">Disclosure</a></p>
   </section>
 
@@ -152,11 +187,15 @@ const payload = all.map((d) => ({ slug: d.slug, name: d.name, type: d.type, curr
     num.addEventListener('input', () => { rng.value = num.value; render(); });
     rng.addEventListener('input', () => { num.value = rng.value; render(); });
     render();
-    document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
-      const t = document.getElementById(b.getAttribute('data-copy')).textContent;
-      try { await navigator.clipboard.writeText(t); b.textContent = 'Copied!'; } catch (e) { b.textContent = 'Select the code and copy'; }
-      setTimeout(() => { b.textContent = 'Copy embed code'; }, 2000);
-    }));
+    document.querySelectorAll('[data-copy]').forEach((b) => {
+      const orig = b.textContent;
+      b.addEventListener('click', async () => {
+        const el = document.getElementById(b.getAttribute('data-copy'));
+        const t = el ? el.textContent : '';
+        try { await navigator.clipboard.writeText(t); b.textContent = 'Copied!'; } catch (e) { b.textContent = 'Select the code and copy'; }
+        setTimeout(() => { b.textContent = orig; }, 2000);
+      });
+    });
   </script>
   <!-- Google Ads: outbound affiliate/partner link clicks -> gtag event "partner_affiliate_click" {partner_name, site}; also "conversion" once GOOGLE_ADS_PARTNER_CLICK_SEND_TO carries a label. Runs alongside the Microsoft UET click hooks and does not modify them. -->
   <script is:inline>

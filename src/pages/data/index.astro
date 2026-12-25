@@ -116,6 +116,41 @@ const datasetLd = {"@context": "https://schema.org", "@type": "Dataset", "name":
         <li><a href="https://www.gesetze-im-internet.de/sgb_3/__341.html" target="_blank" rel="noopener">§ 341 SGB III — Beitragssatz (gesetze-im-internet.de)</a></li>
   </ul>
 
+    <h2 id="cite">Cite This Data</h2>
+  <p>Journalists, researchers, associations, and publishers may reference the <strong>2027 US & Global Employer Payroll Tax Dataset</strong> with attribution:</p>
+  <div class="od-cite-grid">
+    <div>
+      <p class="od-cite-label">HTML Citation</p>
+      <pre class="od-code" id="cite-html-snippet">Source: &lt;a href=&quot;https://hirecostindex.com/data/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;HireCostIndex (Cane Capital LLC), 2027 US &amp;amp; Global Employer Payroll Tax Dataset&lt;/a&gt; (verified Dec 2026).</pre>
+      <button class="od-btn od-copy" type="button" data-od-copy="cite-html-snippet">Copy HTML Citation</button>
+    </div>
+    <div>
+      <p class="od-cite-label">Plain-Text Citation</p>
+      <pre class="od-code" id="cite-plain-snippet">Source: HireCostIndex (Cane Capital LLC), 2027 US &amp; Global Employer Payroll Tax Dataset, verified Dec 2026 — https://hirecostindex.com/data/</pre>
+      <button class="od-btn alt od-copy" type="button" data-od-copy="cite-plain-snippet">Copy Plain-Text Citation</button>
+    </div>
+  </div>
+  <script is:inline>
+    (function () {
+      document.querySelectorAll('[data-od-copy]').forEach(function (b) {
+        var orig = b.textContent;
+        b.addEventListener('click', function () {
+          var el = document.getElementById(b.getAttribute('data-od-copy'));
+          var text = el ? el.textContent : '';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              b.textContent = 'Copied!';
+              setTimeout(function () { b.textContent = orig; }, 2000);
+            }).catch(function () {
+              b.textContent = 'Select text to copy';
+              setTimeout(function () { b.textContent = orig; }, 2000);
+            });
+          }
+        });
+      });
+    })();
+  </script>
+
   <h2 id="embed">Want the calculator on your site?</h2>
   <p>The HireCostIndex mini-calculator is free to embed. Get the copy-paste iframe code on the <a href="/embed/">embed page</a>.</p>
 
@@ -144,5 +179,9 @@ const datasetLd = {"@context": "https://schema.org", "@type": "Dataset", "name":
 .od-code{position:relative;background:linear-gradient(160deg,var(--p-hero1),var(--p-hero2));color:#e2e8f0;border-radius:12px;padding:16px 16px 14px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.8rem;line-height:1.55;white-space:pre-wrap;word-break:break-all;border:1px solid rgba(255,255,255,.08)}
 .od-copy{margin-top:10px;cursor:pointer}
 @media (max-width:860px){.od-dl,.od-embed{grid-template-columns:1fr}.od-meta{grid-template-columns:repeat(2,minmax(0,1fr))}.od-src{columns:1}}
+.od-cite-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:12px 0 28px}
+.od-cite-grid>div{min-width:0}
+.od-cite-label{margin:0 0 6px;font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--p-muted,#475569)}
+@media (max-width:860px){.od-cite-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 </Base>

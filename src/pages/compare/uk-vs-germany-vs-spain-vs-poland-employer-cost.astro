@@ -1,0 +1,75 @@
+---
+import Base from '../../layouts/Base.astro';
+import { countries, countryPath } from '../../lib/data.mjs';
+import { computeEmployerCost, formatMoney } from '../../lib/engine.mjs';
+import BenefitXOfferCard from '../../components/BenefitXOfferCard.astro';
+import KitNewsletter from '../../components/KitNewsletter.astro';
+import NextSteps from '../../components/NextSteps.astro';
+
+const path = '/compare/uk-vs-germany-vs-spain-vs-poland-employer-cost/';
+const slugs = ['uk', 'poland', 'germany', 'spain'];
+const rows = slugs.map((slug) => {
+  const c = countries.find((x: any) => x.slug === slug);
+  const sal = c.defaultSalary || 60000;
+  const r = computeEmployerCost(c, sal);
+  return { c, sal, r, href: countryPath(c) };
+});
+const faqs = [
+  { q: 'Which European hub has the lowest statutory employer payroll burden among UK, Poland, Germany, and Spain?', a: 'At each market’s benchmark salary in our verified dataset, the United Kingdom sits lowest at ~15.9% (15% Employer NIC above £5,000 plus 3% auto-enrolment pension), followed by Poland (~20.5%), Germany (~21.3%), and Spain (~32.1%).' },
+  { q: 'Are employer contribution caps reflected in Germany, Poland, and Spain?', a: 'Yes. Germany, Poland, and Spain each apply statutory social-security contribution ceilings (e.g., German Beitragsbemessungsgrenze and Spanish Seguridad Social maximum base), meaning effective percentage burden declines on higher executive salaries.' },
+  { q: 'Does this comparison include EOR platform fees?', a: 'No. These figures reflect mandatory statutory employer payroll contributions only. If you hire via an Employer of Record (EOR), add the vendor’s monthly per-employee fee on top of statutory cost.' }
+];
+const jsonLd = [
+  { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faqs.map((f) => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } })) },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://hirecostindex.com/" }, { "@type": "ListItem", "position": 2, "name": "Updates", "item": "https://hirecostindex.com/updates/" }, { "@type": "ListItem", "position": 3, "name": "UK vs. Germany vs. Spain vs. Poland Employer Cost", "item": "https://hirecostindex.com/compare/uk-vs-germany-vs-spain-vs-poland-employer-cost/" }] },
+  { "@context": "https://schema.org", "@type": "WebPage", "name": "UK vs. Germany vs. Spain vs. Poland Employer Payroll Tax Cost (2027)", "url": "https://hirecostindex.com/compare/uk-vs-germany-vs-spain-vs-poland-employer-cost/", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "publisher": { "@type": "Organization", "name": "Cane Capital LLC" } }
+];
+---
+<Base
+  title="UK vs. Germany vs. Spain vs. Poland Employer Payroll Tax Cost (2027) | HireCostIndex"
+  description="Verified 2027 European employer payroll burden comparison across UK, Poland, Germany, and Spain, computed directly from official statutory social-security rates and caps."
+  path={path}
+  jsonLd={jsonLd}
+>
+  <div class="page-hero"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/updates/">Updates</a> &rsaquo; UK vs. Germany vs. Spain vs. Poland</nav>
+    <div class="eyebrow">Verified December 2026 &middot; Official European Statutory Schedules</div>
+    <h1>UK vs. Germany vs. Spain vs. Poland Employer Cost (2027)</h1>
+    <p class="lede">Compare statutory employer social-security taxes, pensions, and contribution ceilings across four top European remote hiring hubs using our verified 2027 payroll tax engine. <a href="/disclosure/">Affiliate disclosure</a>.</p>
+  </div></div>
+  <div class="wrap" style="padding: 24px 0 40px;">
+    <section class="card" style="margin-bottom:24px;">
+      <h2>European Statutory Employer Burden Matrix (Benchmark Salaries)</h2>
+      <div style="overflow-x:auto; margin-top:12px;">
+        <table class="tbl">
+          <thead><tr><th>Country</th><th>Benchmark Gross Salary</th><th>Mandatory Employer Cost</th><th>Effective Uplift</th><th>Total Employer Cost</th><th>Calculator</th></tr></thead>
+          <tbody>
+            {rows.map(({ c, sal, r, href }) => (
+              <tr>
+                <td><strong>{c.name}</strong></td>
+                <td>{formatMoney(sal, c.currency, "en-US", 0)}</td>
+                <td><strong>{formatMoney(r.contributionsTotal + r.extrasTotal, c.currency, "en-US", 0)}</strong></td>
+                <td><strong>{(r.totalUplift * 100).toFixed(1)}%</strong></td>
+                <td>{formatMoney(r.totalCost, c.currency, "en-US", 0)}</td>
+                <td><a href={href}>{c.name} Calculator &rarr;</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.88rem;opacity:0.82;margin-top:12px;">Each row uses the local statutory currency, verified 2026/2027 contribution ceilings, and mandatory employer social-security rates from our <a href="/data/">open employer-cost dataset</a>.</p>
+    </section>
+    <BenefitXOfferCard placement="compare-eu-hubs" />
+    <section class="card" style="margin:24px 0;">
+      <h2>Frequently Asked Questions</h2>
+      {faqs.map((f) => (
+        <div style="margin-bottom:14px;">
+          <h3 style="font-size:1.02rem;margin:0 0 4px;">{f.q}</h3>
+          <p style="margin:0;opacity:0.86;">{f.a}</p>
+        </div>
+      ))}
+    </section>
+    <KitNewsletter />
+    <NextSteps currentPath={path} />
+  </div>
+</Base>

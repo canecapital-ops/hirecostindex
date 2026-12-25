@@ -1,0 +1,80 @@
+---
+import Base from '../../layouts/Base.astro';
+import { states, countries, statePath, countryPath } from '../../lib/data.mjs';
+import { computeEmployerCost, formatMoney } from '../../lib/engine.mjs';
+import BenefitXOfferCard from '../../components/BenefitXOfferCard.astro';
+import KitNewsletter from '../../components/KitNewsletter.astro';
+import NextSteps from '../../components/NextSteps.astro';
+
+const path = '/compare/us-vs-canada-vs-mexico-vs-brazil-employer-cost/';
+const tx = states.find((x: any) => x.slug === 'texas');
+const txRes = computeEmployerCost(tx, 100000);
+const intlRows = ['canada', 'mexico', 'brazil'].map((slug) => {
+  const c = countries.find((x: any) => x.slug === slug);
+  const sal = c.defaultSalary || 60000;
+  const r = computeEmployerCost(c, sal);
+  return { name: c.name, currency: c.currency, sal, r, href: countryPath(c) };
+});
+const allRows = [
+  { name: 'United States (Texas benchmark)', currency: 'USD', sal: 100000, r: txRes, href: statePath(tx) },
+  ...intlRows,
+];
+const faqs = [
+  { q: 'Why is Brazil’s statutory employer uplift so much higher than Canada or the US?', a: 'Brazil combines ~28.8% in employer INSS/FGTS/social contributions with mandatory statutory 13th-month salary (décimo terceiro) and the constitutional 1/3 vacation bonus (terço de férias), pushing total mandatory employer uplift to ~57% above base salary.' },
+  { q: 'What mandatory statutory extras apply when hiring employees in Mexico?', a: 'Mexico requires IMSS social security, INFONAVIT (5% housing fund), SAR retirement, state payroll tax, plus mandatory statutory Christmas bonus (Aguinaldo — minimum 15 days) and vacation premium (Prima Vacacional — minimum 25%).' },
+  { q: 'How does Canada’s employer payroll burden compare to the United States?', a: 'Canada’s federal CPP/CPP2 and Employment Insurance (EI) caps keep statutory employer payroll burden near ~7.5% at benchmark salaries—very close to the US federal+state floor (~7.9% in Texas).' }
+];
+const jsonLd = [
+  { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faqs.map((f) => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } })) },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://hirecostindex.com/" }, { "@type": "ListItem", "position": 2, "name": "Updates", "item": "https://hirecostindex.com/updates/" }, { "@type": "ListItem", "position": 3, "name": "US vs. Canada vs. Mexico vs. Brazil Employer Cost", "item": "https://hirecostindex.com/compare/us-vs-canada-vs-mexico-vs-brazil-employer-cost/" }] },
+  { "@context": "https://schema.org", "@type": "WebPage", "name": "US vs. Canada vs. Mexico vs. Brazil Nearshore Employer Cost Comparison (2027)", "url": "https://hirecostindex.com/compare/us-vs-canada-vs-mexico-vs-brazil-employer-cost/", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "publisher": { "@type": "Organization", "name": "Cane Capital LLC" } }
+];
+---
+<Base
+  title="US vs. Canada vs. Mexico vs. Brazil Employer Cost Comparison (2027) | HireCostIndex"
+  description="Verified 2027 Americas nearshore hiring cost comparison across the US, Canada (~7.5%), Mexico (~28.6%), and Brazil (~57.1% incl. mandatory 13th-month & vacation bonus)."
+  path={path}
+  jsonLd={jsonLd}
+>
+  <div class="page-hero"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/updates/">Updates</a> &rsaquo; US vs. Canada vs. Mexico vs. Brazil</nav>
+    <div class="eyebrow">Verified December 2026 &middot; Americas Nearshore Payroll Benchmark</div>
+    <h1>US vs. Canada vs. Mexico vs. Brazil Employer Cost (2027)</h1>
+    <p class="lede">Base salary alone hides massive statutory spreads across Americas time zones—from ~7.5% in <strong>Canada</strong> and ~7.9% in the <strong>US</strong> to ~28.6% in <strong>Mexico</strong> and ~57.1% in <strong>Brazil</strong> once mandatory bonuses and social taxes are included. <a href="/disclosure/">Affiliate disclosure</a>.</p>
+  </div></div>
+  <div class="wrap" style="padding: 24px 0 40px;">
+    <section class="card" style="margin-bottom:24px;">
+      <h2>Americas Statutory Employer Burden Matrix</h2>
+      <div style="overflow-x:auto; margin-top:12px;">
+        <table class="tbl">
+          <thead><tr><th>Country</th><th>Benchmark Salary</th><th>Mandatory Taxes &amp; Statutory Extras</th><th>Effective Uplift</th><th>Total Employer Cost</th><th>Calculator</th></tr></thead>
+          <tbody>
+            {allRows.map(({ name, currency, sal, r, href }) => (
+              <tr>
+                <td><strong>{name}</strong></td>
+                <td>{formatMoney(sal, currency, "en-US", 0)}</td>
+                <td><strong>{formatMoney(r.contributionsTotal + r.extrasTotal, currency, "en-US", 0)}</strong></td>
+                <td><strong>{(r.totalUplift * 100).toFixed(1)}%</strong></td>
+                <td>{formatMoney(r.totalCost, currency, "en-US", 0)}</td>
+                <td><a href={href}>Open Calculator &rarr;</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.88rem;opacity:0.82;margin-top:12px;">Computed from verified 2026/2027 statutory schedules in our <a href="/data/">open dataset</a>, including mandatory 13th-month and vacation bonuses in Mexico and Brazil.</p>
+    </section>
+    <BenefitXOfferCard placement="compare-americas" />
+    <section class="card" style="margin:24px 0;">
+      <h2>Frequently Asked Questions</h2>
+      {faqs.map((f) => (
+        <div style="margin-bottom:14px;">
+          <h3 style="font-size:1.02rem;margin:0 0 4px;">{f.q}</h3>
+          <p style="margin:0;opacity:0.86;">{f.a}</p>
+        </div>
+      ))}
+    </section>
+    <KitNewsletter />
+    <NextSteps currentPath={path} />
+  </div>
+</Base>
