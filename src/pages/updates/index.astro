@@ -1,4 +1,5 @@
 ---
+import KitNewsletter from '../../components/KitNewsletter.astro';
 import Base from '../../layouts/Base.astro';
 import NextSteps from '../../components/NextSteps.astro';
 const path = "/updates/";
@@ -91,6 +92,7 @@ const jsonLd = [{"@context": "https://schema.org", "@type": "CollectionPage", "n
     <h2 style="margin-top:0">Follow updates</h2>
     <p>New primary-source briefs and comparisons are added regularly. Subscribe with any RSS reader: <a href="/feed.xml">hirecostindex.com/feed.xml</a>. Machine-readable data: <a href="/data/">open dataset</a> &middot; <a href="/llms.txt">llms.txt</a>.</p>
   </section>
+  <KitNewsletter />
   <NextSteps />
 </Base>
 <style is:global>

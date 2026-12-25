@@ -1,4 +1,5 @@
 ---
+import KitNewsletter from '../components/KitNewsletter.astro';
 import Base from '../layouts/Base.astro';
 import TimeCampCTA from '../components/TimeCampCTA.astro';
 import BenefitXOfferCard from '../components/BenefitXOfferCard.astro';
@@ -232,5 +233,6 @@ const hoursPerYear = 2080;
     $('state').addEventListener('change', render);
     render();
   </script>
+  <KitNewsletter />
   <NextSteps />
 </Base>

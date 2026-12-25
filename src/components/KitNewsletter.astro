@@ -1,0 +1,86 @@
+---
+// Optional Kit double-opt-in newsletter signup (native HTML form, no iframe / no embed script).
+// Never gates calculator inputs or results.
+// Placed inside the site's existing .wrap / .container, so no outer container is added.
+---
+<aside class="kit-news" aria-labelledby="kit-news-title" data-kit-newsletter="10382457">
+  <div class="kit-news-card">
+    <div class="kit-news-copy">
+      <p class="kit-news-eyebrow">Free email alerts &middot; optional</p>
+      <h2 class="kit-news-title" id="kit-news-title">Get 2027 Payroll Tax &amp; Employer Cost Alerts</h2>
+      <p class="kit-news-sub">Free monthly employer-cost digest plus instant alerts when Social Security wage bases, state UI rates, or UK/global payroll rules change. Double opt-in; unsubscribe anytime.</p>
+    </div>
+    <form class="kit-news-form" action="https://app.kit.com/forms/10382457/subscriptions" method="post">
+      <label class="kit-news-label" for="kit-news-email">Email address</label>
+      <div class="kit-news-row">
+        <input class="kit-news-input" id="kit-news-email" type="email" name="email_address" autocomplete="email" inputmode="email" placeholder="you@example.com" required />
+        <button class="kit-news-btn" type="submit">Get Rate Alerts</button>
+      </div>
+      <p class="kit-news-note">Optional &mdash; every calculator stays free and ungated. We&rsquo;ll email you a confirmation link first. <a href="/privacy/">Privacy Policy</a></p>
+    </form>
+  </div>
+</aside>
+
+<style>
+  .kit-news { margin: 28px 0; max-width: 100%; }
+  .kit-news-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 18px 28px;
+    align-items: center;
+    background: var(--card, #fff);
+    border: 1px solid var(--line, #d9e0ea);
+    border-left: 4px solid var(--accent, #0f6e56);
+    border-radius: var(--radius, 10px);
+    padding: 22px 24px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    color: var(--ink, #0b1f33);
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .kit-news-copy, .kit-news-form { min-width: 0; }
+  .kit-news-eyebrow { margin: 0 0 6px; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent, #0f6e56); }
+  .kit-news-title { margin: 0 0 8px; font-size: 1.2rem; line-height: 1.3; color: var(--ink, #0b1f33); }
+  .kit-news-sub { margin: 0; font-size: 0.92rem; line-height: 1.5; color: var(--muted, #52627a); }
+  .kit-news-label { display: block; margin: 0 0 6px; font-size: 0.85rem; font-weight: 600; color: var(--ink, #0b1f33); }
+  .kit-news-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .kit-news-input {
+    flex: 1 1 180px;
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    font-size: 1rem;
+    line-height: 1.4;
+    color: var(--ink, #0b1f33);
+    background: #fff;
+    border: 1px solid var(--line, #d9e0ea);
+    border-radius: 8px;
+  }
+  .kit-news-input:focus-visible { outline: 2px solid var(--accent, #0f6e56); outline-offset: 1px; }
+  .kit-news-btn {
+    flex: 0 0 auto;
+    padding: 10px 16px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #fff;
+    background: var(--accent, #0f6e56);
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .kit-news-btn:hover { filter: brightness(0.93); }
+  .kit-news-btn:focus-visible { outline: 2px solid var(--ink, #0b1f33); outline-offset: 2px; }
+  .kit-news-note { margin: 8px 0 0; font-size: 0.8rem; line-height: 1.45; color: var(--muted, #52627a); }
+  .kit-news-note a { color: var(--accent2, #0b4f8a); }
+  @media (max-width: 760px) {
+    .kit-news-card { grid-template-columns: minmax(0, 1fr); padding: 18px 16px; }
+  }
+  @media (max-width: 480px) {
+    .kit-news-row { flex-direction: column; }
+    .kit-news-input { flex: 0 0 auto; }
+    .kit-news-btn { width: 100%; white-space: normal; }
+  }
+</style>

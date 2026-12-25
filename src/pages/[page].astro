@@ -1,4 +1,5 @@
 ---
+import KitNewsletter from '../components/KitNewsletter.astro';
 import Base from '../layouts/Base.astro';
 import TimeCampCTA from '../components/TimeCampCTA.astro';
 import BenefitXOfferCard from '../components/BenefitXOfferCard.astro';
@@ -203,5 +204,6 @@ const clientData = JSON.stringify(ds).split("<").join("\\u003c");
     num.addEventListener('input', () => { rng.value = num.value; render(Number(num.value)); });
     rng.addEventListener('input', () => { num.value = rng.value; render(Number(rng.value)); });
   </script>
+  <KitNewsletter />
   <NextSteps />
 </Base>
