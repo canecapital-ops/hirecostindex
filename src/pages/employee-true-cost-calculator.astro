@@ -7,6 +7,7 @@ import VendorCTA from '../components/VendorCTA.astro';
 import NextSteps from '../components/NextSteps.astro';
 import { states, statePath } from '../lib/data.mjs';
 import { computeEmployerCost } from '../lib/engine.mjs';
+import KitResultCapture from '../components/KitResultCapture.astro';
 
 const sorted = [...states].sort((a, b) => a.name.localeCompare(b.name));
 const path = '/employee-true-cost-calculator/';
@@ -97,6 +98,7 @@ const hoursPerYear = 2080;
         <div class="cb-head"><span>Where the employee cost goes</span><span data-cb-total>{fmt(r0.totalCost)} / yr</span></div>
         <div class="cb-stack" data-cb-stack aria-hidden="true"></div>
         <div class="cb-legend" data-cb-legend></div>
+        <KitResultCapture uid="emp" />
       </div>
     </div>
     <div class="card table-scroll">

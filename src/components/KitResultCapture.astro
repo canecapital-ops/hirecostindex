@@ -1,0 +1,87 @@
+---
+// Optional in-result Kit capture: "Email me this breakdown + the free 2027 PDF cheat sheet".
+// Sits INSIDE the calculator results card. Never gates calculator inputs or results.
+interface Props {
+  /** Unique suffix so multiple captures on one page keep unique input ids. */
+  uid?: string;
+  /** 'dark' when the results card has a dark background (FleetCostIndex result panels). */
+  tone?: 'light' | 'dark';
+}
+const { uid = 'main', tone = 'light' } = Astro.props;
+const inputId = `kit-cap-email-${uid}`;
+---
+<div class={`kit-cap kit-cap-${tone}`} data-kit-result-capture="10382457">
+  <p class="kit-cap-title">Email me this breakdown + the free 2027 PDF cheat sheet</p>
+  <form class="kit-cap-form" action="https://app.kit.com/forms/10382457/subscriptions" method="post">
+    <label class="kit-cap-label" for={inputId}>Email address</label>
+    <div class="kit-cap-row">
+      <input class="kit-cap-input" id={inputId} type="email" name="email_address" autocomplete="email" inputmode="email" placeholder="you@example.com" required />
+      <button class="kit-cap-btn" type="submit">Email Me the Breakdown</button>
+      <button class="kit-cap-copy" type="button" data-kit-copy>Copy breakdown</button>
+    </div>
+  </form>
+  <p class="kit-cap-status" data-kit-copy-status role="status" aria-live="polite"></p>
+  <p class="kit-cap-note">Optional &mdash; results stay free and ungated. We&rsquo;ll email a confirmation link first. <a href="/privacy/">Privacy Policy</a></p>
+</div>
+
+<script>
+  function kitCapText(box: HTMLElement): string {
+    const card = (box.closest('.result-panel, .card-elevated, .card, [data-calc]') as HTMLElement) || box.parentElement!;
+    const clone = card.cloneNode(true) as HTMLElement;
+    clone.querySelectorAll('[data-kit-result-capture], script, style, button, input, select, textarea, form, [hidden], [aria-hidden="true"]').forEach((n) => n.remove());
+    const lines = (clone.innerText || clone.textContent || '')
+      .split('\n')
+      .map((l) => l.replace(/\s+/g, ' ').trim())
+      .filter(Boolean);
+    const h1 = document.querySelector('h1')?.textContent?.trim() || document.title;
+    return [h1, 'HireCostIndex \u2014 hirecostindex.com', '', ...lines, '', 'Source: ' + location.href.split('?')[0]].join('\n');
+  }
+  document.querySelectorAll<HTMLElement>('[data-kit-result-capture]').forEach((box) => {
+    if (box.dataset.kitBound === '1') return;
+    box.dataset.kitBound = '1';
+    const btn = box.querySelector<HTMLButtonElement>('[data-kit-copy]');
+    const status = box.querySelector<HTMLElement>('[data-kit-copy-status]');
+    btn?.addEventListener('click', async () => {
+      const text = kitCapText(box);
+      try {
+        await navigator.clipboard.writeText(text);
+        if (status) status.textContent = 'Breakdown copied to clipboard.';
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        let ok = false; try { ok = document.execCommand('copy'); } catch {}
+        ta.remove();
+        if (status) status.textContent = ok ? 'Breakdown copied to clipboard.' : 'Copy not available in this browser.';
+      }
+    });
+  });
+</script>
+
+<style>
+  .kit-cap { margin: 16px 0 0; padding: 14px 16px; border-radius: 10px; max-width: 100%; box-sizing: border-box; text-align: left; }
+  .kit-cap-light { background: #fffbeb; border: 1px solid #fcd34d; border-left: 4px solid #f59e0b; color: #0b1f3a; }
+  .kit-cap-dark { background: rgba(245, 158, 11, 0.10); border: 1px solid rgba(251, 191, 36, 0.55); border-left: 4px solid #f59e0b; color: #f8fafc; }
+  .kit-cap-title { margin: 0 0 8px; font-size: 0.95rem; font-weight: 700; line-height: 1.35; }
+  .kit-cap-label { display: block; margin: 0 0 4px; font-size: 0.78rem; font-weight: 600; }
+  .kit-cap-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
+  .kit-cap-input { flex: 1 1 170px; min-width: 0; width: 100%; box-sizing: border-box; padding: 9px 11px; font-size: 1rem; line-height: 1.4; color: #0b1f3a; background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; }
+  .kit-cap-input:focus-visible { outline: 2px solid #f59e0b; outline-offset: 1px; }
+  .kit-cap-btn { flex: 0 0 auto; padding: 9px 14px; font-size: 0.9rem; font-weight: 700; line-height: 1.4; color: #0b1f3a; background: #f59e0b; border: 0; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+  .kit-cap-btn:hover { background: #fbbf24; }
+  .kit-cap-copy { flex: 0 0 auto; padding: 9px 12px; font-size: 0.88rem; font-weight: 600; line-height: 1.4; border-radius: 8px; cursor: pointer; white-space: nowrap; background: transparent; }
+  .kit-cap-light .kit-cap-copy { color: #0b1f3a; border: 1px solid #94a3b8; }
+  .kit-cap-dark .kit-cap-copy { color: #f8fafc; border: 1px solid #94a3b8; }
+  .kit-cap-status { margin: 6px 0 0; font-size: 0.78rem; min-height: 0; }
+  .kit-cap-status:empty { display: none; }
+  .kit-cap-note { margin: 6px 0 0; font-size: 0.76rem; line-height: 1.45; }
+  .kit-cap-light .kit-cap-note { color: #475569; }
+  .kit-cap-dark .kit-cap-note { color: #cbd5e1; }
+  .kit-cap-dark .kit-cap-note a { color: #fcd34d; }
+  @media (max-width: 480px) {
+    .kit-cap { padding: 12px; }
+    .kit-cap-row { flex-direction: column; }
+    .kit-cap-input { flex: 0 0 auto; }
+    .kit-cap-btn, .kit-cap-copy { width: 100%; white-space: normal; }
+  }
+</style>

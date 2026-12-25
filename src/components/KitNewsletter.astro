@@ -2,8 +2,13 @@
 // Optional Kit double-opt-in newsletter signup (native HTML form, no iframe / no embed script).
 // Never gates calculator inputs or results.
 // Placed inside the site's existing .wrap / .container, so no outer container is added.
+interface Props {
+  /** Featured placement (homepage top / top of /updates/): adds the #newsletter anchor + high-contrast styling. */
+  featured?: boolean;
+}
+const { featured = false } = Astro.props;
 ---
-<aside class="kit-news" aria-labelledby="kit-news-title" data-kit-newsletter="10382457">
+<aside class={featured ? "kit-news kit-news-featured" : "kit-news"} id={featured ? "newsletter" : undefined} aria-labelledby="kit-news-title" data-kit-newsletter="10382457">
   <div class="kit-news-card">
     <div class="kit-news-copy">
       <p class="kit-news-eyebrow">Free 1-Page 2027 PDF + Email Alerts &middot; Optional</p>
@@ -82,5 +87,36 @@
     .kit-news-row { flex-direction: column; }
     .kit-news-input { flex: 0 0 auto; }
     .kit-news-btn { width: 100%; white-space: normal; }
+  }
+  /* Featured placement: prominent, high-contrast card near the top of / and /updates/. */
+  .kit-news-featured { scroll-margin-top: 150px; margin: 22px 0 10px; }
+  .kit-news-featured .kit-news-card {
+    background: linear-gradient(135deg, #0b1f3a 0%, #14325b 100%);
+    border: 2px solid #f59e0b;
+    border-left: 8px solid #f59e0b;
+    box-shadow: 0 10px 28px -12px rgba(11, 31, 58, 0.55);
+    padding: 24px 26px;
+  }
+  .kit-news-featured .kit-news-eyebrow {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #f59e0b;
+    color: #0b1f3a;
+    letter-spacing: 0.05em;
+  }
+  .kit-news-featured .kit-news-title { color: #ffffff; font-size: 1.32rem; }
+  .kit-news-featured .kit-news-sub { color: #dbe5f1; }
+  .kit-news-featured .kit-news-label { color: #ffffff; }
+  .kit-news-featured .kit-news-input { border-color: #cbd5e1; }
+  .kit-news-featured .kit-news-input:focus-visible { outline-color: #fbbf24; }
+  .kit-news-featured .kit-news-btn { background: #f59e0b; color: #0b1f3a; }
+  .kit-news-featured .kit-news-btn:focus-visible { outline-color: #ffffff; }
+  .kit-news-featured .kit-news-note { color: #cbd5e1; }
+  .kit-news-featured .kit-news-note a { color: #fcd34d; }
+  @media (max-width: 760px) {
+    .kit-news-featured { scroll-margin-top: 196px; }
+    .kit-news-featured .kit-news-card { padding: 18px 16px; }
+    .kit-news-featured .kit-news-title { font-size: 1.15rem; }
   }
 </style>

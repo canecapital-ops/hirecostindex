@@ -1,0 +1,52 @@
+---
+// Homepage vertical talking-Short player (added 2026-12-23, MOG-71 distribution).
+// Self-hosted MP4 + link to the YouTube Short. The AI-generated label sits in the
+// text column beside the player (below it on mobile), never over the video.
+interface Props {
+  brand: string;
+  src: string;
+  poster: string;
+  youtube: string;
+  heading: string;
+  blurb: string;
+}
+const { brand, src, poster, youtube, heading, blurb } = Astro.props;
+---
+<section class="cc-talk" id="talking-short" aria-labelledby="cc-talk-title">
+  <div class="container">
+    <div class="cc-talk-inner">
+      <div class="cc-talk-copy">
+        <p class="cc-talk-kicker">{brand} &middot; Short video</p>
+        <h2 id="cc-talk-title">{heading}</h2>
+        <p class="cc-talk-blurb">{blurb}</p>
+        <p class="cc-talk-links">
+          <a class="cc-talk-yt" href={youtube} target="_blank" rel="noopener noreferrer">Watch on YouTube &rarr;</a>
+        </p>
+        <p class="cc-talk-ai">AI-generated presenter and video.</p>
+      </div>
+      <figure class="cc-talk-player">
+        <video controls playsinline preload="none" poster={poster} width="1080" height="1920" aria-label={brand + " talking Short"}>
+          <source src={src} type="video/mp4" />
+        </video>
+      </figure>
+    </div>
+  </div>
+</section>
+<style is:global>
+.cc-talk{margin:22px 0 6px}
+.cc-talk-inner{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:20px 32px;align-items:center;padding:20px 24px;border:1px solid var(--p-line,#e3e8ef);border-radius:var(--p-radius,14px);background:var(--p-surface,#fff);box-shadow:var(--p-shadow,0 1px 2px rgba(11,18,32,.05))}
+.cc-talk-kicker{margin:0 0 6px;font-size:.74rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--p-accent,#0f766e)}
+.cc-talk h2{margin:0 0 10px;font-size:1.35rem;line-height:1.25;color:var(--p-ink,#0b1220)}
+.cc-talk-blurb{margin:0 0 14px;color:var(--p-muted,#475569);line-height:1.55}
+.cc-talk-links{margin:0 0 12px}
+.cc-talk-yt{display:inline-block;font-weight:700;text-decoration:none;padding:9px 16px;border-radius:10px;border:1px solid var(--p-accent,#0f766e);color:var(--p-accent,#0f766e)}
+.cc-talk-yt:hover{text-decoration:underline}
+.cc-talk-ai{margin:0;font-size:.78rem;color:var(--p-muted,#64748b)}
+.cc-talk-player{margin:0;width:260px;max-width:100%;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#0b1220;box-shadow:0 6px 20px rgba(11,18,32,.18)}
+.cc-talk-player video{display:block;width:100%;height:100%;object-fit:contain;background:#0b1220}
+@media (max-width:720px){
+  .cc-talk-inner{grid-template-columns:1fr;padding:18px 16px;justify-items:center;text-align:center}
+  .cc-talk-copy{order:1}
+  .cc-talk-player{order:2;width:min(280px,86vw)}
+}
+</style>

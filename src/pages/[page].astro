@@ -7,6 +7,7 @@ import VendorCTA from '../components/VendorCTA.astro';
 import { countries, states, countryPath, statePath, COMPARE_PATH } from '../lib/data.mjs';
 import { computeEmployerCost, computeOptional } from '../lib/engine.mjs';
 import NextSteps from '../components/NextSteps.astro';
+import KitResultCapture from '../components/KitResultCapture.astro';
 
 export function getStaticPaths() {
   return [
@@ -94,6 +95,7 @@ const clientData = JSON.stringify(ds).split("<").join("\\u003c");
           {res.extras.map((x, i) => <div class="cb-item" data-cb-item={'extra-' + x.id}><i style={'background:' + ['#d9a441','#c2843a','#e6bf6a'][i % 3]}></i><span>{x.name}</span><b>{res.totalCost > 0 ? (x.annual / res.totalCost * 100).toFixed(1) : '0.0'}%</b></div>)}
           {res.lines.map((l, i) => <div class="cb-item" data-cb-item={'line-' + l.id}><i style={'background:' + ['#0f8a6a','#4adeb0','#2bb38c','#8fe3c8','#0b6b52','#6fd3b3','#14a37e','#b6efdc','#3cc79c'][i % 9]}></i><span>{l.name}</span><b>{res.totalCost > 0 ? (l.annual / res.totalCost * 100).toFixed(1) : '0.0'}%</b></div>)}
         </div>
+        <KitResultCapture uid="jur" />
       </div>
     </div>
     <div class="card table-scroll">

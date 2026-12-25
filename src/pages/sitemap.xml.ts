@@ -5,7 +5,7 @@ export const GET: APIRoute = () => {
   const paths = ['/', ...countries.map(countryPath), ...states.map(statePath), COMPARE_PATH, '/about/', '/disclosure/', '/privacy/', '/terms/', '/data/', '/compare/deel-vs-remote/', '/compare/gusto-vs-rippling/',
     '/compare/california-vs-texas-vs-florida-vs-new-york-employer-cost/',
     '/compare/uk-vs-germany-vs-spain-vs-poland-employer-cost/',
-    '/compare/us-vs-canada-vs-mexico-vs-brazil-employer-cost/', '/updates/', '/embed/', '/employee-true-cost-calculator/', '/1099-vs-w2-cost-calculator/'];
+    '/compare/us-vs-canada-vs-mexico-vs-brazil-employer-cost/', '/updates/', '/advertise/', '/embed/', '/employee-true-cost-calculator/', '/1099-vs-w2-cost-calculator/'];
   const changed = ['/', '/updates/', '/compare/gusto-vs-rippling/', '/employee-true-cost-calculator/', '/1099-vs-w2-cost-calculator/'];
   const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     paths.map((p) => '  <url><loc>https://hirecostindex.com' + p + '</loc><lastmod>' + (changed.includes(p) ? '2026-12-21' : '2026-12-20') + '</lastmod></url>').join('\n') +

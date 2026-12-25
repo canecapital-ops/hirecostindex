@@ -37,7 +37,7 @@ header.site,header.site-header{position:sticky!important;top:0;z-index:60;backgr
 header.site::after,header.site-header::after{content:"";display:block;height:2px;background:linear-gradient(90deg,var(--p-accent-bright),transparent 70%);opacity:.9}
 .ftc-bar{background:var(--p-hero1)!important;color:#94a3b8!important;font-size:.76rem!important;border-bottom:1px solid rgba(255,255,255,.06)}
 .brand{font-family:var(--p-display)!important;font-weight:800!important;letter-spacing:-.02em!important;font-size:1.12rem!important;display:inline-flex;align-items:center;gap:9px}
-.brand::before{content:"";width:26px;height:26px;border-radius:8px;flex:none;background:linear-gradient(135deg,var(--p-accent-bright),var(--p-accent));box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 4px 12px -4px var(--p-accent-bright);background-image:linear-gradient(135deg,var(--p-accent-bright),var(--p-accent)),url("data:image/svg+xml")}
+.brand::before{content:"";width:26px;height:26px;border-radius:8px;flex:none;background:linear-gradient(135deg,var(--p-accent-bright),var(--p-accent));box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 4px 12px -4px var(--p-accent-bright);background-image:linear-gradient(135deg,var(--p-accent-bright),var(--p-accent))}
 .brand .brand-mark,.brand .brand-dot{display:none!important}
 .brand span{color:var(--p-accent-bright)!important;font-weight:700!important}
 .brand-badge{background:rgba(255,255,255,.08)!important;color:#e2e8f0!important;border:1px solid rgba(255,255,255,.14);border-radius:999px!important;font-size:.66rem!important;letter-spacing:.06em!important;padding:3px 8px!important}
@@ -222,3 +222,6 @@ main.wrap{padding-top:0!important}
 }
 @media (max-width:700px){.table-scroll table,.table-wrap table{min-width:600px}}
 @media (max-width:700px){ .table-scroll, .table-wrap{position:relative} }
+/* MOG-107: featured Newsletter header link */
+header .nav-newsletter,header nav a.nav-newsletter{display:inline-flex;align-items:center;padding:5px 12px!important;border-radius:999px;background:#f59e0b!important;color:#0b1f3a!important;font-weight:800!important;text-decoration:none!important;white-space:nowrap;line-height:1.3}
+header .nav-newsletter:hover,header nav a.nav-newsletter:hover{background:#fbbf24!important;color:#0b1f3a!important}

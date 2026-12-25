@@ -21,6 +21,7 @@ const jsonLd = [{"@context": "https://schema.org", "@type": "CollectionPage", "n
     </div>
     <a class="cc-pdf-btn" href="/downloads/hirecostindex-2027-employer-payroll-tax-cheatsheet.pdf" download data-download="lead-magnet-2027">Download Free 1-Page PDF</a>
   </div>
+  <KitNewsletter featured />
   <div class="cc-upd-list">
     <article class="cc-upd-card cc-pdf-callout" id="free-2027-cheatsheet-pdf">
       <div class="cc-upd-meta"><span class="cc-tag">Free 2027 Reference PDF</span><time datetime="2026-12-25">December 25, 2026</time><span>1-page print-ready cheat sheet</span></div>
@@ -124,7 +125,6 @@ const jsonLd = [{"@context": "https://schema.org", "@type": "CollectionPage", "n
     <h2 style="margin-top:0">Follow updates</h2>
     <p>New primary-source briefs and comparisons are added regularly. Subscribe with any RSS reader: <a href="/feed.xml">hirecostindex.com/feed.xml</a>. Machine-readable data: <a href="/data/">open dataset</a> &middot; <a href="/llms.txt">llms.txt</a>.</p>
   </section>
-  <KitNewsletter />
   <NextSteps />
 </Base>
 <style is:global>
@@ -139,15 +139,15 @@ const jsonLd = [{"@context": "https://schema.org", "@type": "CollectionPage", "n
 .cc-fresh-item small{display:block;font-size:.72rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--f-muted);margin-bottom:3px}
 .cc-fresh-item span{display:block;font-weight:600;font-size:.9rem;line-height:1.35}
 .cc-fresh-all{grid-column:2;font-size:.82rem;margin-top:-4px}
-@media (max-width:820px){.cc-fresh-inner{grid-template-columns:1fr}.cc-fresh-items{grid-template-columns:1fr}.cc-fresh-all{grid-column:1}}
-.cc-upd-list{display:grid;gap:14px;margin:18px 0}
-.cc-upd-card{border:1px solid var(--p-line,#e3e8ef);border-radius:var(--p-radius,14px);background:var(--p-surface,#fff);padding:20px 22px;box-shadow:var(--p-shadow,none)}
+@media (max-width:820px){.cc-fresh-inner{grid-template-columns:minmax(0,1fr)}.cc-fresh-items{grid-template-columns:minmax(0,1fr)}.cc-fresh-label{min-width:0}.cc-fresh-item{min-width:0}.cc-fresh-all{grid-column:1}}
+.cc-upd-list{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:18px 0}
+.cc-upd-card{min-width:0;overflow-wrap:anywhere;word-break:break-word;border:1px solid var(--p-line,#e3e8ef);border-radius:var(--p-radius,14px);background:var(--p-surface,#fff);padding:20px 22px;box-shadow:var(--p-shadow,none)}
 .cc-upd-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.78rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--p-muted,#56657a);margin-bottom:8px}
 .cc-upd-meta .cc-tag{padding:3px 9px;border-radius:999px;background:var(--p-accent-soft,#ecfdf5);color:var(--p-accent,#0f766e)}
 .cc-upd-card h2,.cc-upd-card h3{margin:0 0 8px;font-size:1.2rem}
-.cc-src-list{font-size:.9rem;line-height:1.6;padding-left:20px}
+.cc-src-list{font-size:.9rem;line-height:1.6;padding-left:20px;overflow-wrap:anywhere;word-break:break-word}
 .cc-bestfit{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media (max-width:720px){.cc-bestfit{grid-template-columns:1fr}.cc-upd-card{padding:16px}}
+@media (max-width:720px){.cc-bestfit{grid-template-columns:minmax(0,1fr)}.cc-upd-card{padding:16px}}
 .cc-cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 </style>
 <script is:inline>

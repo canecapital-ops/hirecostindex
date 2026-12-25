@@ -7,6 +7,7 @@ import VendorCTA from '../components/VendorCTA.astro';
 import NextSteps from '../components/NextSteps.astro';
 import { states, statePath } from '../lib/data.mjs';
 import { computeEmployerCost } from '../lib/engine.mjs';
+import KitResultCapture from '../components/KitResultCapture.astro';
 
 const sorted = [...states].sort((a, b) => a.name.localeCompare(b.name));
 const path = '/1099-vs-w2-cost-calculator/';
@@ -111,6 +112,7 @@ const clientData = JSON.stringify({ se: SE, states: sorted.map((s) => ({ slug: s
       <div class="cb" data-breakdown>
         <div class="cb-head"><span>Total cost to business</span></div>
         <div class="cb-rows" data-cb-rows></div>
+        <KitResultCapture uid="1099" />
       </div>
     </div>
   </section>

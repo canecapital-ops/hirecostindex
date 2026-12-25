@@ -5,7 +5,9 @@ import BenefitXOfferCard from '../components/BenefitXOfferCard.astro';
 import { countries, states, countryPath, statePath, COMPARE_PATH } from '../lib/data.mjs';
 import { computeEmployerCost } from '../lib/engine.mjs';
 import NextSteps from '../components/NextSteps.astro';
+import KitNewsletter from '../components/KitNewsletter.astro';
 import LatestUpdates from '../components/LatestUpdates.astro';
+import TalkingShort from '../components/TalkingShort.astro';
 
 const rows = [
   ...countries.map((c) => ({ ds: c, href: countryPath(c), kind: 'Country' })),
@@ -61,7 +63,11 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
     </div>
   </section>
 
+  <KitNewsletter featured />
+
   <LatestUpdates />
+
+  <TalkingShort brand="HireCostIndex" src="/video/hirecostindex-talking-short.mp4" poster="/video/hirecostindex-talking-short-poster.jpg" youtube="https://youtube.com/shorts/Aj7LqWNLajk" heading="Does a $75,000 hire really cost $75,000?" blurb="In Texas, a W-2 employee paid $75,000 costs the employer about $81,023 a year, while a properly classified contractor at the same pay costs $75,000. Watch the 23-second walkthrough, then run the free calculators below." />
 
   <h2 id="countries">Statutory employer burden comparison</h2>
   <p class="small">Burden % = statutory employer contributions ÷ gross salary, at each calculator's default salary. Total uplift also includes mandatory extras such as 13th-month pay, vacation bonus or aguinaldo. Amounts are in local currency and are not converted.</p>
