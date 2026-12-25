@@ -314,5 +314,117 @@ const isInner = Astro.url.pathname !== '/' && Astro.url.pathname !== '';
       document.addEventListener('contextmenu', fire, true);
     })();
   </script>
+  {/* MOG-109 click-ID attribution: store msclkid/gclid (90 days, first-party) and pass the raw click ID to outbound partner links as the network SubID. No stored click ID = links untouched. */}
+  <script is:inline>
+    (function () {
+      try {
+        if (window.__ccClickAttr) return;
+        window.__ccClickAttr = true;
+        var COOKIE = 'cc_click_id', LS = 'cc_click_attr', MAX_AGE = 7776000;
+        var SISTERS = ['hirecostindex.com', 'contractorbondindex.com', 'entityfeeindex.com', 'stackcostindex.com', 'fleetcostindex.com', 'cane.capital'];
+        var EXCLUDE_HOSTS = ['gomotive.com']; // Motive returns 404 on /products/eld-compliance/ when any query string is added (verified 2026-12-25)
+        var PARTNER_SEL = 'a[data-affiliate], a[data-partner], a[data-vendor], a[rel~="sponsored"], a.quantum-surety-cta, a.doola-affiliate-cta, a[href*="crm.cfxfactor.com"], a[href*="paytruck.us"], a[href*="partner.samsara.com"], a[href*="make.com/en/register"], a[href*="railway.com?referralCode"], a[href*="railway.app?referralCode"], a[href*="timecamp.com/r/"], a[href*="portal.benefitx.com"], a[href*="startfleet.io"]';
+
+        function clean(v) { return String(v || '').replace(/[^A-Za-z0-9_.\-]/g, '').slice(0, 200); }
+        function readCookie() {
+          try {
+            var m = document.cookie.match(/(?:^|;\s*)cc_click_id=([^;]*)/);
+            return m ? JSON.parse(decodeURIComponent(m[1])) : null;
+          } catch (e) { return null; }
+        }
+        function readLS() {
+          try { return JSON.parse(window.localStorage.getItem(LS) || 'null'); } catch (e) { return null; }
+        }
+        function fresh(o) { return o && o.clickId && (!o.ts || (Date.now() - o.ts) < MAX_AGE * 1000); }
+        function save(o) {
+          var s = JSON.stringify(o);
+          try { document.cookie = COOKIE + '=' + encodeURIComponent(s) + '; path=/; max-age=' + MAX_AGE + '; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : ''); } catch (e) {}
+          try { window.localStorage.setItem(LS, s); } catch (e) {}
+        }
+
+        var q = new URLSearchParams(location.search);
+        var ms = clean(q.get('msclkid')), gc = clean(q.get('gclid'));
+        var attr = null;
+        if (ms || gc) {
+          // Last non-empty click ID wins.
+          attr = { msclkid: ms, gclid: gc, clickId: ms || gc, clickSource: ms ? 'msclkid' : 'gclid', utm_campaign: clean(q.get('utm_campaign')), ts: Date.now() };
+          save(attr);
+        } else {
+          var ls = readLS(), ck = readCookie();
+          attr = fresh(ls) ? ls : (fresh(ck) ? ck : null);
+          // Keep cookie and localStorage in sync for the rest of the 90-day window.
+          if (attr && (!fresh(ls) || !fresh(ck))) save(attr);
+        }
+        var clickId = attr && attr.clickId ? clean(attr.clickId) : '';
+        if (!clickId) return; // Zero-impact rule: never touch any href without a stored click ID.
+
+        function hostOf(u) { return u.hostname.toLowerCase().replace(/^www\./, ''); }
+        function isSister(h) { for (var i = 0; i < SISTERS.length; i++) { if (h === SISTERS[i] || h.slice(-(SISTERS[i].length + 1)) === '.' + SISTERS[i]) return true; } return false; }
+        function endsWith(h, d) { return h === d || h.slice(-(d.length + 1)) === '.' + d; }
+        function pageSlug() {
+          var p = location.pathname.replace(/\/+$/, '').split('/').filter(Boolean);
+          return clean(p.length ? p[p.length - 1] : 'home') || 'home';
+        }
+        function paramFor(u, a) {
+          var h = hostOf(u);
+          for (var i = 0; i < EXCLUDE_HOSTS.length; i++) { if (endsWith(h, EXCLUDE_HOSTS[i])) return null; }
+          if (endsWith(h, 'go2cloud.org')) return 'aff_sub';
+          if (endsWith(h, 'trackdesk.com') || (endsWith(h, 'handoff.ai') && u.searchParams.has('linkId'))) return 'external_cid';
+          if (endsWith(h, 'pxf.io') || endsWith(h, 'sjv.io') || endsWith(h, 'impact.com') || h.indexOf('impact.') === 0 || h.indexOf('.impact.') !== -1) return 'subId1';
+          if (endsWith(h, 'awin1.com')) return 'clickref';
+          var cj = ['anrdoezrs.net', 'dpbolvw.net', 'tkqlhce.com', 'jdoqocy.com', 'kqzyfj.com'];
+          for (var j = 0; j < cj.length; j++) { if (endsWith(h, cj[j])) return 'sid'; }
+          if (h === 'partner.samsara.com' || endsWith(h, 'partnerstack.com') || /^partners[a-z]*\./.test(u.hostname.toLowerCase())) return 'subid';
+          return 'subid'; // direct / Refersion / in-house partner links
+        }
+        function rewrite(a) {
+          try {
+            if (!a || !a.getAttribute) return;
+            var href = a.getAttribute('href');
+            if (!href || href.charAt(0) === '#') return;
+            var u;
+            try { u = new URL(a.href || href, location.href); } catch (e) { return; }
+            if (u.protocol !== 'http:' && u.protocol !== 'https:') return;
+            var h = hostOf(u);
+            if (h === location.hostname.toLowerCase().replace(/^www\./, '') || isSister(h)) return;
+            var isPartner = false;
+            try { isPartner = a.matches(PARTNER_SEL); } catch (e) {}
+            var network = endsWith(h, 'go2cloud.org') || endsWith(h, 'trackdesk.com') || endsWith(h, 'handoff.ai') || endsWith(h, 'pxf.io') || endsWith(h, 'sjv.io') || endsWith(h, 'impact.com') || endsWith(h, 'awin1.com') || h === 'partner.samsara.com';
+            if (!isPartner && !network) return;
+            var p = paramFor(u, a);
+            if (!p) return;
+            var changed = false;
+            if (u.searchParams.get(p) !== clickId) { u.searchParams.set(p, clickId); changed = true; }
+            if (p === 'aff_sub' && !u.searchParams.has('aff_sub2')) { u.searchParams.set('aff_sub2', pageSlug()); changed = true; }
+            if (changed) {
+              a.setAttribute('href', u.toString());
+              a.setAttribute('data-cc-click-id', clickId);
+            }
+          } catch (e) {}
+        }
+        function rewriteAll() {
+          var links = document.querySelectorAll('a[href]');
+          for (var i = 0; i < links.length; i++) rewrite(links[i]);
+        }
+        function onInteract(e) {
+          try {
+            var t = e.target;
+            if (t && t.nodeType === 3) t = t.parentNode;
+            var a = t && t.closest ? t.closest('a[href]') : null;
+            if (a) rewrite(a);
+          } catch (err) {}
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', rewriteAll); else rewriteAll();
+        window.addEventListener('load', rewriteAll);
+        document.addEventListener('pointerdown', onInteract, true);
+        document.addEventListener('mousedown', onInteract, true);
+        document.addEventListener('touchstart', onInteract, true);
+        document.addEventListener('click', onInteract, true);
+        document.addEventListener('auxclick', onInteract, true);
+        document.addEventListener('contextmenu', onInteract, true);
+        document.addEventListener('keydown', function (e) { if (e.key === 'Enter') onInteract(e); }, true);
+      } catch (e) {}
+    })();
+  </script>
 </body>
 </html>
