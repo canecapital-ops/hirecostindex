@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "1.0",
+  "name": "HireCostIndex",
+  "url": "https://hirecostindex.com/",
+  "publisher": {
+    "name": "Cane Capital LLC"
+  },
+  "description": "Statutory employer payroll cost benchmarks by country and US state. Free, ungated, primary-source data with official source URLs and last-verified dates.",
+  "lastVerified": "2026-12-20",
+  "datasets": [
+    {
+      "name": "HireCostIndex Employer Cost Dataset",
+      "recordCount": 87,
+      "dateModified": "2026-12-21",
+      "landingPage": "https://hirecostindex.com/data/",
+      "endpoints": [
+        {
+          "url": "https://hirecostindex.com/data/employer-cost-dataset.json",
+          "format": "application/json"
+        },
+        {
+          "url": "https://hirecostindex.com/data/employer-cost-dataset.csv",
+          "format": "text/csv"
+        }
+      ],
+      "license": "Free to cite, quote and reuse with attribution to the site name and a link to its /data/ page. Figures are informational estimates compiled from the cited primary sources; underlying government publications remain subject to their publishers' terms. See the site Terms of Use."
+    }
+  ],
+  "calculators": [
+    "https://hirecostindex.com/australia-employer-cost-calculator/",
+    "https://hirecostindex.com/brazil-employer-cost-calculator/",
+    "https://hirecostindex.com/canada-employer-cost-calculator/",
+    "https://hirecostindex.com/germany-employer-cost-calculator/",
+    "https://hirecostindex.com/india-employer-cost-calculator/",
+    "https://hirecostindex.com/mexico-employer-cost-calculator/",
+    "https://hirecostindex.com/philippines-employer-cost-calculator/",
+    "https://hirecostindex.com/poland-employer-cost-calculator/",
+    "https://hirecostindex.com/spain-employer-cost-calculator/",
+    "https://hirecostindex.com/uk-employer-cost-calculator/",
+    "https://hirecostindex.com/texas-payroll-tax-calculator/",
+    "https://hirecostindex.com/california-payroll-tax-calculator/",
+    "https://hirecostindex.com/florida-payroll-tax-calculator/",
+    "https://hirecostindex.com/new-york-payroll-tax-calculator/",
+    "https://hirecostindex.com/delaware-payroll-tax-calculator/",
+    "https://hirecostindex.com/georgia-payroll-tax-calculator/",
+    "https://hirecostindex.com/illinois-payroll-tax-calculator/",
+    "https://hirecostindex.com/north-carolina-payroll-tax-calculator/"
+  ],
+  "comparisons": [
+    "https://hirecostindex.com/compare/deel-vs-remote-vs-oyster-vs-gusto/"
+  ],
+  "discovery": {
+    "sitemap": "https://hirecostindex.com/sitemap.xml",
+    "robots": "https://hirecostindex.com/robots.txt",
+    "llmsTxt": "https://hirecostindex.com/llms.txt",
+    "llmsFullTxt": "https://hirecostindex.com/llms-full.txt",
+    "dataCatalog": "https://hirecostindex.com/data/index.json",
+    "agentManifest": "https://hirecostindex.com/.well-known/agent-manifest.json",
+    "embeddableWidget": "https://hirecostindex.com/embed/",
+    "manifest": "https://hirecostindex.com/manifest.webmanifest"
+  },
+  "pages": {
+    "about": "https://hirecostindex.com/about/",
+    "terms": "https://hirecostindex.com/terms/",
+    "privacy": "https://hirecostindex.com/privacy/",
+    "disclosure": "https://hirecostindex.com/disclosure/"
+  },
+  "usage": "Quote and cite with attribution to HireCostIndex and a link. See https://hirecostindex.com/terms/ for terms, including restrictions on commercial cloning and bulk scraping.",
+  "contact": "https://hirecostindex.com/about/"
+}
