@@ -1,0 +1,107 @@
+---
+import Base from '../../layouts/Base.astro';
+import { vendorUrl, vendorRel } from '../../lib/links.mjs';
+import { countries, states, countryPath, statePath } from '../../lib/data.mjs';
+import NextSteps from '../../components/NextSteps.astro';
+import BenefitXOfferCard from '../../components/BenefitXOfferCard.astro';
+const path = '/compare/deel-vs-oyster/';
+const faqs = [{"q":"How much does Deel EOR cost vs. Oyster EOR in 2026?","a":"Both publish a $599 per employee per month EOR headline rate, but with different commitment terms: Deel lists EOR starting at $599 per EOR employee/month with flexible month-to-month pricing and no long-term commitments, while Oyster lists USD 599 per employee/month for annual contracts (seat-based annual billing where empty seats can be reused for new roles or backfills) and requires a refundable EOR deposit."},{"q":"Is Deel or Oyster cheaper for global contractors?","a":"On published contractor list prices checked December 26, 2026, Oyster is cheaper per contractor: USD 29 per contractor/month after a 30-day free trial (180+ countries), compared with Deel starting at $49 per contractor/month (15+ payout methods in 120+ currencies, including stablecoins and Deel Card). For 10 global contractors, the published ongoing spread is $200/month ($2,400/year)."},{"q":"Which covers more countries: Deel or Oyster?","a":"Deel publishes EOR coverage in 130+ countries (150+ countries supported overall for hiring, managing, and paying). Oyster publishes EOR coverage in 120+ countries and instant global contractor contracts in 180+ countries (payments in 120+ currencies)."},{"q":"Does Oyster offer a US PEO like Deel?","a":"Oyster's official pricing page checked December 26, 2026 does not list a US PEO plan; it focuses on global EOR, global contractors, and People Partner Services ($300/hour). Deel publishes a US PEO plan starting at $125 per employee/month covering co-employment and benefits across all 50 US states."},{"q":"Do Deel or Oyster offer startup or nonprofit discounts?","a":"Oyster's pricing page lists Oyster for startups (save up to $1,200 on EOR subscription fees for team members), Oyster for Impact (discounts for certified nonprofits and B-Corps), and Oyster for Refugees (no or discounted costs for refugee talent). Deel's pricing page checked December 26, 2026 did not list a public startup or nonprofit discount tier."}];
+const jsonLd = [{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much does Deel EOR cost vs. Oyster EOR in 2026?","acceptedAnswer":{"@type":"Answer","text":"Both publish a $599 per employee per month EOR headline rate, but with different commitment terms: Deel lists EOR starting at $599 per EOR employee/month with flexible month-to-month pricing and no long-term commitments, while Oyster lists USD 599 per employee/month for annual contracts (seat-based annual billing where empty seats can be reused for new roles or backfills) and requires a refundable EOR deposit."}},{"@type":"Question","name":"Is Deel or Oyster cheaper for global contractors?","acceptedAnswer":{"@type":"Answer","text":"On published contractor list prices checked December 26, 2026, Oyster is cheaper per contractor: USD 29 per contractor/month after a 30-day free trial (180+ countries), compared with Deel starting at $49 per contractor/month (15+ payout methods in 120+ currencies, including stablecoins and Deel Card). For 10 global contractors, the published ongoing spread is $200/month ($2,400/year)."}},{"@type":"Question","name":"Which covers more countries: Deel or Oyster?","acceptedAnswer":{"@type":"Answer","text":"Deel publishes EOR coverage in 130+ countries (150+ countries supported overall for hiring, managing, and paying). Oyster publishes EOR coverage in 120+ countries and instant global contractor contracts in 180+ countries (payments in 120+ currencies)."}},{"@type":"Question","name":"Does Oyster offer a US PEO like Deel?","acceptedAnswer":{"@type":"Answer","text":"Oyster's official pricing page checked December 26, 2026 does not list a US PEO plan; it focuses on global EOR, global contractors, and People Partner Services ($300/hour). Deel publishes a US PEO plan starting at $125 per employee/month covering co-employment and benefits across all 50 US states."}},{"@type":"Question","name":"Do Deel or Oyster offer startup or nonprofit discounts?","acceptedAnswer":{"@type":"Answer","text":"Oyster's pricing page lists Oyster for startups (save up to $1,200 on EOR subscription fees for team members), Oyster for Impact (discounts for certified nonprofits and B-Corps), and Oyster for Refugees (no or discounted costs for refugee talent). Deel's pricing page checked December 26, 2026 did not list a public startup or nonprofit discount tier."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hirecostindex.com/"},{"@type":"ListItem","position":2,"name":"Comparison","item":"https://hirecostindex.com/compare/deel-vs-remote-vs-oyster-vs-gusto/"},{"@type":"ListItem","position":3,"name":"Deel vs. Oyster","item":"https://hirecostindex.com/compare/deel-vs-oyster/"}]}];
+---
+<Base title={"Deel vs. Oyster (2026): EOR, Contractor & Global Hiring Pricing Compared | HireCostIndex"} description={"Head-to-head comparison of Deel and Oyster using official pricing pages checked December 26, 2026: $599/mo EOR terms (month-to-month vs. annual seats), $49 vs. $29 contractor fees, US PEO, country coverage and interactive annual cost estimator."} path={path} jsonLd={jsonLd}>
+
+  <div class="page-hero"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/compare/deel-vs-remote-vs-oyster-vs-gusto/">Comparison</a> &rsaquo; Deel vs. Oyster</nav>
+  <div class="eyebrow">Head-to-head &middot; prices checked 26 Dec 2026</div>
+  <h1>Deel vs. Oyster: EOR, contractor and global hiring pricing</h1>
+  <p class="lede">A primary-source comparison of Deel and Oyster built directly from each vendor's official pricing page. Both advertise $599/employee/month for Employer of Record, but differ sharply on contract terms, contractor pricing ($49 vs. $29/mo), US PEO availability, and startup/impact discounts. Platform fees are only part of the cost&mdash;statutory employer taxes are billed separately in every country.</p>
+  </div></div>
+
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Feature</th><th>Deel</th><th>Oyster</th></tr></thead>
+      <tbody>
+        <tr><td><strong>EOR starting price</strong></td><td>Starting at $599 per EOR employee/month</td><td>USD 599 per employee/month (for annual contracts)</td></tr>
+        <tr><td><strong>EOR contract terms &amp; deposit</strong></td><td>Flexible month-to-month pricing; no long-term commitments required; cancel anytime (local labor laws apply)</td><td>Annual seat-based billing (empty seats reusable for new roles or backfills at no extra cost); refundable deposit required for EOR Team Members</td></tr>
+        <tr><td><strong>EOR country coverage</strong></td><td>130+ countries for EOR; 150+ countries supported overall</td><td>120+ countries for EOR; multi-country payroll in 120+ currencies</td></tr>
+        <tr><td><strong>Global contractors</strong></td><td>Starting at $49 per contractor/month (15+ payout methods in 120+ currencies, stablecoins, Deel Card; W-9/W-8BEN &amp; 1099-NEC e-filing)</td><td>Free for 30 days, then USD 29 per contractor/month (instant contracts in 180+ countries; payments in 120+ currencies; misclassification analyzer)</td></tr>
+        <tr><td><strong>Misclassification protection</strong></td><td>Contractor of Record starting at $325 per hire (classification review, AI scope check, Deel-signed localized contracts)</td><td>Oyster Shell subscription (aggregate protection up to USD $500,000; rate not listed on main pricing page)</td></tr>
+        <tr><td><strong>US PEO</strong></td><td>Starting at $125 per employee/month (co-employment and benefits across all 50 US states)</td><td>Not listed on Oyster's main pricing page</td></tr>
+        <tr><td><strong>Add-on recruiting / HR advisory</strong></td><td>ATS starting at $14/worker/month; Talent recruitment starting at $99/hire</td><td>People Partner Services (white-glove global HR advisory) at USD 300/hour</td></tr>
+        <tr><td><strong>Billing currencies &amp; FX</strong></td><td>15+ payout methods across 120+ currencies</td><td>Accepts USD, EUR, GBP, or CAD (direct debit or wire); currency conversion fee applies only when paying in a different currency from the contract currency</td></tr>
+        <tr><td><strong>Startup &amp; impact discounts</strong></td><td>Free demo; no public startup or nonprofit discount tier listed on pricing page</td><td>Oyster for startups (save up to $1,200 on EOR fees); Oyster for Impact (certified nonprofits &amp; B-Corps); Oyster for Refugees</td></tr>
+        <tr><td><strong>Official pricing</strong></td><td><a class="btn" style="padding:8px 12px!important;font-size:.85rem;white-space:nowrap" href={vendorUrl('deel', 'compare_deel_vs_oyster')} rel={vendorRel('deel')} target="_blank" data-partner="deel" data-cta-slot="compare-table" data-page="deel-vs-oyster">Visit Deel &rarr;</a></td><td><a class="btn" style="padding:8px 12px!important;font-size:.85rem;white-space:nowrap" href={vendorUrl('oyster', 'compare_deel_vs_oyster')} rel={vendorRel('oyster')} target="_blank" data-partner="oyster" data-cta-slot="compare-table" data-page="deel-vs-oyster">Visit Oyster &rarr;</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">Sources: <a href="https://www.deel.com/pricing" rel="noopener" target="_blank">Deel pricing</a> and <a href="https://www.oysterhr.com/pricing" rel="noopener" target="_blank">Oyster pricing</a>, verified 26 Dec 2026. Starting list prices only; statutory employer taxes, optional benefits, FX spreads and custom enterprise quotes vary. <a href="/disclosure/">Affiliate disclosure</a>.</p>
+
+  <h2>Best-fit matrix</h2>
+  <div class="cc-bestfit">
+    <div class="card"><h3 style="margin-top:0">Choose Deel if&hellip;</h3><ul><li>You want month-to-month EOR flexibility starting at $599/employee/month without locking into annual seat contracts.</li><li>You need broader EOR coverage (130+ countries) or want US PEO ($125/employee/month across all 50 states), ATS ($14/worker/month), and Contractor of Record ($325/hire) in one vendor.</li><li>Your contractors need 15+ payout rails, stablecoins, or Deel Card alongside automated W-9/W-8BEN and 1099-NEC e-filing.</li></ul></div>
+    <div class="card"><h3 style="margin-top:0">Choose Oyster if&hellip;</h3><ul><li>You manage a larger global contractor bench and want to save $20/contractor/month ($29 vs. $49, plus 30 days free) across 180+ countries.</li><li>You are comfortable with annual EOR seat contracts ($599/employee/month, reusable when roles turn over) and a refundable EOR deposit, with no extra setup or offboarding fees.</li><li>You qualify for Oyster for startups (up to $1,200 off EOR fees), Oyster for Impact (nonprofits &amp; B-Corps), or want on-demand $300/hr global HR advisory.</li></ul></div>
+  </div>
+
+  <h2>Annual platform-fee estimator</h2>
+  <p>Estimates annual <em>platform fees only</em> using each vendor's published starting rates (Deel: $599/mo EOR, $49/mo contractor; Oyster: $599/mo EOR on annual contracts, $29/mo contractor). Excludes statutory employer payroll taxes, benefits, Oyster's refundable EOR deposit, FX conversion fees and add-ons.</p>
+  <div class="grid cols-2 card">
+    <div style="display:grid;gap:12px;align-content:start">
+      <div>
+        <label class="fld" for="eor">Global EOR employees</label>
+        <input id="eor" type="number" min="0" value="5" />
+      </div>
+      <div>
+        <label class="fld" for="contractors">Global contractors</label>
+        <input id="contractors" type="number" min="0" value="10" />
+      </div>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Provider</th><th>Published basis</th><th class="num">Est. annual platform fees</th></tr></thead>
+        <tbody>
+          <tr><td>Deel (month-to-month)</td><td>$599/mo EOR + $49/mo contractor</td><td class="num" id="est-deel">$41,820</td></tr>
+          <tr><td>Oyster (annual EOR run rate)</td><td>$599/mo EOR (annual) + $29/mo contractor</td><td class="num" id="est-oyster">$39,420</td></tr>
+          <tr><td>Oyster (Year 1 w/ 30-day contractor trial)</td><td>12 mo EOR + 11 billed mo contractors</td><td class="num" id="est-oyster-y1">$39,130</td></tr>
+          <tr><td><strong>Ongoing annual spread (Deel &minus; Oyster)</strong></td><td>$20/mo per contractor difference</td><td class="num"><strong id="est-diff">$2,400</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2>Frequently asked questions</h2>
+  {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+
+  <h2>Primary sources</h2>
+  <ul class="cc-src-list">
+    <li><a href="https://www.deel.com/pricing" target="_blank" rel="noopener">Deel &mdash; Transparent &amp; Fair Pricing (2026)</a> &mdash; verified December 26, 2026</li>
+    <li><a href="https://www.oysterhr.com/pricing" target="_blank" rel="noopener">Oyster &mdash; Pricing: Employer of Record, Global Contractors &amp; People Partner Services (2026)</a> &mdash; verified December 26, 2026</li>
+  </ul>
+
+  <h2>Estimate statutory costs first</h2>
+  <div class="chips">
+    {countries.map((c) => <a class="chip" href={countryPath(c)}>{c.name}</a>)}
+    {states.map((s) => <a class="chip" href={statePath(s)}>{s.name}</a>)}
+  </div>
+  <p><a href="/updates/">Latest regulatory &amp; pricing updates &rarr;</a> &middot; <a href="/compare/deel-vs-remote/">Deel vs. Remote &rarr;</a> &middot; <a href="/compare/gusto-vs-rippling/">Gusto vs. Rippling &rarr;</a></p>
+
+  <script>
+    const g = (id) => Math.max(0, Number(document.getElementById(id).value) || 0);
+    const usd = (v) => '$' + Math.round(v).toLocaleString('en-US');
+    function run() {
+      const eor = g('eor');
+      const con = g('contractors');
+      const deel = (eor * 599 + con * 49) * 12;
+      const oyster = (eor * 599 + con * 29) * 12;
+      const oysterY1 = eor * 599 * 12 + con * 29 * 11;
+      document.getElementById('est-deel').textContent = usd(deel);
+      document.getElementById('est-oyster').textContent = usd(oyster);
+      document.getElementById('est-oyster-y1').textContent = usd(oysterY1);
+      document.getElementById('est-diff').textContent = usd(deel - oyster);
+    }
+    document.getElementById('eor').addEventListener('input', run);
+    document.getElementById('contractors').addEventListener('input', run);
+    run();
+  </script>
+  <BenefitXOfferCard placement="compare" />
+  <NextSteps />
+</Base>

@@ -38,6 +38,7 @@ HireCostIndex is operated by Cane Capital LLC. All figures are informational est
 
 ## Updates & comparisons (freshness layer)
 - [Updates: primary-source regulatory & pricing briefs](https://hirecostindex.com/updates/): 2026 Statutory Employer-Tax & EOR Cost Benchmarks (2026-12-20)
+- [Deel vs. Oyster (2026) head-to-head comparison](https://hirecostindex.com/compare/deel-vs-oyster/): Deel EOR from $599/mo month-to-month (130+ countries), contractors from $49/mo, US PEO from $125/mo; Oyster EOR USD 599/mo on annual contracts (120+ countries), contractors USD 29/mo after 30 days free (180+ countries), People Partner Services $300/hr (verified 2026-12-26)
 - [Gusto vs. Rippling (2026) head-to-head comparison](https://hirecostindex.com/compare/gusto-vs-rippling/): Gusto Simple $49/mo + $6/mo per person, Plus $80/mo + $12/mo per person, Premium $180/mo + $22/mo per person; Rippling plans start at $8 per employee per month, with a monthly base fee, custom quote (verified 2026-12-21)
 - [Deel vs. Remote (2026) head-to-head comparison](https://hirecostindex.com/compare/deel-vs-remote/)
 - [RSS 2.0 feed](https://hirecostindex.com/feed.xml)

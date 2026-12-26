@@ -6,8 +6,15 @@
     <atom:link href="https://hirecostindex.com/feed.xml" rel="self" type="application/rss+xml" />
     <description>Primary-source regulatory and pricing updates, comparisons and open data from HireCostIndex, published by Cane Capital LLC.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 21 Dec 2026 02:00:00 -0600</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 02:00:00 -0600</lastBuildDate>
     <copyright>Copyright 2026 Cane Capital LLC. All rights reserved.</copyright>
+    <item>
+      <title>Deel vs. Oyster (2026) comparison</title>
+      <link>https://hirecostindex.com/compare/deel-vs-oyster/</link>
+      <guid isPermaLink="true">https://hirecostindex.com/compare/deel-vs-oyster/</guid>
+      <pubDate>Sat, 26 Dec 2026 02:00:00 -0600</pubDate>
+      <description>Head-to-head comparison of Deel (EOR from $599/mo month-to-month in 130+ countries, contractors from $49/mo, US PEO from $125/mo) and Oyster (EOR USD 599/mo on annual contracts in 120+ countries, contractors USD 29/mo after 30 days free in 180+ countries, People Partner Services $300/hr), verified December 26, 2026.</description>
+    </item>
     <item>
       <title>Gusto vs. Rippling (2026) comparison</title>
       <link>https://hirecostindex.com/compare/gusto-vs-rippling/</link>
