@@ -1,1 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#0b1f33"/><rect x="14" y="34" width="8" height="16" fill="#7fd1b9"/><rect x="28" y="24" width="8" height="26" fill="#7fd1b9"/><rect x="42" y="14" width="8" height="36" fill="#ffffff"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="8" fill="#047857"/>
+  <text x="32" y="40" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, Inter, system-ui, -apple-system, sans-serif" font-weight="800" font-size="28" letter-spacing="-1">HC</text>
+  <rect x="20" y="48" width="24" height="4" rx="1" fill="#FFFFFF"/>
+</svg>
