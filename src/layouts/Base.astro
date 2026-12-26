@@ -21,6 +21,9 @@ const isInner = Astro.url.pathname !== '/' && Astro.url.pathname !== '';
   <meta charset="utf-8" />
   <meta name="google-site-verification" content="SE_valAQ14xNkPzV1iwl4YKMCMK6p23fbM847p2qaDA" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Preload above-the-fold latin fonts to cut mobile LCP render delay (Dec 25, 2026) -->
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/pjs-latin.woff2" as="font" type="font/woff2" crossorigin />
   <meta name="impact-site-verification" value="f4d34975-4ce1-4cd1-af5a-b5f31ca28f95" />
   <title>{title}</title>
   <meta name="description" content={description} />

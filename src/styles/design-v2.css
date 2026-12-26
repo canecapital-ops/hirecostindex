@@ -176,7 +176,7 @@ footer strong{color:#fff}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 /* site palette */
-:root{--p-hero1:#071521;--p-hero2:#0e2a3d;--p-glow:rgba(16,185,129,.26);--p-accent:#0f8a6a;--p-accent-h:#0b6b52;--p-accent-soft:#e9f8f2;--p-accent-ink:#0b6b52;--p-accent-bright:#4adeb0;--p-cta:#0f8a6a;--p-cta-h:#0b6b52;--p-on-cta:#fff;}
+:root{--p-hero1:#071521;--p-hero2:#0e2a3d;--p-glow:rgba(16,185,129,.26);--p-accent:#0b6b52;--p-accent-h:#0b6b52;--p-accent-soft:#e9f8f2;--p-accent-ink:#0b6b52;--p-accent-bright:#4adeb0;--p-cta:#0b6b52;--p-cta-h:#0b6b52;--p-on-cta:#fff;}
 
 main.wrap{padding-top:0!important}
 .hci-hero{position:relative;margin:0 calc(50% - 50vw);padding:52px 0 64px;background:radial-gradient(900px 420px at 88% -10%,var(--p-glow),transparent 60%),linear-gradient(165deg,var(--p-hero1),var(--p-hero2));color:#fff;overflow:hidden}
@@ -225,3 +225,14 @@ main.wrap{padding-top:0!important}
 /* MOG-107: featured Newsletter header link */
 header .nav-newsletter,header nav a.nav-newsletter{display:inline-flex;align-items:center;padding:5px 12px!important;border-radius:999px;background:#f59e0b!important;color:#0b1f3a!important;font-weight:800!important;text-decoration:none!important;white-space:nowrap;line-height:1.3}
 header .nav-newsletter:hover,header nav a.nav-newsletter:hover{background:#fbbf24!important;color:#0b1f3a!important}
+
+
+/* MOG-110 contrast fixes (WCAG AA >= 4.5:1) */
+.cro-btn:not(.alt){background:var(--p-accent)!important;color:#fff!important}
+.cro-btn.alt{background:#fff!important;color:#0b1220!important}
+.cc-fresh-live,.cc-talk-kicker{color:var(--p-accent)!important}
+.cc-talk-yt{color:var(--p-accent)!important;border-color:var(--p-accent)!important}
+.legal-footnote a,footer a,.site-footer a,footer.site a,.disclosure-bar a{text-decoration:underline!important;text-underline-offset:2px}
+main p a:not(.btn):not([class*="btn"]):not([class*="cta"]),.section-sub a,.cta-foot a{text-decoration:underline;text-underline-offset:2px}
+.tc-cta,.bx-cta,section.cta a.btn{background:#0b6b52!important;color:#fff!important}
+footer.site a{display:inline-block;padding:4px 0;min-height:24px}

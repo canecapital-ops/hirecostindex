@@ -61,6 +61,26 @@ const hoursPerYear = 2080;
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/#states">US States</a> › Employee True Cost</nav>
   <div class="eyebrow">US employee cost · 2026</div>
   <h1>US Employee True Cost Calculator: Salary + FICA + FUTA/SUTA + Workers' Comp + Benefits</h1>
+  <!-- Above-the-fold match for time-tracking / employee clock searches (paid search landing, Dec 25, 2026) -->
+  <section class="clock-match" aria-labelledby="clock-match-h" data-clock-match>
+    <div class="clock-match-copy">
+      <div class="clock-match-kicker">Employee Clock &amp; Time Tracking &middot; Partner</div>
+      <h2 id="clock-match-h">Compare employee clock &amp; time tracking: TimeCamp free vs. paid</h2>
+    <div class="clock-match-action">
+      <a class="btn clock-match-cta timecamp-affiliate-cta" href="https://www.timecamp.com/r/ufdrzaav/" target="_blank" rel="sponsored noopener" data-affiliate="timecamp" data-partner="timecamp" data-cta-slot="employee-true-cost-above-fold-clock">Try TimeCamp time tracking &rarr;</a>
+      <div class="clock-match-foot">Affiliate link: Cane Capital LLC may earn a commission if you sign up with TimeCamp, at no extra cost to you. Pricing and terms are set by TimeCamp. <a href="/disclosure/">Affiliate disclosure</a></div>
+    </div>
+
+      <p class="clock-match-text">An employee clock or time clock app records the hours your team actually works, so payroll hours and the hourly cost below are based on real timesheets. TimeCamp's published pricing (checked Dec 25, 2026):</p>
+      <ul class="clock-match-plans">
+        <li><strong>Free</strong><span>Free forever plan</span></li>
+        <li><strong>Starter</strong><span>$3.99/user/mo billed annually ($5.49 month-to-month)</span></li>
+        <li><strong>Premium</strong><span>$6.99/user/mo billed annually ($9.99 month-to-month)</span></li>
+        <li><strong>Ultimate</strong><span>$9.99/user/mo billed annually ($13.99 month-to-month)</span></li>
+      </ul>
+    </div>
+  </section>
+
   <p class="lede">Find out what a W-2 hire really costs per year, month and hour: gross salary plus employer Social Security, Medicare, FUTA and your state's unemployment tax, plus the workers' compensation, benefits and overhead you enter.</p>
   <p class="small">Federal rates from IRS/SSA (re-checked 21 Dec 2026); state rates verified 20 Dec 2026 from official state agencies listed below. Estimates only, not tax or payroll advice.</p>
   </div></div>
@@ -238,3 +258,19 @@ const hoursPerYear = 2080;
   <KitNewsletter />
   <NextSteps />
 </Base>
+
+<style>
+.clock-match{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,290px);gap:20px;align-items:center;margin:18px auto 6px;padding:18px 20px;border:1px solid #bfe3d6;border-left:5px solid #0b6b52;border-radius:14px;background:linear-gradient(135deg,#e9f8f2 0%,#fff 65%)}
+.clock-match-kicker{font-size:.72rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#0b6b52}
+.clock-match h2{margin:6px 0 6px;font-size:clamp(1.1rem,2.2vw,1.35rem);line-height:1.25;color:#0b1220}
+.clock-match-text{margin:0 0 10px;font-size:.9rem;line-height:1.5;color:#334155}
+.clock-match-plans{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px}
+.clock-match-plans li{display:flex;flex-direction:column;padding:7px 10px;border:1px solid #d9e0ea;border-radius:9px;background:#fff;font-size:.82rem;color:#334155}
+.clock-match-plans strong{color:#0b1220}
+.clock-match-action{display:flex;flex-direction:column;gap:8px;text-align:center}
+.clock-match-cta{display:inline-flex;align-items:center;justify-content:center;width:100%;padding:13px 18px;border-radius:10px;background:#0b6b52;color:#fff!important;font-weight:800;text-decoration:none!important}
+.clock-match-cta:hover{background:#095741}
+.clock-match-foot{font-size:.76rem;line-height:1.45;color:#475569}
+.clock-match-foot a{color:#475569;text-decoration:underline}
+@media (max-width:760px){.clock-match{grid-template-columns:1fr;padding:14px 12px;gap:10px;margin:12px 0 4px}.clock-match-plans{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.clock-match-text{font-size:.84rem;margin-bottom:8px}.clock-match h2{font-size:1.05rem}}
+</style>
