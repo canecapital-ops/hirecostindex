@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>HireCostIndex Updates</title>
+    <link>https://hirecostindex.com/updates/</link>
+    <atom:link href="https://hirecostindex.com/feed.xml" rel="self" type="application/rss+xml" />
+    <description>Primary-source regulatory and pricing updates, comparisons and open data from HireCostIndex, published by Cane Capital LLC.</description>
+    <language>en-us</language>
+    <lastBuildDate>Sat, 26 Dec 2026 02:00:00 -0600</lastBuildDate>
+    <copyright>Copyright 2026 Cane Capital LLC. All rights reserved.</copyright>
+    <item>
+      <title>Deel vs. Oyster (2026) comparison</title>
+      <link>https://hirecostindex.com/compare/deel-vs-oyster/</link>
+      <guid isPermaLink="true">https://hirecostindex.com/compare/deel-vs-oyster/</guid>
+      <pubDate>Sat, 26 Dec 2026 02:00:00 -0600</pubDate>
+      <description>Head-to-head comparison of Deel (EOR from $599/mo month-to-month in 130+ countries, contractors from $49/mo, US PEO from $125/mo) and Oyster (EOR USD 599/mo on annual contracts in 120+ countries, contractors USD 29/mo after 30 days free in 180+ countries, People Partner Services $300/hr), verified December 26, 2026.</description>
+    </item>
+    <item>
+      <title>Gusto vs. Rippling (2026) comparison</title>
+      <link>https://hirecostindex.com/compare/gusto-vs-rippling/</link>
+      <guid isPermaLink="true">https://hirecostindex.com/compare/gusto-vs-rippling/</guid>
+      <pubDate>Mon, 21 Dec 2026 02:00:00 -0600</pubDate>
+      <description>Head-to-head comparison of Gusto's published payroll plan prices (Simple $49/mo + $6/mo per person, Plus $80/mo + $12/mo per person, Premium $180/mo + $22/mo per person) and Rippling's official pricing (plans start at $8 per employee per month, with a monthly base fee; custom quote), checked December 21, 2026.</description>
+    </item>
+    <item>
+      <title>2026 Statutory Employer-Tax and EOR Cost Benchmarks: US States and 10 Countries</title>
+      <link>https://hirecostindex.com/updates/#2026-statutory-employer-tax-eor-cost-benchmarks</link>
+      <guid isPermaLink="true">https://hirecostindex.com/updates/#2026-statutory-employer-tax-eor-cost-benchmarks</guid>
+      <pubDate>Sun, 20 Dec 2026 22:00:00 -0600</pubDate>
+      <description>Dated primary-source benchmark of 2026 statutory employer payroll taxes in 8 US states and key hiring countries, plus verified public EOR and contractor platform starting prices.</description>
+    </item>
+    <item>
+      <title>Deel vs. Remote (2026) comparison</title>
+      <link>https://hirecostindex.com/compare/deel-vs-remote/</link>
+      <guid isPermaLink="true">https://hirecostindex.com/compare/deel-vs-remote/</guid>
+      <pubDate>Sun, 20 Dec 2026 22:00:00 -0600</pubDate>
+      <description>Head-to-head comparison with verified pricing and best-fit guidance from HireCostIndex.</description>
+    </item>
+    <item>
+      <title>HireCostIndex Employer Cost Dataset</title>
+      <link>https://hirecostindex.com/data/</link>
+      <guid isPermaLink="true">https://hirecostindex.com/data/</guid>
+      <pubDate>Sun, 20 Dec 2026 22:00:00 -0600</pubDate>
+      <description>Open, machine-readable primary-source dataset from HireCostIndex (JSON and CSV).</description>
+    </item>
+  </channel>
+</rss>
